@@ -203,7 +203,8 @@ def main():
     out = ROOT / a.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(css, "utf-8")
-    print(f"{out.relative_to(ROOT)}: {len(css.encode()) / 1024:.1f} KB"
+    shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+    print(f"{shown}: {len(css.encode()) / 1024:.1f} KB"
           + ("" if a.inline else f" · zasoby: {base}"))
 
 
