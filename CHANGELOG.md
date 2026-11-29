@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.4 — 2026-11-29
+
+* Legend heading under the map: “Powiązania:” (was “POŁĄCZENIA:”).
+
 ## v2.3 — 2026-11-29 · cleaner map
 
 * Map broader again (1640 × 900, up to 1600 px on screen); pillars moved out.

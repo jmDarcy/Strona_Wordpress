@@ -58,7 +58,7 @@ illustration slowly zooms (3.5 %), and the initial box glows. On touch screens
 ## Relationship map
 
 Five kinds of *połączenia* (connections), each with its own line, so colour
-is never the only cue. The legend under the map reads “POŁĄCZENIA:
+is never the only cue. The legend under the map reads “Powiązania:
 fundamentalne · teoria → zastosowanie · metodologiczne · obliczeniowe ·
 epistemologiczne”.
 

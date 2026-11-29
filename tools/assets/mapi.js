@@ -81,7 +81,7 @@ function mapBaseV2() {
   for (const [a, b, ty] of EDGES) { const Tt = RTYPES[ty]; s += `<path d="${routeOf(a, b, ty).d}" fill="none" stroke="${Tt[2]}" stroke-width="1.7" stroke-opacity=".7" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''} stroke-linecap="round"/>`; }
   for (const d of DISC) { const [x, y] = EL[d.id]; s += medallion(d.id, x, y, 36, false, false);
     NAME_LINES[d.id].forEach((l, i) => { s += T(x, y + 64 + i * 19, l, { f: 'cinzel', s: d.id === 'filozofia' || d.id === 'lingwistyka' ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); }
-  // legend: „połączenia: fundamentalne · teoria → zastosowanie · …”
+  // legend: „Powiązania: fundamentalne · teoria → zastosowanie · …”
   const keys = ['fund', 'appl', 'meth', 'comp', 'epi'], widths = { fund: 150, appl: 205, meth: 160, comp: 150, epi: 175 };
   const total = 118 + keys.reduce((u, k) => u + widths[k] + 48, 0); let lx = MC - total / 2;
   s += T(lx, 740, 'Powiązania:', { f: 'cinzel', s: 12, fill: mute, ls: 2 }); lx += 118;
