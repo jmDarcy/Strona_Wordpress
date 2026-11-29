@@ -118,21 +118,28 @@ def discipline_block(d, books, base, inline):
     return "\n".join(lines)
 
 
-def map_blocks(discs, base, inline):
+def map_blocks(discs, base, inline, cfg_map):
     nodes = json.loads((ROOT / "assets" / "notatki" / "map" / "nodes.json").read_text("utf-8"))
     node = "{{BODY}} {{MAP}} > .wp-block-kubio-button__outer"
     out = ["/* ===== mapa: pozycje węzłów i nakładki (z assets/notatki/map/nodes.json) ===== */"]
-    for d in discs:
-        b = nodes["desktop"][d["id"]]
-        out.append(f"{node}{href_match(d['match'])} {{ left: {b['left']}%; top: {b['top']}%; }}")
+    # dziesięć dyscyplin + kamień węgielny (⊢ → Lean 4). Kamień idzie OSTATNI:
+    # jego link zawiera też „informatyka-i-logika”, a przy równej wadze wygrywa
+    # reguła późniejsza.
+    items = [(d["id"], d["match"], d["pliki"]["mapa_fokus"]) for d in discs]
+    k = cfg_map.get("kamien")
+    if k:
+        items.append((k["id"], k["match"], k["fokus"]))
+    box = lambda b: f"left: {b['left']}%; top: {b['top']}%; width: {b['w']}%; height: {b['h']}%;"
+    for i, m, _ in items:
+        out.append(f"{node}{href_match(m)} {{ {box(nodes['desktop'][i])} }}")
     out.append("@media (max-width: 700px) {")
-    for d in discs:
-        b = nodes["phone"][d["id"]]
-        out.append(f"  {node}{href_match(d['match'])} {{ left: {b['left']}%; top: {b['top']}%; }}")
+    for i, m, _ in items:
+        out.append(f"  {node}{href_match(m)} {{ {box(nodes['phone'][i])} }}")
     out.append("}")
     out.append("@media (min-width: 701px) {")
-    for d in discs:
-        foc = asset_url(base, d["pliki"]["mapa_fokus"], inline)
+    for i, m, f in items:
+        d = {"match": m}
+        foc = asset_url(base, f, inline)
         out.append(f"  {{{{BODY}}}} {{{{MAP}}}}:has(> .wp-block-kubio-button__outer:is(:hover, :focus-within){href_match(d['match'])[5:-1]}) "
                    f"{{ background-image: url(\"{foc}\"), var(--cx-mapa-tlo); }}")
     out.append("}")
@@ -164,14 +171,15 @@ def build(base, inline, tag):
         if extra.exists():
             parts.append(f"/* poprawki: css/disciplines/{d['id']}.css */\n"
                          + extra.read_text("utf-8").strip())
-    parts.append(map_blocks(discs, base, inline))
+    parts.append(map_blocks(discs, base, inline, cfg.get("mapa", {})))
     parts.append("/* CODEX-NOTATKI:END */\n")
 
     css = "\n\n".join(parts)
     starts = [href_match(d["match"]) for d in discs if d.get("poczatek_ksiegi")]
     # {{BOOK_STARTS}} trafia do :is(...), więc same :has(...) rozdzielone przecinkami
     css = css.replace("{{BOOK_STARTS}}", ", ".join(starts))
-    preload = ", ".join(f'url("{asset_url(base, d["pliki"]["mapa_fokus"], inline)}")' for d in discs) if not inline else "none"
+    foci = [d["pliki"]["mapa_fokus"] for d in discs] + ([cfg["mapa"]["kamien"]["fokus"]] if cfg.get("mapa", {}).get("kamien") else [])
+    preload = ", ".join(f'url("{asset_url(base, f, inline)}")' for f in foci) if not inline else "none"
     css = css.replace("{{MAP_PRELOAD}}", preload)
     css = css.replace("{{MAP_PATH}}", MAP_PATH).replace("{{MAP}}", MAP)
     css = css.replace("{{SCOPE}}", SCOPE).replace("{{BODY}}", BODY).replace("{{GROUP_PATH}}", GROUP_PATH).replace("{{GROUP}}", GROUP)

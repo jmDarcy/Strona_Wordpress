@@ -3,6 +3,7 @@
    Każdy przycisk, którego link kończy się na #mapa, staje się węzłem mapy
    (niewidzialne pole nad medalionem). Najechanie / fokus klawiatury
    podmienia nakładkę: powiązania tej dyscypliny płyną, reszta przygasa.
+   Jedenasty przycisk (link z „lean4”) to kamień węgielny ⊢ u podstawy mapy.
    Działa na dowolnej stronie — mapę można przenieść choćby na osobną stronę.
    =================================================================== */
 
@@ -104,14 +105,14 @@
 /* telefony: pionowa mapa, węzły jako zwykłe linki (bez nakładek) */
 @media (max-width: 700px) {
   {{BODY}} {{MAP}} {
-    aspect-ratio: 600 / 1120;
+    aspect-ratio: 600 / 1200;
     max-width: 520px;
     margin: 8px auto 48px !important;
     background-image: url("{{ASSETS}}map/mobile.svg");
   }
   {{BODY}} {{MAP}} > .wp-block-kubio-button__outer {
     width: 30%;
-    height: 13.4%;
+    height: 12.5%;
   }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 701px) {

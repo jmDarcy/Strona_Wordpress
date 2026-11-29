@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.2 — 2026-11-29 · the cornerstone is a link
+
+* ⊢ *formalizacja: kamień węgielny* is now an 11th map node, linked to
+  `/notatki/informatyka-i-logika/lean4-proof-assistant/`. Hover: red rays run
+  from the keystone up into every discipline and a Lean proof is typed and
+  checked in the caption (“✓ no goals”). The keystone breathes at rest and is
+  also on the phone map.
+
+## v2.1 — 2026-11-29 · broader map
+
+* Map drawn at 1500 × 900 and shown up to 1440 px wide; labels never collide.
+* A Buttons block with any `#mapa` link is never styled as plates.
+
 ## v2 — 2026-11-29 · interactive map, smaller and livelier plates
 
 * **Interactive map.** Built from a second Buttons block whose links end in

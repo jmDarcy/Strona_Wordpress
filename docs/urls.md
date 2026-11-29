@@ -102,6 +102,13 @@ just opens at the top).
 | Machine Learning i Data Science | `https://jakubmikolajczak.pl/notatki/machine-learning-i-data-science/#mapa` |
 | Filozofia | `https://jakubmikolajczak.pl/notatki/filozofia/#mapa` |
 | Lingwistyka i modele językowe | `https://jakubmikolajczak.pl/notatki/lingwistyka-i-modele-jezykowe/#mapa` |
+| Informatyka i logika / Lean 4 proof assistant | `https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean4-proof-assistant/#mapa` |
+
+The 11th button is the **cornerstone ⊢ (formalizacja)** at the foot of the
+map. Its page does not exist yet: create it later as a Level III page
+*Lean 4 proof assistant* with parent *Informatyka i logika*, so its address
+becomes `/notatki/informatyka-i-logika/lean4-proof-assistant/`. The CSS
+recognises it by `lean4` in the link.
 
 Order inside the block does not matter: each node finds its place on the map
 by its link.

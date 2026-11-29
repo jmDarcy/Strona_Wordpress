@@ -617,6 +617,18 @@
     "znacznik": "#mapa",
     "tlo": "map/base.svg",
     "zycie": "map/life.svg",
-    "telefon": "map/mobile.svg"
+    "telefon": "map/mobile.svg",
+    "telefon_proporcje": "600 / 1200",
+    "kamien": {
+      "_opis": "Kamień węgielny ⊢ na mapie: jedenasty przycisk w bloku mapy.",
+      "id": "lean",
+      "nazwa": "Informatyka i logika / Lean 4 proof assistant",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean4-proof-assistant/",
+      "link_w_mapie": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean4-proof-assistant/#mapa",
+      "match": [
+        "lean4"
+      ],
+      "fokus": "map/focus/lean.svg"
+    }
   }
 }

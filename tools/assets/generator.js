@@ -262,7 +262,8 @@ async function BUILD() {
   }
   files['map/base.svg'] = mapBaseV2();
   files['map/life.svg'] = mapLife();
-  files['map/mobile.svg'] = mapMobile();
+  files['map/mobile.svg'] = mapMobileV2();
+  files['map/focus/lean.svg'] = mapFocusLean();
   files['map/nodes.json'] = JSON.stringify(mapNodeBoxes(), null, 1);
   return files;
 }
