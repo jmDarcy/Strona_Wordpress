@@ -57,10 +57,9 @@ illustration slowly zooms (3.5 %), and the initial box glows. On touch screens
 
 ## Relationship map
 
-Five kinds of *połączenia* (connections), each with its own line, so colour
-is never the only cue. The legend under the map reads “Powiązania:
-fundamentalne · teoria → zastosowanie · metodologiczne · obliczeniowe ·
-epistemologiczne”.
+Five kinds of *powiązania* (connections), each with its own colour and line
+style. The map itself has no legend; the kinds are named here and on the
+labels that appear when a discipline is hovered.
 
 | Code | Name | Meaning | Colour | Stroke |
 |---|---|---|---|---|

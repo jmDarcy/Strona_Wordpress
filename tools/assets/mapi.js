@@ -81,11 +81,7 @@ function mapBaseV2() {
   for (const [a, b, ty] of EDGES) { const Tt = RTYPES[ty]; s += `<path d="${routeOf(a, b, ty).d}" fill="none" stroke="${Tt[2]}" stroke-width="1.7" stroke-opacity=".7" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''} stroke-linecap="round"/>`; }
   for (const d of DISC) { const [x, y] = EL[d.id]; s += medallion(d.id, x, y, 36, false, false);
     NAME_LINES[d.id].forEach((l, i) => { s += T(x, y + 64 + i * 19, l, { f: 'cinzel', s: d.id === 'filozofia' || d.id === 'lingwistyka' ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); }
-  // legend: „Powiązania: fundamentalne · teoria → zastosowanie · …”
-  const keys = ['fund', 'appl', 'meth', 'comp', 'epi'], widths = { fund: 150, appl: 205, meth: 160, comp: 150, epi: 175 };
-  const total = 118 + keys.reduce((u, k) => u + widths[k] + 48, 0); let lx = MC - total / 2;
-  s += T(lx, 740, 'Powiązania:', { f: 'cinzel', s: 12, fill: mute, ls: 2 }); lx += 118;
-  for (const k of keys) { const Tt = RTYPES[k]; s += `<path d="M${lx} 735 ${k === 'epi' ? `Q${lx + 18} 722 ${lx + 36} 735` : `L${lx + 36} 735`}" fill="none" stroke="${Tt[2]}" stroke-width="2" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''}/>` + T(lx + 44, 740, Tt[0].toLowerCase(), { f: 'cormi', s: 17, fill: Tt[2] }); lx += widths[k] + 48; }
+  // (no legend: the colours and line styles of the relations speak for themselves)
   s += capBand(T(MC, 853, 'Najedź na dyscyplinę — zobaczysz, na czym się opiera i do czego prowadzi.', { f: 'cormi', s: 18, a: 'middle', fill: '#d9c08e' }) +
     T(MC, 879, 'Kliknij, aby otworzyć księgę.', { f: 'cormi', s: 16, a: 'middle', fill: '#bdb6a9' }));
   return s + '</svg>';
@@ -158,9 +154,11 @@ function mapFocus(id) {
 /* the cornerstone ⊢ : formalisation under every discipline → Lean 4 */
 function mapFocusLean() {
   const R = '#e0624a', kx = MC, ky = 770;
+  // the typed proof is centred in the caption band (MC - 450 ... MC + 450)
+  const CODE = 'theorem add_comm (a b : ℕ) : a + b = b + a := by omega', CW = Math.ceil(CODE.length * 9.05) + 6, CX0 = Math.round(MC - (CW + 130) / 2);
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MW} ${MH}"><style>.fl{animation:f 1.4s linear infinite}@keyframes f{to{stroke-dashoffset:-26}}.in{animation:i .35s ease-out both}@keyframes i{from{opacity:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>` +
     `<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` +
-    `<clipPath id="ty"><rect x="330" y="852" width="0" height="22"><animate attributeName="width" values="0;0;520;520" keyTimes="0;.08;.55;1" dur="8s" repeatCount="indefinite"/></rect></clipPath></defs><g class="in">`;
+    `<clipPath id="ty"><rect x="${CX0}" y="852" width="0" height="22"><animate attributeName="width" values="0;0;${CW};${CW}" keyTimes="0;.08;.55;1" dur="8s" repeatCount="indefinite"/></rect></clipPath></defs><g class="in">`;
   s += `<rect width="${MW}" height="822" fill="#0b0c0e" fill-opacity=".7"/>`;
   // rays: every discipline stands on the cornerstone
   DISC.forEach((d, i) => { const [x, y] = EL[d.id], path = `M${kx} ${ky - 30}Q${(kx + x) / 2} ${(ky + y) / 2 + 60} ${x} ${y + 40}`;
@@ -176,9 +174,9 @@ function mapFocusLean() {
   s += '</g>';
   // caption: a proof is typed and checked
   let cap = T(MC, 845, '⊢  FORMALIZACJA · LEAN 4  ·  ', { f: 'cinzel', s: 14, a: 'end', fill: R, ls: 1 }) + T(MC, 845, 'każde twierdzenie sprawdzone przez maszynę', { f: 'cormi', s: 17, fill: R });
-  cap += `<g clip-path="url(#ty)">${T(330, 868, 'theorem add_comm (a b : ℕ) : a + b = b + a := by omega', { f: 'mono', s: 15, fill: '#ece6da' })}</g>`;
-  cap += `<rect x="330" y="853" width="9" height="18" fill="${R}"><animate attributeName="x" values="330;330;850;850" keyTimes="0;.08;.55;1" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>`;
-  cap += `<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.58;.62;.95;1" dur="8s" repeatCount="indefinite"/>${T(1170, 868, '✓ no goals', { f: 'mono', s: 15, a: 'end', fill: '#7ccf8a' })}</g>`;
+  cap += `<g clip-path="url(#ty)">${T(CX0, 868, CODE, { f: 'mono', s: 15, fill: '#ece6da' })}</g>`;
+  cap += `<rect x="${CX0}" y="853" width="9" height="18" fill="${R}"><animate attributeName="x" values="${CX0};${CX0};${CX0 + CW};${CX0 + CW}" keyTimes="0;.08;.55;1" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>`;
+  cap += `<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.58;.62;.95;1" dur="8s" repeatCount="indefinite"/>${T(CX0 + CW + 130, 868, '✓ no goals', { f: 'mono', s: 15, a: 'end', fill: '#7ccf8a' })}</g>`;
   cap += T(MC, 890, 'otwiera: Informatyka i logika / Lean 4 proof assistant', { f: 'cormi', s: 16, a: 'middle', fill: '#bdb6a9' });
   return s + capBand(cap) + '</svg>';
 }

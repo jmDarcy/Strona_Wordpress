@@ -2,7 +2,9 @@
 
 ## v2.4 — 2026-11-29
 
-* Legend heading under the map: “Powiązania:” (was “POŁĄCZENIA:”).
+* Legend under the map removed (the connection colours stay as they were).
+* Lean 4 overlay: the typed proof, its cursor and “✓ no goals” are centred in
+  the caption box (they still used the narrower map's coordinates).
 
 ## v2.3 — 2026-11-29 · cleaner map
 
