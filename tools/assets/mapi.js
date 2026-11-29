@@ -84,7 +84,7 @@ function mapBaseV2() {
   // legend: „połączenia: fundamentalne · teoria → zastosowanie · …”
   const keys = ['fund', 'appl', 'meth', 'comp', 'epi'], widths = { fund: 150, appl: 205, meth: 160, comp: 150, epi: 175 };
   const total = 118 + keys.reduce((u, k) => u + widths[k] + 48, 0); let lx = MC - total / 2;
-  s += T(lx, 740, 'POŁĄCZENIA:', { f: 'cinzel', s: 12, fill: mute, ls: 2 }); lx += 118;
+  s += T(lx, 740, 'Powiązania:', { f: 'cinzel', s: 12, fill: mute, ls: 2 }); lx += 118;
   for (const k of keys) { const Tt = RTYPES[k]; s += `<path d="M${lx} 735 ${k === 'epi' ? `Q${lx + 18} 722 ${lx + 36} 735` : `L${lx + 36} 735`}" fill="none" stroke="${Tt[2]}" stroke-width="2" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''}/>` + T(lx + 44, 740, Tt[0].toLowerCase(), { f: 'cormi', s: 17, fill: Tt[2] }); lx += widths[k] + 48; }
   s += capBand(T(MC, 853, 'Najedź na dyscyplinę — zobaczysz, na czym się opiera i do czego prowadzi.', { f: 'cormi', s: 18, a: 'middle', fill: '#d9c08e' }) +
     T(MC, 879, 'Kliknij, aby otworzyć księgę.', { f: 'cormi', s: 16, a: 'middle', fill: '#bdb6a9' }));
