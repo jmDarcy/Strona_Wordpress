@@ -1,25 +1,47 @@
 /* Codex Illuminatus · v2 interactive map.
-   base.svg   — the elevation (1180 × 900) incl. a caption band at the bottom
+   base.svg   — the elevation (1500 × 900) incl. a caption band at the bottom
    life.svg   — ambient sparks travelling along every relation (motion only)
    focus/<id> — overlay shown while a node (a real Kubio button) is hovered/focused
    Loaded after generator.js (uses ELEV, EDGES, RTYPES, medallion, T, byIdG). */
 
-const MW = 1180, MH = 900;
+const MW = 1500, MH = 900, MC = MW / 2;
+// v3: a broader elevation — storeys spread to 320 px, pillars further out
+const EL = {
+  fin: [430, 190], econ: [750, 190], ml: [1070, 190],
+  prob: [590, 410], dyn: [910, 410],
+  analiza: [430, 632], algebra: [750, 632], informatyka: [1070, 632],
+  filozofia: [150, 360], lingwistyka: [1350, 360]
+};
 const NAME_LINES = { analiza: ['ANALIZA'], algebra: ['ALGEBRA', 'I GEOMETRIA'], informatyka: ['INFORMATYKA', 'I LOGIKA'], prob: ['PROBABILISTYKA', 'I STATYSTYKA'], dyn: ['UKŁADY', 'DYNAMICZNE'], fin: ['MATEMATYKA FIN.', 'I AKTUARIALNA'], econ: ['EKONOMIA', 'I EKONOMETRIA'], ml: ['MACHINE LEARNING', 'I DATA SCIENCE'], filozofia: ['FILOZOFIA'], lingwistyka: ['LINGWISTYKA', 'I MODELE JĘZYKOWE'] };
-const capBand = inner => `<rect x="200" y="823" width="780" height="74" fill="#0b0c0e" stroke="#b89b5e" stroke-opacity=".5"/>` + inner;
+const capBand = inner => `<rect x="300" y="823" width="900" height="74" fill="#0b0c0e" stroke="#b89b5e" stroke-opacity=".5"/>` + inner;
 
 function mapBaseV2() {
-  // the v1 elevation, re-framed to 1180 × 900, plus the caption band
-  let s = mapSVG(null, false).replace('viewBox="0 0 1180 820"', `viewBox="0 0 ${MW} ${MH}"`).replace(/<\/svg>$/, '');
-  s += capBand(T(590, 853, 'Najedź na dyscyplinę — zobaczysz, na czym się opiera i do czego prowadzi.', { f: 'cormi', s: 18, a: 'middle', fill: '#d9c08e' }) +
-    T(590, 879, 'Kliknij, aby otworzyć księgę.', { f: 'cormi', s: 16, a: 'middle', fill: '#bdb6a9' }));
+  const brass = '#b89b5e', mute = '#8f887c';
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MW} ${MH}">`;
+  // architecture: two pillars, the bay with three storeys under an arch, base, keystone
+  for (const x of [72, 1272]) s += `<rect x="${x}" y="120" width="156" height="640" fill="none" stroke="${brass}" stroke-opacity=".55"/><rect x="${x - 10}" y="100" width="176" height="20" fill="none" stroke="${brass}" stroke-opacity=".7"/><line x1="${x + 22}" y1="130" x2="${x + 22}" y2="750" stroke="${brass}" stroke-opacity=".18"/><line x1="${x + 134}" y1="130" x2="${x + 134}" y2="750" stroke="${brass}" stroke-opacity=".18"/>`;
+  s += `<path d="M290 300H1210M290 520H1210" stroke="${brass}" stroke-opacity=".45"/><path d="M290 296H1210M290 516H1210" stroke="${brass}" stroke-opacity=".2"/>`;
+  s += `<path d="M290 760V120A460 100 0 0 1 1210 120V760" fill="none" stroke="${brass}" stroke-opacity=".65" stroke-width="1.4"/>`;
+  s += `<rect x="40" y="760" width="1420" height="26" fill="none" stroke="${brass}" stroke-opacity=".65"/>`;
+  s += `<rect x="${MC - 28}" y="742" width="56" height="56" fill="#0b0c0e" stroke="#c4452f" stroke-width="1.6"/><path d="M${MC - 9} 756V786M${MC - 9} 771H${MC + 14}" stroke="#c4452f" stroke-width="3" fill="none"/>`;
+  s += T(MC, 58, 'MAPA ZALEŻNOŚCI', { f: 'cinzel', s: 24, a: 'middle', fill: '#ece6da', ls: 4 });
+  s += T(MC, 84, 'fundamenty u podstawy, zastosowania u szczytu; filar filozofii i filar języka po bokach', { f: 'cormi', s: 18, a: 'middle', fill: '#bdb6a9' });
+  s += T(304, 140, 'LIBER III · USUS', { f: 'cinzel', s: 12, fill: mute, ls: 2 }) + T(304, 322, 'LIBER II · MUTATIO ET CASUS', { f: 'cinzel', s: 12, fill: mute, ls: 2 }) + T(304, 542, 'LIBER I · FUNDAMENTA', { f: 'cinzel', s: 12, fill: mute, ls: 2 });
+  s += T(150, 150, 'LIBER IV', { f: 'cinzel', s: 12, a: 'middle', fill: mute, ls: 2 }) + T(1350, 150, 'LIBER IV', { f: 'cinzel', s: 12, a: 'middle', fill: mute, ls: 2 });
+  s += T(MC, 815, 'formalizacja: kamień węgielny', { f: 'mono', s: 12, a: 'middle', fill: '#c4452f' });
+  for (const [a, b, ty] of EDGES) { const Tt = RTYPES[ty]; s += `<path d="${edgePath(a, b, ty, EL[a], EL[b])}" fill="none" stroke="${Tt[2]}" stroke-width="1.6" stroke-opacity=".62" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''} stroke-linecap="round"/>`; }
+  for (const d of DISC) { const [x, y] = EL[d.id]; s += medallion(d.id, x, y, 36, false, false);
+    NAME_LINES[d.id].forEach((l, i) => { s += T(x, y + 64 + i * 19, l, { f: 'cinzel', s: d.id === 'filozofia' || d.id === 'lingwistyka' ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); }
+  let lx = 380; for (const k of ['fund', 'appl', 'meth', 'comp', 'epi']) { const Tt = RTYPES[k]; s += `<path d="M${lx} 735 ${k === 'epi' ? `Q${lx + 18} 722 ${lx + 36} 735` : `L${lx + 36} 735`}" fill="none" stroke="${Tt[2]}" stroke-width="2" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''}/>` + T(lx + 44, 740, Tt[0].toLowerCase(), { f: 'cormi', s: 16, fill: Tt[2] }); lx += k === 'appl' ? 220 : 160; }
+  s += capBand(T(MC, 853, 'Najedź na dyscyplinę — zobaczysz, na czym się opiera i do czego prowadzi.', { f: 'cormi', s: 18, a: 'middle', fill: '#d9c08e' }) +
+    T(MC, 879, 'Kliknij, aby otworzyć księgę.', { f: 'cormi', s: 16, a: 'middle', fill: '#bdb6a9' }));
   return s + '</svg>';
 }
 
 function mapLife() {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MW} ${MH}"><defs><filter id="g" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="2.5"/></filter></defs>`;
   EDGES.forEach(([a, b, ty], i) => {
-    const d = edgePath(a, b, ty, ELEV[a], ELEV[b]), col = RTYPES[ty][2], dur = 5 + (i % 4);
+    const d = edgePath(a, b, ty, EL[a], EL[b]), col = RTYPES[ty][2], dur = 5 + (i % 4);
     s += `<g><circle r="5" fill="${col}" filter="url(#g)"/><circle r="2.2" fill="#fff8e6"/><animateMotion dur="${dur}s" begin="${(-i * 1.3).toFixed(1)}s" repeatCount="indefinite" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="${dur}s" begin="${(-i * 1.3).toFixed(1)}s" repeatCount="indefinite"/></g>`;
   });
   return s + '</svg>';
@@ -33,7 +55,7 @@ function wrapList(items, maxW, font) {
 }
 
 function mapFocus(id) {
-  const D = byIdG[id], P = D.pal, [fx, fy] = ELEV[id];
+  const D = byIdG[id], P = D.pal, [fx, fy] = EL[id];
   const mine = EDGES.filter(e => e[0] === id || e[1] === id);
   const nb = new Set(mine.map(e => e[0] === id ? e[1] : e[0]));
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MW} ${MH}"><style>.fl{animation:f 1.2s linear infinite}@keyframes f{to{stroke-dashoffset:-30}}.in{animation:i .35s ease-out both}@keyframes i{from{opacity:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>` +
@@ -42,17 +64,17 @@ function mapFocus(id) {
   s += `<rect width="${MW}" height="822" fill="#0b0c0e" fill-opacity=".66"/>`;
   // relations of the focused discipline, flowing from support to supported
   for (const [a, b, ty, lab] of mine) {
-    const Tt = RTYPES[ty], d = edgePath(a, b, ty, ELEV[a], ELEV[b]);
+    const Tt = RTYPES[ty], d = edgePath(a, b, ty, EL[a], EL[b]);
     s += `<path d="${d}" fill="none" stroke="${Tt[2]}" stroke-width="7" stroke-opacity=".18" stroke-linecap="round"/>`;
     s += `<path class="fl" d="${d}" fill="none" stroke="${Tt[2]}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${Tt[3] ? Tt[3].split(' ').map(v => +v * 1.6).join(' ') : '18 12'}" filter="url(#g)"/>`;
     s += `<g><circle r="6" fill="#fff8e6" filter="url(#g)"/><animateMotion dur="2.2s" repeatCount="indefinite" path="${d}"/></g>`;
   }
   // concept labels on pills, placed along each edge where they collide with nothing
   const boxes = [];
-  for (const k in ELEV) { const [x, y] = ELEV[k]; boxes.push([x - 52, y - 52, x + 52, y + 52], [x - 86, y + 50, x + 86, y + (NAME_LINES[k].length > 1 ? 100 : 80)]); }
+  for (const k in EL) { const [x, y] = EL[k]; boxes.push([x - 52, y - 52, x + 52, y + 52], [x - 86, y + 50, x + 86, y + (NAME_LINES[k].length > 1 ? 100 : 80)]); }
   const hit = (b) => boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
   const pointOn = (a, b, ty, t) => {
-    const [x1, y1] = ELEV[a], [x2, y2] = ELEV[b]; let cx = null, cy = null;
+    const [x1, y1] = EL[a], [x2, y2] = EL[b]; let cx = null, cy = null;
     if (ty === 'epi' || a === 'lingwistyka') { cx = (x1 + x2) / 2; cy = Math.min(y1, y2) - 70; } else if (y1 === y2) { cx = (x1 + x2) / 2; cy = y1 - 46; }
     if (cx === null) return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];
     const u = 1 - t; return [u * u * x1 + 2 * u * t * cx + t * t * x2, u * u * y1 + 2 * u * t * cy + t * t * y2];
@@ -67,7 +89,7 @@ function mapFocus(id) {
     s += `<rect x="${(mx - w / 2).toFixed(1)}" y="${(my - 13).toFixed(1)}" width="${w.toFixed(1)}" height="26" rx="13" fill="#0b0c0e" stroke="${Tt[2]}" stroke-width="1.2"/>` + T(mx, my + 5, lab, { f: 'cormi', s: 17, a: 'middle', fill: Tt[2] });
   }
   // neighbours and the focused medallion
-  for (const n of nb) { const [x, y] = ELEV[n]; s += medallion(n, x, y, 36, false, false); NAME_LINES[n].forEach((l, i) => { s += T(x, y + 64 + i * 19, l, { f: 'cinzel', s: n === 'filozofia' || n === 'lingwistyka' ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); }
+  for (const n of nb) { const [x, y] = EL[n]; s += medallion(n, x, y, 36, false, false); NAME_LINES[n].forEach((l, i) => { s += T(x, y + 64 + i * 19, l, { f: 'cinzel', s: n === 'filozofia' || n === 'lingwistyka' ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); }
   s += `<circle cx="${fx}" cy="${fy}" r="48" fill="none" stroke="${P.accent}" stroke-width="2"><animate attributeName="r" values="46;70" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.8s" repeatCount="indefinite"/></circle>`;
   s += `<g filter="url(#g)">${medallion(id, fx, fy, 44, true, false)}</g>`;
   const nl = NAME_LINES[id], fsz = id === 'filozofia' || id === 'lingwistyka' ? 13 : 15;
@@ -75,16 +97,16 @@ function mapFocus(id) {
   nl.forEach((l, i) => { s += T(fx, fy + 64 + i * 19, l, { f: 'cinzel', s: fsz, a: 'middle', fill: P.accent, ls: 1 }); });
   // caption: name, then what it rests on and what it leads to
   const inc = mine.filter(e => e[1] === id).map(e => byIdG[e[0]].short), out = mine.filter(e => e[0] === id).map(e => byIdG[e[1]].short);
-  let cap = T(590, 845, `${D.n}  ·  ${D.short.toUpperCase()}  ·  `, { f: 'cinzel', s: 14, a: 'end', fill: P.accent, ls: 1 }) + T(590, 845, D.epithet, { f: 'cormi', s: 17, fill: P.accent });
+  let cap = T(MC, 845, `${D.n}  ·  ${D.short.toUpperCase()}  ·  `, { f: 'cinzel', s: 14, a: 'end', fill: P.accent, ls: 1 }) + T(MC, 845, D.epithet, { f: 'cormi', s: 17, fill: P.accent });
   const rows = []; if (inc.length) rows.push('opiera się na: ' + inc.join(', ')); if (out.length) rows.push('prowadzi do: ' + out.join(', '));
-  rows.forEach((r, i) => { cap += T(590, rows.length === 1 ? 876 : 867 + i * 22, r, { f: 'cormi', s: 16, a: 'middle', fill: '#ece6da' }); });
+  rows.forEach((r, i) => { cap += T(MC, rows.length === 1 ? 876 : 867 + i * 22, r, { f: 'cormi', s: 16, a: 'middle', fill: '#ece6da' }); });
   s += '</g>' + capBand(cap);
   return s + '</svg>';
 }
 
 /* node boxes as percentages of the map, for the CSS hit areas */
 function mapNodeBoxes() {
-  const o = {}; for (const id in ELEV) { const [x, y] = ELEV[id]; o[id] = { left: +((x - 88) / MW * 100).toFixed(2), top: +((y - 46) / MH * 100).toFixed(2), w: +(176 / MW * 100).toFixed(2), h: +(150 / MH * 100).toFixed(2) }; }
+  const o = {}; for (const id in EL) { const [x, y] = EL[id]; o[id] = { left: +((x - 88) / MW * 100).toFixed(2), top: +((y - 46) / MH * 100).toFixed(2), w: +(176 / MW * 100).toFixed(2), h: +(150 / MH * 100).toFixed(2) }; }
   // phone map 600 × 1120
   const rows = [[['fin', 'econ', 'ml'], 150], [['prob', 'dyn'], 420], [['analiza', 'algebra', 'informatyka'], 690], [['filozofia', 'lingwistyka'], 960]]; const m = {};
   rows.forEach(([ids, y]) => ids.forEach((id, i) => { const x = 300 + (i - (ids.length - 1) / 2) * 190; m[id] = { left: +((x - 90) / 600 * 100).toFixed(2), top: +((y - 48) / 1120 * 100).toFixed(2), w: +(180 / 600 * 100).toFixed(2), h: +(150 / 1120 * 100).toFixed(2) }; }));

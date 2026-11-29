@@ -6,7 +6,7 @@
    Działa na dowolnej stronie — mapę można przenieść choćby na osobną stronę.
    =================================================================== */
 
-/* kolumna i blok mapy: pełna szerokość, do 1120 px */
+/* kolumna i blok mapy: pełna szerokość, do 1440 px (szerzej niż płyty) */
 {{BODY}} .wp-block-kubio-column__container:has({{MAP_PATH}}) {
   flex: 0 0 100% !important;
   max-width: 100% !important;
@@ -16,9 +16,9 @@
   padding-right: 0 !important;
 }
 {{BODY}} .wp-block-kubio-buttongroup__outer:has(> {{MAP_PATH}}) {
-  width: min(1120px, calc(100vw - 32px)) !important;
+  width: min(1440px, calc(100vw - 32px)) !important;
   max-width: none !important;
-  margin-left: calc(50% - min(560px, 50vw - 16px)) !important;
+  margin-left: calc(50% - min(720px, 50vw - 16px)) !important;
   margin-right: 0 !important;
 }
 
@@ -27,7 +27,7 @@
   display: block !important;
   position: relative !important;
   width: 100% !important;
-  aspect-ratio: 1180 / 900;
+  aspect-ratio: 1500 / 900;
   margin: 8px 0 64px !important;
   padding: 0 !important;
   --cx-mapa-tlo: url("{{ASSETS}}map/base.svg");
@@ -61,8 +61,8 @@
   margin: 0 !important;
   padding: 0 !important;
   transform: none !important;
-  width: 14.9%;
-  height: 16.7%;
+  width: 11.73%;
+  height: 16.67%;
   z-index: 1;
 }
 {{BODY}} {{MAP}} > .wp-block-kubio-button__outer::before,
