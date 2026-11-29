@@ -225,11 +225,11 @@ const SLUG = { analiza: 'analiza', algebra: 'algebra-i-geometria', informatyka: 
 
 /* typed relationships: each shared concept has one type */
 const RTYPES = {
-  fund: ['Fundacyjna', 'one discipline supplies the language of another', '#d9c08e', ''],
-  meth: ['Metodologiczna', 'a method shared by several disciplines', '#8fb7c9', '7 5'],
+  fund: ['Fundamentalne', 'one discipline supplies the language of another', '#d9c08e', ''],
+  meth: ['Metodologiczne', 'a method shared by several disciplines', '#8fb7c9', '7 5'],
   appl: ['Teoria → zastosowanie', 'theory meeting practice', '#d98b52', '12 4 2 4'],
-  comp: ['Obliczeniowa', 'algorithms, numerics, machines', '#e0624a', '1.5 4.5'],
-  epi: ['Epistemologiczna', 'what we know and how: philosophy looking at a field', '#b9a7d6', '']
+  comp: ['Obliczeniowe', 'algorithms, numerics, machines', '#e0624a', '1.5 4.5'],
+  epi: ['Epistemologiczne', 'what we know and how: philosophy looking at a field', '#b9a7d6', '']
 };
 const NODES2 = [
   ['Teoria miary', ['analiza', 'prob'], 'fund'],

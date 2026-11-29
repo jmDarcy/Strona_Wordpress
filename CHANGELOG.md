@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.3 — 2026-11-29 · cleaner map
+
+* Map broader again (1640 × 900, up to 1600 px on screen); pillars moved out.
+* Philosophy's and linguistics' relations are routed curves that avoid
+  medallions, labels, book captions and the arch; all relations have a dark
+  casing, so they no longer merge with the architecture's lines.
+* Legend in Polish as *połączenia*: fundamentalne, teoria → zastosowanie,
+  metodologiczne, obliczeniowe, epistemologiczne.
+* Subtitle under “MAPA ZALEŻNOŚCI” removed.
+
 ## v2.2 — 2026-11-29 · the cornerstone is a link
 
 * ⊢ *formalizacja: kamień węgielny* is now an 11th map node, linked to

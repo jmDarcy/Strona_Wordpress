@@ -2,31 +2,31 @@
   "_opis": "Główne powiązania pokazane na mapie (map/elevation.svg) i w glosach płyt. typ: fund, appl, meth, comp, epi.",
   "typy": {
     "fund": {
-      "nazwa": "Fundacyjna",
+      "nazwa": "Połączenie fundamentalne",
       "opis": "one discipline supplies the language of another",
       "kolor": "#d9c08e",
       "kreska": null
     },
     "meth": {
-      "nazwa": "Metodologiczna",
+      "nazwa": "Połączenie metodologiczne",
       "opis": "a method shared by several disciplines",
       "kolor": "#8fb7c9",
       "kreska": "7 5"
     },
     "appl": {
-      "nazwa": "Teoria → zastosowanie",
+      "nazwa": "Połączenie teoria → zastosowanie",
       "opis": "theory meeting practice",
       "kolor": "#d98b52",
       "kreska": "12 4 2 4"
     },
     "comp": {
-      "nazwa": "Obliczeniowa",
+      "nazwa": "Połączenie obliczeniowe",
       "opis": "algorithms, numerics, machines",
       "kolor": "#e0624a",
       "kreska": "1.5 4.5"
     },
     "epi": {
-      "nazwa": "Epistemologiczna",
+      "nazwa": "Połączenie epistemologiczne",
       "opis": "what we know and how: philosophy looking at a field",
       "kolor": "#b9a7d6",
       "kreska": null

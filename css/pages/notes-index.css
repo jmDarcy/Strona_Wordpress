@@ -37,7 +37,7 @@
   content: "" !important;
   display: block;
   width: 100%;
-  aspect-ratio: 1500 / 900;
+  aspect-ratio: 1640 / 900;
   margin: 8px auto 64px;
   background: url("{{ASSETS}}map/base.svg") center / contain no-repeat;
 }

@@ -57,15 +57,18 @@ illustration slowly zooms (3.5 %), and the initial box glows. On touch screens
 
 ## Relationship map
 
-Five relation types, each with its own line, so colour is never the only cue:
+Five kinds of *połączenia* (connections), each with its own line, so colour
+is never the only cue. The legend under the map reads “POŁĄCZENIA:
+fundamentalne · teoria → zastosowanie · metodologiczne · obliczeniowe ·
+epistemologiczne”.
 
 | Code | Name | Meaning | Colour | Stroke |
 |---|---|---|---|---|
-| `fund` | Fundacyjna | one discipline supplies the language of another | `#d9c08e` | solid |
-| `meth` | Metodologiczna | a method shared by several disciplines | `#8fb7c9` | 7 5 |
-| `appl` | Teoria → zastosowanie | theory meeting practice | `#d98b52` | 12 4 2 4 |
-| `comp` | Obliczeniowa | algorithms, numerics, machines | `#e0624a` | 1.5 4.5 |
-| `epi` | Epistemologiczna | what we know and how: philosophy looking at a field | `#b9a7d6` | solid |
+| `fund` | Połączenie fundamentalne | one discipline supplies the language of another | `#d9c08e` | solid |
+| `meth` | Połączenie metodologiczne | a method shared by several disciplines | `#8fb7c9` | 7 5 |
+| `appl` | Połączenie teoria → zastosowanie | theory meeting practice | `#d98b52` | 12 4 2 4 |
+| `comp` | Połączenie obliczeniowe | algorithms, numerics, machines | `#e0624a` | 1.5 4.5 |
+| `epi` | Połączenie epistemologiczne | what we know and how: philosophy looking at a field | `#b9a7d6` | solid |
 
 Only 19 curated relations are drawn (the old circular map had every
 pair); each carries the concept that links the two:
@@ -92,7 +95,12 @@ pair); each carries the concept that links the two:
 | lingwistyka → ml | comp | modele językowe |
 | lingwistyka → prob | fund | teoria informacji |
 
-The map is **interactive** (see `docs/architecture.md`): at rest sparks travel
+The map is drawn at 1640 × 900 and shown up to 1600 px wide. Relations inside
+the bay are straight; the relations of the two side pillars (philosophy,
+linguistics) are curves chosen automatically to miss every medallion, label
+and book caption and to stay under the arch, and every relation has a dark
+casing, so where it crosses a line of the architecture that line visibly
+stops. The map is **interactive** (see `docs/architecture.md`): at rest sparks travel
 along all relations; hovering a discipline dims the rest, makes its relations
 flow from foundation to application with the concept on each, and the caption
 lists what it rests on and what it leads to. Phones get `map/mobile.svg`: the
