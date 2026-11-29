@@ -1,0 +1,29 @@
+/* ===================================================================
+   CODEX ILLUMINATUS · tokeny wspólne
+   Zakres: tylko strona Notatki (rozpoznawana po linku kanonicznym).
+   Znaczniki w podwójnych klamrach uzupełnia build/build.py.
+   =================================================================== */
+
+/* Inicjały: Cinzel Decorative z repozytorium (pozostałe kroje ładuje już
+   pierwszy wiersz globalnego CSS — @import Google Fonts). */
+@font-face {
+  font-family: "Codex Inicjal";
+  src: url("{{ASSETS}}fonts/cinzel-decorative-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+{{SCOPE}} {
+  --cx-noc: #0b0c0e;            /* tło całej witryny */
+  --cx-mosiadz: #b89b5e;        /* oprawa każdej płyty */
+  --cx-mosiadz-jasny: #d9c08e;
+  --cx-mosiadz-ciemny: #8a7350;
+  --cx-tusz: #ece6da;
+  --cx-tusz-cichy: #bdb6a9;
+  --cx-rubryka: #c4452f;        /* czerwień formalizacji ⊢ */
+  --cx-font-tytul: "Cinzel", Georgia, serif;
+  --cx-font-inicjal: "Codex Inicjal", "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --cx-font-tekst: "Cormorant Garamond", Georgia, serif;
+  --cx-font-kod: "IBM Plex Mono", Consolas, monospace;
+}

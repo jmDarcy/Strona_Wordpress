@@ -1,0 +1,5 @@
+node_modules/
+tools/assets/fontcss.js
+preview/codex-inline.css
+__pycache__/
+.DS_Store

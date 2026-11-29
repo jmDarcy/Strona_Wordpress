@@ -1,0 +1,2878 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Monda:wght@400;700&display=swap");
+
+/* =====================================================================
+   GLOBALNY CSS – jakubmikolajczak.pl (Kubio)
+
+   A. Strona główna        – przyciski HUD: 1. rząd zielony, 2. rząd fioletowy
+   B. Tło: kratka i smuga  – wszystkie strony poza główną
+   C. Notatki              – kafelki w stylu Gwinta, równej wielkości
+   D. Podstrony działów    – „rozdziały” z numeracją § I, § II…, kolor wg działu
+   F. Cytat na podstronach – oprawa w kolorze działu
+   S. Style bloków HTML    – oryginalne style: panel O mnie, Kontakt, CV
+   G. Kontakt i CV          – nowa oprawa (profesjonalna)
+   H. O mnie                – nowa oprawa panelu (ekscentryczna)
+   I. Strony tematów        – pakiety: notatki, test, zadania, interaktywne
+   E. Animacje i ograniczenie ruchu
+
+   ":not(#_)" – element o id "_" nie istnieje, więc ten fragment zawsze
+   pasuje. Podnosi tylko priorytet reguł ponad style Kubio. Nie usuwaj.
+   ===================================================================== */
+
+
+/* =====================================================================
+   A. STRONA GŁÓWNA – przyciski HUD (tło z wideo bez zmian)
+   ===================================================================== */
+
+/* =====================================================================
+   A. STRONA GŁÓWNA – przyciski „Sierpiński” (tło z wideo bez zmian)
+   W spoczynku: ledwo widoczny ślad trójkąta Sierpińskiego.
+   Po najechaniu: wzór się rozjaśnia i powiększa w nieskończoność
+   (fraktal jest samopodobny, więc pętla nie ma szwu).
+   Kolor: --h (odcień), --l (jasność akcentu).
+   ===================================================================== */
+
+/* 1. rząd (domyślnie): zielony */
+body.home:not(#_) .wp-block-kubio-button__outer {
+  --h: 150;
+  --l: 58%;
+  --jm-sierp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56' fill='none' stroke='white' stroke-width='.9'%3E%3Cpath d='M0 56L32 0L64 56Z M16 28H48L32 56Z M8 42H24L16 56Z M40 42H56L48 56Z M24 14H40L32 28Z'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
+  transition: transform .25s ease;
+}
+/* 2. rząd: fiolet – rozpoznawany po adresach linków */
+body.home:not(#_) .wp-block-kubio-button__outer:has(> a:is([href*="academic-projects/" i], [href*="students" i], [href*="github.io" i], [href*="substack" i], [href*="youtube" i])) {
+  --h: 272;
+  --l: 66%;
+}
+
+/* przycisk */
+body.home:not(#_) .wp-block-kubio-button__outer > .wp-block-kubio-button__link,
+body.home:not(#_) .wp-block-kubio-button__outer > .wp-block-kubio-button__link:hover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 148px;
+  padding: 13px 26px;
+  color: hsl(var(--h) 30% 88%);
+  text-decoration: none;
+  border: 1px solid hsl(var(--h) 80% var(--l) / .45);
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: hsl(var(--h) 60% 6% / .72);
+  -webkit-backdrop-filter: blur(7px);
+          backdrop-filter: blur(7px);
+  transition: color .3s ease, border-color .3s ease, box-shadow .3s ease, background-color .3s ease;
+}
+
+/* warstwa fraktala */
+body.home:not(#_) .wp-block-kubio-button__outer > .wp-block-kubio-button__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: hsl(var(--h) 95% 68%);
+  -webkit-mask: var(--jm-sierp) 0 100% / 64px 56px repeat;
+          mask: var(--jm-sierp) 0 100% / 64px 56px repeat;
+  opacity: .14;
+  transition: opacity .4s ease;
+  animation: jm-sierp-zoom 5s linear infinite paused;
+}
+/* wyłączenie efektów Kubio opartych na ::after */
+body.home:not(#_) .wp-block-kubio-button__outer > .wp-block-kubio-button__link::after,
+body.home:not(#_) .wp-block-kubio-button__outer > .wp-block-kubio-button__link:hover::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* etykieta z trójkątem */
+body.home:not(#_) .wp-block-kubio-button__outer .wp-block-kubio-button__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: .9rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: inherit;
+  transition: letter-spacing .3s ease, text-shadow .3s ease;
+}
+body.home:not(#_) .wp-block-kubio-button__outer .wp-block-kubio-button__text::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 7px;
+  background: hsl(var(--h) 90% var(--l));
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transition: transform .5s cubic-bezier(.3, .7, .2, 1), background .3s ease;
+}
+
+/* najechanie / fokus */
+body.home:not(#_) .wp-block-kubio-button__outer:is(:hover, :focus-within) {
+  z-index: 2;
+  transform: translateY(-1px);
+}
+body.home:not(#_) .wp-block-kubio-button__outer:is(:hover, :focus-within) > .wp-block-kubio-button__link {
+  color: #fff;
+  border-color: hsl(var(--h) 100% 72%);
+  background-color: hsl(var(--h) 60% 8% / .8);
+  box-shadow:
+    0 0 0 1px hsl(var(--h) 100% 70% / .3),
+    0 0 18px hsl(var(--h) 100% 55% / .45);
+}
+body.home:not(#_) .wp-block-kubio-button__outer:is(:hover, :focus-within) > .wp-block-kubio-button__link::before {
+  opacity: .55;
+  animation-play-state: running;
+}
+body.home:not(#_) .wp-block-kubio-button__outer:is(:hover, :focus-within) .wp-block-kubio-button__text {
+  letter-spacing: .16em;
+  text-shadow: 0 0 8px hsl(var(--h) 100% 62% / .75);
+}
+body.home:not(#_) .wp-block-kubio-button__outer:is(:hover, :focus-within) .wp-block-kubio-button__text::before {
+  transform: rotate(180deg);
+  background: #fff;
+}
+body.home:not(#_) .wp-block-kubio-button__outer:has(:focus-visible) {
+  outline: 1px dashed hsl(var(--h) 100% 75%);
+  outline-offset: 5px;
+}
+
+/* powiększenie x2 zakotwiczone w lewym dolnym rogu = ten sam obraz, pętla bez szwu */
+@keyframes jm-sierp-zoom {
+  from { -webkit-mask-size: 64px 56px;   mask-size: 64px 56px; }
+  to   { -webkit-mask-size: 128px 112px; mask-size: 128px 112px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home:not(#_) .wp-block-kubio-button__outer > .wp-block-kubio-button__link::before { animation: none !important; }
+  body.home:not(#_) .wp-block-kubio-button__outer .wp-block-kubio-button__text,
+  body.home:not(#_) .wp-block-kubio-button__outer .wp-block-kubio-button__text::before { transition: none !important; }
+}
+/* Stała maska; powiększana jest cała warstwa */
+body.home:not(#_) .wp-block-kubio-button__outer
+> .wp-block-kubio-button__link::before {
+  -webkit-mask-size: 64px 56px;
+          mask-size: 64px 56px;
+
+  transform-origin: left bottom;
+  animation: jm-sierp-scale 5s linear infinite paused;
+}
+
+@keyframes jm-sierp-scale {
+  from { transform: scale(1); }
+  to   { transform: scale(2); }
+}
+/* =====================================================================
+   B. TŁO – ciemna kratka i smuga światła
+   (wszystkie strony poza stroną główną)
+   Chcesz wyłączyć tło? Usuń całą sekcję B.
+   ===================================================================== */
+
+body:not(.home):not(#_) {
+  background-color: #0b0c0e !important;
+  counter-reset: jm-rozdzial jm-pakiet;
+}
+/* przezroczyste tła sekcji Kubio, żeby było widać animację */
+body:not(.home):not(#_) :is([class*="wp-block-kubio-section__outer"], [class*="wp-block-kubio-section__inner"],
+        [class*="wp-block-kubio-row__inner"], [class*="wp-block-kubio-column__inner"],
+        .wp-site-blocks, #page, .site, .site-content, main) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body:not(.home):not(#_) .background-wrapper { display: none !important; }
+
+/* jasny tekst na ciemnym tle */
+body:not(.home):not(#_) :is(h1, h2, h3, h4, h5, h6) { color: #ece6da; }
+body:not(.home):not(#_) :is(p, li, blockquote, figcaption, td, th, dt, dd, label) { color: #d6d1c8; }
+body:not(.home):not(#_) a:not(.wp-block-kubio-button__link) { color: #d9c08e; }
+body:not(.home):not(#_) a:not(.wp-block-kubio-button__link):hover { color: #f0dcae; }
+
+/* warstwa 1: papier milimetrowy dryfujący po skosie + winieta */
+body:not(.home):not(#_)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 200px 200px,
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 200px 200px,
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.55) 90%) 0 0 / 100% 100% no-repeat;
+  animation: jm-kratka 60s linear infinite;
+}
+/* warstwa 2: miękka smuga światła przechodząca co kilkanaście sekund */
+body:not(.home):not(#_)::after {
+  content: "";
+  position: fixed;
+  top: -50%; bottom: -50%; left: 0;
+  width: 55vw;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,250,240,.05) 45%, rgba(255,250,240,.075) 50%, rgba(255,250,240,.05) 55%, transparent);
+  transform: translateX(-60vw) rotate(18deg);
+  animation: jm-smuga 14s ease-in-out infinite;
+}
+
+
+/* =====================================================================
+   C. NOTATKI – kafelki w stylu Gwinta (przyciski prowadzące do /Notatki/…)
+   ===================================================================== */
+
+body:not(.home):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]) {
+  --h: 270;
+  --mosiadz: #8a7350;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: auto;
+  margin: 0;
+  transition: transform .25s ease;
+}
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]) > .wp-block-kubio-button__link,
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]) > .wp-block-kubio-button__link:hover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 150px;                  /* stała wysokość – wszystkie kafelki równe */
+  min-height: 0;
+  padding: 18px 30px 18px 32px;
+  container-type: inline-size;   /* pozwala dopasować pismo do szerokości kafelka */
+  overflow: hidden;
+  color: #cfc6b4;
+  text-align: left;
+  text-decoration: none;
+  border: 1px solid #2e2922;
+  border-radius: 0;
+  outline: none;
+  background:
+    linear-gradient(var(--mosiadz), var(--mosiadz)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) top right / 14px 1px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) top right / 1px 14px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) bottom left / 14px 1px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) bottom left / 1px 14px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) bottom right / 1px 14px no-repeat,
+    linear-gradient(180deg, #1d1b20 0%, #141217 55%, #0f0d11 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.05),
+    inset 0 0 0 1px rgba(0,0,0,.7),
+    0 6px 14px rgba(0,0,0,.55);
+  transition: box-shadow .25s ease, color .25s ease, border-color .25s ease;
+}
+/* proporzec działu */
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]) > .wp-block-kubio-button__link::before {
+  content: "";
+  position: absolute;
+  left: 9px; top: -1px; bottom: 12px;
+  width: 10px;
+  background: linear-gradient(180deg, hsl(var(--h) 45% 36%), hsl(var(--h) 50% 20%));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
+  transition: filter .25s ease;
+}
+/* klejnot w rogu */
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]) > .wp-block-kubio-button__link::after {
+  content: "";
+  position: absolute;
+  right: 12px; bottom: 12px;
+  width: 10px; height: 10px;
+  transform: rotate(45deg);
+  background: hsl(var(--h) 55% 38%);
+  border: 1px solid #8a7350;
+  transition: background .25s ease, box-shadow .25s ease;
+}
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]) .wp-block-kubio-button__text {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  font-size: min(1rem, 8cqi);    /* najdłuższe słowo zawsze mieści się w jednej linii */
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+  color: inherit;
+  transition: text-shadow .25s ease;
+}
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i])::before,
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i])::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity .3s ease;
+}
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i])::before {
+  inset: -30% -12%;
+  background: radial-gradient(closest-side,
+    hsl(var(--h) 100% 62% / .85),
+    hsl(var(--h) 95% 45% / .45) 45%,
+    hsl(var(--h) 90% 30% / .15) 65%,
+    transparent 78%);
+  filter: blur(6px);
+}
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i])::after {
+  inset: -58% -24%;
+  background:
+    radial-gradient(circle at 18% 30%, hsl(var(--h) 100% 85%) 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 22%, hsl(var(--h) 100% 80%) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 84% 70%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 30% 76%, hsl(var(--h) 100% 80%) 0 1.2px, transparent 2.2px),
+    repeating-conic-gradient(from 2deg, hsl(var(--h) 100% 72% / .75) 0deg 1.2deg, transparent 1.2deg 11deg),
+    repeating-conic-gradient(from 0deg, hsl(var(--h) 100% 55% / .35) 0deg 4deg, transparent 4deg 27deg);
+  -webkit-mask: radial-gradient(closest-side, #000 22%, rgba(0,0,0,.6) 45%, transparent 70%);
+          mask: radial-gradient(closest-side, #000 22%, rgba(0,0,0,.6) 45%, transparent 70%);
+  filter: blur(.6px);
+  animation: jm-obrot 22s linear infinite paused;
+}
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):is(:hover, :focus-within) {
+  z-index: 2;
+  transform: translateY(-2px);
+  --mosiadz: hsl(var(--h) 80% 72%);
+}
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):is(:hover, :focus-within)::before { opacity: 1; animation: jm-migotanie 2.8s ease-in-out infinite; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):is(:hover, :focus-within)::after { opacity: 1; animation-play-state: running; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):is(:hover, :focus-within) > .wp-block-kubio-button__link {
+  color: #f4ecda;
+  border-color: hsl(var(--h) 60% 45%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    inset 0 0 0 1px rgba(0,0,0,.7),
+    inset 0 0 22px hsl(var(--h) 90% 45% / .22),
+    0 0 0 1px hsl(var(--h) 100% 75% / .55),
+    0 0 10px 1px hsl(var(--h) 100% 60% / .75),
+    0 0 30px 4px hsl(var(--h) 95% 45% / .35);
+}
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):is(:hover, :focus-within) > .wp-block-kubio-button__link::before { filter: saturate(1.6) brightness(1.35); }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):is(:hover, :focus-within) > .wp-block-kubio-button__link::after {
+  background: hsl(var(--h) 100% 70%);
+  box-shadow: 0 0 6px 1px hsl(var(--h) 100% 65%), 0 0 14px 3px hsl(var(--h) 100% 50% / .6);
+}
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):is(:hover, :focus-within) .wp-block-kubio-button__text { text-shadow: 0 0 10px hsl(var(--h) 100% 60% / .55); }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]) > .wp-block-kubio-button__link:focus-visible { outline: 2px solid hsl(var(--h) 90% 70%); outline-offset: 4px; }
+
+/* kolory działów – kolejność ma znaczenie ("matematyka" przed "matematyka-aktuarialna") */
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/matematyka" i])             { --h: 270; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/mat-fin" i])                { --h: 252; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/probabilistyka" i])         { --h: 234; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/statystyka" i])             { --h: 216; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/matematyka-aktuarialna" i]) { --h: 288; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/procesy-stochastyczne" i])  { --h: 306; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/badania" i])                { --h: 198; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/informatyka" i])            { --h: 180; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/lingwistyka" i])            { --h: 36;  }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/programowanie" i])          { --h: 162; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/data-science" i])           { --h: 144; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/notatki/ai" i])             { --h: 324; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/ekonomia" i])               { --h: 54;  }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/ekonometria" i])            { --h: 72;  }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/fizyka" i])                 { --h: 0;   }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/rynki-finansowe" i])        { --h: 90;  }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/ubezpieczenia" i])          { --h: 108; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/systemy" i])                { --h: 342; }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/filozofia" i])              { --h: 18;  }
+body:not(.home):not(#_) .wp-block-kubio-button__outer:has(> a[href*="/notatki/" i]):has(> a[href*="/varia" i])                  { --h: 126; }
+
+
+/* =====================================================================
+   D. PODSTRONY DZIAŁÓW – „rozdziały” z numeracją § I, § II…
+
+   Dotyczy przycisków Kubio poza stroną główną, które NIE prowadzą
+   do /notatki/ (te obsługuje sekcja C).
+
+     D1. Siatka kafelków
+     D2. Kafelek: ramka, numer paragrafu, tytuł, poświata
+     D3. Najechanie i fokus
+     D4. Kolor działu – rozpoznawany po adresie strony
+     D5. Poprawki układu: podwójne <br>, wyrównanie kolumn
+
+   JAK DZIAŁA NUMERACJA
+     • licznik jm-rozdzial jest zerowany na <body>   (sekcja B),
+     • zwiększany na każdym kafelku (.__outer)        (D2),
+     • wypisywany w ::before linku jako „§ I”, „§ II”… (D2).
+
+   UWAGA: linku ani kafelka nie wolno robić kontenerem (container-type).
+   Kontener dostaje wbudowane „style containment”, które odcina liczniki
+   z zewnątrz – wtedy każdy kafelek pokazuje „§ 0”.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   D1. SIATKA KAFELKÓW
+   --------------------------------------------------------------------- */
+
+body:not(.home):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a:not([href*="/notatki/" i])) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 26px;
+  margin: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   D2. KAFELEK
+   --------------------------------------------------------------------- */
+
+/* opakowanie: tu rośnie licznik */
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])) {
+  --h: var(--jm-dzial, 270);
+
+  counter-increment: jm-rozdzial;
+
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: auto;
+  margin: 0;
+  transition: transform .3s ease;
+}
+
+/* poświata za kafelkiem (widoczna po najechaniu) */
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i]))::before {
+  content: "";
+  position: absolute;
+  inset: -35% -14%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+
+  background:
+    radial-gradient(closest-side, hsl(var(--h) 100% 62% / .55), hsl(var(--h) 90% 40% / .2) 50%, transparent 75%),
+    repeating-conic-gradient(from 3deg, hsl(var(--h) 100% 75% / .45) 0deg 1deg, transparent 1deg 12deg);
+  -webkit-mask: radial-gradient(closest-side, #000 25%, rgba(0, 0, 0, .5) 50%, transparent 72%);
+          mask: radial-gradient(closest-side, #000 25%, rgba(0, 0, 0, .5) 50%, transparent 72%);
+  filter: blur(1px);
+
+  transition: opacity .35s ease;
+  animation: jm-obrot 40s linear infinite paused;
+}
+
+/* sam przycisk (stan :hover powtórzony, żeby wygrać ze stylami Kubio) */
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])) > .wp-block-kubio-button__link,
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])) > .wp-block-kubio-button__link:hover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;      /* nadmiar tekstu idzie w dół, nie nad kafelek */
+  align-items: flex-start;
+  width: 100%;
+  height: 196px;                     /* stała wysokość – wszystkie kafelki równe */
+  min-height: 0;
+  padding: 20px 26px 24px;
+  overflow: hidden;
+  /* BEZ container-type – patrz uwaga w nagłówku sekcji */
+
+  color: #e7e1d6;
+  text-align: left;
+  text-decoration: none;
+
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-top: 2px solid hsl(var(--h) 55% 55% / .7);
+  border-radius: 0;
+  outline: none;
+
+  background:
+    /* kreska pod tytułem – rozwija się po najechaniu (D3) */
+    linear-gradient(90deg, hsl(var(--h) 90% 68%), hsl(var(--h) 90% 60% / .15)) 26px calc(100% - 12px) / 0 1px no-repeat,
+    /* tło kafelka */
+    linear-gradient(180deg, rgba(24, 24, 28, .9), rgba(12, 12, 15, .94)) 0 0 / 100% 100% no-repeat;
+  -webkit-backdrop-filter: blur(3px);
+          backdrop-filter: blur(3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .45);
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease,
+    color .3s ease,
+    background-size .45s cubic-bezier(.3, .7, .2, 1);
+}
+
+/* numer paragrafu: § I, § II… */
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])) > .wp-block-kubio-button__link::before {
+  content: "§ " counter(jm-rozdzial, upper-roman);
+  margin-bottom: 10px;
+
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  font-size: .74rem;
+  letter-spacing: .24em;
+  color: hsl(var(--h) 60% 68%);
+
+  transition: color .3s ease, text-shadow .3s ease;
+}
+
+/* ::after linku nieużywane – wyłączamy też efekty hover Kubio, które na nim bazują */
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])) > .wp-block-kubio-button__link::after,
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])) > .wp-block-kubio-button__link:hover::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* tytuł */
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])) .wp-block-kubio-button__text {
+  display: inline-block;
+
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  font-size: min(1rem, 4.4vw);       /* zmniejsza się tylko na bardzo wąskich ekranach */
+  line-height: 1.45;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: inherit;
+
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+
+
+/* ---------------------------------------------------------------------
+   D3. NAJECHANIE I FOKUS
+   --------------------------------------------------------------------- */
+
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])):is(:hover, :focus-within) {
+  z-index: 2;
+  transform: translateY(-2px);
+}
+
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])):is(:hover, :focus-within)::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])):is(:hover, :focus-within) > .wp-block-kubio-button__link {
+  color: #fff;
+  border-color: hsl(var(--h) 70% 60% / .6);
+  border-top-color: hsl(var(--h) 90% 70%);
+  background-size: calc(100% - 52px) 1px, 100% 100%;   /* rozwija kreskę pod tytułem */
+  box-shadow:
+    0 0 0 1px hsl(var(--h) 100% 75% / .25),
+    0 0 16px 2px hsl(var(--h) 100% 60% / .45),
+    0 10px 22px rgba(0, 0, 0, .5);
+}
+
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])):is(:hover, :focus-within) > .wp-block-kubio-button__link::before {
+  color: hsl(var(--h) 100% 82%);
+  text-shadow: 0 0 8px hsl(var(--h) 100% 65% / .8);
+}
+
+body:not(.home):not(#_) .wp-block-kubio-button__outer:not(:has(> a[href*="/notatki/" i])) > .wp-block-kubio-button__link:focus-visible {
+  outline: 2px solid hsl(var(--h) 90% 72%);
+  outline-offset: 4px;
+}
+
+
+/* ---------------------------------------------------------------------
+   D4. KOLOR DZIAŁU – rozpoznawany po adresie strony (link canonical)
+   Te same odcienie co kafelki na stronie Notatki (sekcja C).
+   --------------------------------------------------------------------- */
+
+html:has(link[rel="canonical"]:is([href$="/matematyka/" i],             [href$="/matematyka" i]))             body { --jm-dzial: 270; }
+html:has(link[rel="canonical"]:is([href$="/mat-fin/" i],                [href$="/mat-fin" i]))                body { --jm-dzial: 252; }
+html:has(link[rel="canonical"]:is([href$="/probabilistyka/" i],         [href$="/probabilistyka" i]))         body { --jm-dzial: 234; }
+html:has(link[rel="canonical"]:is([href$="/statystyka/" i],             [href$="/statystyka" i]))             body { --jm-dzial: 216; }
+html:has(link[rel="canonical"]:is([href$="/matematyka-aktuarialna/" i], [href$="/matematyka-aktuarialna" i])) body { --jm-dzial: 288; }
+html:has(link[rel="canonical"]:is([href$="/procesy-stochastyczne/" i],  [href$="/procesy-stochastyczne" i]))  body { --jm-dzial: 306; }
+html:has(link[rel="canonical"]:is([href$="/badania/" i],                [href$="/badania" i]))                body { --jm-dzial: 198; }
+html:has(link[rel="canonical"]:is([href$="/informatyka/" i],            [href$="/informatyka" i]))            body { --jm-dzial: 180; }
+html:has(link[rel="canonical"]:is([href$="/lingwistyka/" i],            [href$="/lingwistyka" i]))            body { --jm-dzial: 36;  }
+html:has(link[rel="canonical"]:is([href$="/programowanie/" i],          [href$="/programowanie" i]))          body { --jm-dzial: 162; }
+html:has(link[rel="canonical"]:is([href$="/data-science/" i],           [href$="/data-science" i]))           body { --jm-dzial: 144; }
+html:has(link[rel="canonical"]:is([href$="/ai/" i],                     [href$="/ai" i]))                     body { --jm-dzial: 324; }
+html:has(link[rel="canonical"]:is([href$="/ekonomia/" i],               [href$="/ekonomia" i]))               body { --jm-dzial: 54;  }
+html:has(link[rel="canonical"]:is([href$="/ekonometria/" i],            [href$="/ekonometria" i]))            body { --jm-dzial: 72;  }
+html:has(link[rel="canonical"]:is([href$="/fizyka/" i],                 [href$="/fizyka" i]))                 body { --jm-dzial: 0;   }
+html:has(link[rel="canonical"]:is([href$="/rynki-finansowe/" i],        [href$="/rynki-finansowe" i]))        body { --jm-dzial: 90;  }
+html:has(link[rel="canonical"]:is([href$="/ubezpieczenia/" i],          [href$="/ubezpieczenia" i]))          body { --jm-dzial: 108; }
+html:has(link[rel="canonical"]:is([href$="/systemy/" i],                [href$="/systemy" i]))                body { --jm-dzial: 342; }
+html:has(link[rel="canonical"]:is([href$="/filozofia/" i],              [href$="/filozofia" i]))              body { --jm-dzial: 18;  }
+html:has(link[rel="canonical"]:is([href$="/varia/" i],                  [href$="/varia" i]))                  body { --jm-dzial: 126; }
+
+
+/* ---------------------------------------------------------------------
+   D5. POPRAWKI UKŁADU (dotyczą także kafelków Notatek)
+   --------------------------------------------------------------------- */
+
+/* ręczne złamania linii (Enter w edytorze): podwójne <br> → pojedyncze */
+body:not(#_) .wp-block-kubio-button__text br + br {
+  display: none !important;
+}
+
+/* kolumny z przyciskami zaczynają się na tej samej wysokości */
+body:not(.home):not(#_) :is(
+  [class*="wp-block-kubio-column__inner"],
+  [class*="wp-block-kubio-column__align"],
+  .wp-block-kubio-buttongroup__outer,
+  .wp-block-kubio-buttongroup__spacing
+):has(.wp-block-kubio-button__outer) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+body:not(.home):not(#_) [class*="wp-block-kubio-column__align"]:has(.wp-block-kubio-button__outer) {
+  align-self: flex-start !important;
+  justify-content: flex-start !important;
+}
+
+/* puste akapity i nagłówki w tych kolumnach nie zabierają miejsca */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-button__outer) :is(p, h1, h2, h3, h4, h5, h6):empty {
+  display: none !important;
+}
+/* =====================================================================
+   F. CYTAT NA PODSTRONACH
+   Cytat = akapit/nagłówek złożony w całości kursywą; autor = następny
+   akapit/nagłówek. Kolor – ten sam co kafelki działu.
+   ===================================================================== */
+
+body:not(.home):not(#_):has(:is(.wp-block-kubio-button__outer, .wp-block-kubio-link__outer)) :is(p, h1, h2, h3, h4, h5, h6):has(> :is(em, i):only-child) {
+  --h: var(--jm-dzial, 270);
+  position: relative;
+  isolation: isolate;
+  max-width: 760px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-top: 34px;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  line-height: 1.3;
+  color: #f1ebdf;
+  text-shadow: 0 0 22px hsl(var(--h) 90% 55% / .25);
+  animation: jm-cytat 1.4s ease-out both;
+}
+body:not(.home):not(#_):has(:is(.wp-block-kubio-button__outer, .wp-block-kubio-link__outer)) :is(p, h1, h2, h3, h4, h5, h6):has(> :is(em, i):only-child) > :is(em, i) {
+  font: inherit;
+  color: inherit;
+}
+/* linia z rombem nad cytatem */
+body:not(.home):not(#_):has(:is(.wp-block-kubio-button__outer, .wp-block-kubio-link__outer)) :is(p, h1, h2, h3, h4, h5, h6):has(> :is(em, i):only-child)::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 50%;
+  width: min(420px, 80%);
+  height: 11px;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(45deg, transparent 42%, hsl(var(--h) 60% 62%) 42% 58%, transparent 58%) center / 11px 11px no-repeat,
+    linear-gradient(-45deg, transparent 42%, hsl(var(--h) 60% 62%) 42% 58%, transparent 58%) center / 11px 11px no-repeat,
+    linear-gradient(90deg, transparent, hsl(var(--h) 40% 50% / .7) 30%, transparent calc(50% - 12px), transparent calc(50% + 12px), hsl(var(--h) 40% 50% / .7) 70%, transparent) center / 100% 1px no-repeat;
+}
+/* duży cudzysłów w tle */
+body:not(.home):not(#_):has(:is(.wp-block-kubio-button__outer, .wp-block-kubio-link__outer)) :is(p, h1, h2, h3, h4, h5, h6):has(> :is(em, i):only-child)::after {
+  content: "\201E";
+  position: absolute;
+  left: 50%; top: 0;
+  z-index: -1;
+  transform: translate(-50%, -18%);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: normal;
+  font-size: 7rem;
+  line-height: 1;
+  color: hsl(var(--h) 60% 55% / .18);
+}
+
+/* autor */
+body:not(.home):not(#_):has(:is(.wp-block-kubio-button__outer, .wp-block-kubio-link__outer)) :is(p, h1, h2, h3, h4, h5, h6):has(> :is(em, i):only-child) + :is(p, h1, h2, h3, h4, h5, h6),
+body:not(.home):not(#_):has(:is(.wp-block-kubio-button__outer, .wp-block-kubio-link__outer)) :has(> :is(p, h1, h2, h3, h4, h5, h6) > :is(em, i):only-child) + * > :is(p, h1, h2, h3, h4, h5, h6):first-child {
+  --h: var(--jm-dzial, 270);
+  position: relative;
+  max-width: 760px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-bottom: 30px;
+  text-align: center;
+  font-family: "Cinzel", Georgia, serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: hsl(var(--h) 45% 72%);
+  animation: jm-cytat 1.4s ease-out .15s both;
+}
+body:not(.home):not(#_):has(:is(.wp-block-kubio-button__outer, .wp-block-kubio-link__outer)) :is(p, h1, h2, h3, h4, h5, h6):has(> :is(em, i):only-child) + :is(p, h1, h2, h3, h4, h5, h6)::before,
+body:not(.home):not(#_):has(:is(.wp-block-kubio-button__outer, .wp-block-kubio-link__outer)) :has(> :is(p, h1, h2, h3, h4, h5, h6) > :is(em, i):only-child) + * > :is(p, h1, h2, h3, h4, h5, h6):first-child::before {
+  content: "— ";
+  letter-spacing: 0;
+}
+/* linia z rombem pod autorem */
+body:not(.home):not(#_):has(:is(.wp-block-kubio-button__outer, .wp-block-kubio-link__outer)) :is(p, h1, h2, h3, h4, h5, h6):has(> :is(em, i):only-child) + :is(p, h1, h2, h3, h4, h5, h6)::after,
+body:not(.home):not(#_):has(:is(.wp-block-kubio-button__outer, .wp-block-kubio-link__outer)) :has(> :is(p, h1, h2, h3, h4, h5, h6) > :is(em, i):only-child) + * > :is(p, h1, h2, h3, h4, h5, h6):first-child::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 50%;
+  width: min(420px, 80%);
+  height: 11px;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(45deg, transparent 42%, hsl(var(--h) 60% 62%) 42% 58%, transparent 58%) center / 11px 11px no-repeat,
+    linear-gradient(-45deg, transparent 42%, hsl(var(--h) 60% 62%) 42% 58%, transparent 58%) center / 11px 11px no-repeat,
+    linear-gradient(90deg, transparent, hsl(var(--h) 40% 50% / .7) 30%, transparent calc(50% - 12px), transparent calc(50% + 12px), hsl(var(--h) 40% 50% / .7) 70%, transparent) center / 100% 1px no-repeat;
+}
+
+
+/* =====================================================================
+   E. ANIMACJE I OGRANICZENIE RUCHU
+   ===================================================================== */
+@keyframes jm-obrot { to { rotate: 360deg; } }
+@keyframes jm-cytat {
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes jm-kratka { to { background-position: 200px 200px, 200px 200px, 40px 40px, 40px 40px, 0 0; } }
+@keyframes jm-smuga {
+  0%   { transform: translateX(-60vw) rotate(18deg); }
+  60%  { transform: translateX(110vw) rotate(18deg); }
+  100% { transform: translateX(110vw) rotate(18deg); }
+}
+@keyframes jm-migotanie {
+  0%, 100% { filter: blur(6px) brightness(1); }
+  37%      { filter: blur(6px) brightness(.82); }
+  41%      { filter: blur(6px) brightness(1.1); }
+  70%      { filter: blur(6px) brightness(.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(#_)::before,
+  body:not(#_)::after,
+  body:not(#_) .wp-block-kubio-button__outer,
+  body:not(#_) .wp-block-kubio-button__outer::before,
+  body:not(#_) .wp-block-kubio-button__outer::after,
+  body:not(#_) .wp-block-kubio-button__link::after,
+  body:not(#_) :is(p, h1, h2, h3, h4, h5, h6) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* =====================================================================
+   S. STYLE BLOKÓW HTML – oryginalne style z Twoich plików (bez zmian)
+   Sekcje G i H poniżej nadpisują ich wygląd. Nie usuwaj tej sekcji –
+   odpowiada za układ bloków (siatki, plaster miodu, mechanika poświaty).
+   ===================================================================== */
+
+/* ---------- S1. Panel „Po godzinach” (O mnie) ---------- */
+.bg-honeycomb {
+  --bg-panel: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: rgba(230, 237, 243, 0.74);
+  --muted: #8b949e;
+  --accent: #38ff9c;
+  --secondary: #a3b0fb;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --body: "Monda", "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Liberation Mono", monospace;
+
+  box-sizing: border-box;
+  position: relative;
+  left: 50%;
+  width: min(1600px, calc(100vw - 32px));
+  max-width: none;
+  margin: 64px 0;
+  color: var(--text);
+  font-family: var(--body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  transform: translateX(-50%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg-honeycomb *,
+.bg-honeycomb *::before,
+.bg-honeycomb *::after {
+  box-sizing: border-box;
+}
+
+.bg-honeycomb__window {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid rgba(163, 176, 251, 0.22);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(56, 255, 156, 0.13), transparent 34%),
+    radial-gradient(circle at 94% 88%, rgba(192, 132, 252, 0.12), transparent 38%),
+    var(--bg-panel);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.46),
+    0 0 62px rgba(56, 255, 156, 0.06);
+}
+
+.bg-honeycomb__window::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 34px 34px;
+  content: "";
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+  pointer-events: none;
+}
+
+.bg-honeycomb__intro,
+.bg-honeycomb-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.bg-honeycomb__intro {
+  max-width: 760px;
+  margin: 0 auto clamp(28px, 5vw, 48px);
+  text-align: center;
+}
+
+/* Wąski guard chroni etykietę przed globalnymi stylami motywu WordPress. */
+.bg-honeycomb .bg-honeycomb__kicker.bg-honeycomb__wp-guard {
+  margin: 0 0 0.75rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--accent) !important;
+  -webkit-text-fill-color: var(--accent) !important;
+  font-family: var(--mono) !important;
+  font-size: 0.72rem !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  text-transform: uppercase !important;
+}
+
+.bg-honeycomb .bg-honeycomb__title {
+  margin: 0 0 0.8rem;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.bg-honeycomb .bg-honeycomb__lead {
+  max-width: 62ch;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: clamp(0.88rem, 1.6vw, 1rem);
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+/*
+ * Osiem wąskich kolumn odpowiada czterem pełnym kafelkom. Wariant --offset
+ * zaczyna drugi rząd od kolumny 2, czyli przesuwa go o pół szerokości kafelka.
+ */
+.bg-honeycomb-panel {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+
+.bg-honeycomb-panel > .border-glow-card {
+  grid-column: span 2;
+}
+
+.bg-honeycomb-panel--offset > .border-glow-card:nth-child(5) {
+  grid-column: 2 / span 2;
+}
+
+.bg-honeycomb-panel--offset > .border-glow-card:nth-child(6) {
+  grid-column: 4 / span 2;
+}
+
+.bg-honeycomb-panel--offset > .border-glow-card:nth-child(7) {
+  grid-column: 6 / span 2;
+}
+
+/* Bazowa mechanika BorderGlow została zachowana z pliku źródłowego. */
+.bg-honeycomb .border-glow-card {
+  --edge-proximity: 0;
+  --cursor-angle: 45deg;
+  --edge-sensitivity: 30;
+  --color-sensitivity: calc(var(--edge-sensitivity) + 20);
+  --border-radius: 22px;
+  --glow-padding: 34px;
+  --cone-spread: 25;
+  --card-bg: #161b22;
+  --gradient-one: radial-gradient(at 80% 55%, #c084fc 0, transparent 50%);
+  --gradient-two: radial-gradient(at 69% 34%, #f472b6 0, transparent 50%);
+  --gradient-three: radial-gradient(at 8% 6%, #38bdf8 0, transparent 50%);
+  --gradient-four: radial-gradient(at 41% 38%, #c084fc 0, transparent 50%);
+  --gradient-five: radial-gradient(at 86% 85%, #f472b6 0, transparent 50%);
+  --gradient-six: radial-gradient(at 82% 18%, #38bdf8 0, transparent 50%);
+  --gradient-seven: radial-gradient(at 51% 4%, #f472b6 0, transparent 50%);
+  --gradient-base: linear-gradient(#c084fc 0 100%);
+
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 250px;
+  aspect-ratio: auto;
+  overflow: visible;
+  isolation: isolate;
+  border: 1px solid rgba(163, 176, 251, 0.2);
+  border-radius: var(--border-radius);
+  color: var(--text);
+  background: var(--card-bg);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+  text-decoration: none;
+  transform: translate3d(0, 0, 0.01px);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+@media (hover: hover) {
+  .bg-honeycomb .border-glow-card:hover {
+    --edge-proximity: 100;
+    border-color: rgba(163, 176, 251, 0.42);
+    box-shadow:
+      0 22px 58px rgba(0, 0, 0, 0.34),
+      0 0 26px rgba(56, 255, 156, 0.13),
+      0 0 42px rgba(192, 132, 252, 0.09);
+    color: var(--text);
+    text-decoration: none;
+    transform: translateY(-4px) translate3d(0, 0, 0.01px);
+  }
+}
+
+.bg-honeycomb .border-glow-card:focus-visible {
+  --edge-proximity: 100;
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.bg-honeycomb .border-glow-card::before,
+.bg-honeycomb .border-glow-card::after,
+.bg-honeycomb .border-glow-card > .edge-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  content: "";
+  transition: opacity 0.25s ease-out;
+}
+
+.bg-honeycomb .border-glow-card:not(:hover):not(:focus-visible)::before,
+.bg-honeycomb .border-glow-card:not(:hover):not(:focus-visible)::after,
+.bg-honeycomb .border-glow-card:not(:hover):not(:focus-visible) > .edge-light {
+  opacity: 0;
+  transition: opacity 0.75s ease-in-out;
+}
+
+.bg-honeycomb .border-glow-card::before {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card-bg) 0 100%) padding-box,
+    linear-gradient(rgb(255 255 255 / 0%) 0% 100%) border-box,
+    var(--gradient-one) border-box,
+    var(--gradient-two) border-box,
+    var(--gradient-three) border-box,
+    var(--gradient-four) border-box,
+    var(--gradient-five) border-box,
+    var(--gradient-six) border-box,
+    var(--gradient-seven) border-box,
+    var(--gradient-base) border-box;
+  opacity: calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+  mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    black calc(var(--cone-spread) * 1%),
+    transparent calc((var(--cone-spread) + 15) * 1%),
+    transparent calc((100 - var(--cone-spread) - 15) * 1%),
+    black calc((100 - var(--cone-spread)) * 1%)
+  );
+}
+
+.bg-honeycomb .border-glow-card::after {
+  border: 1px solid transparent;
+  background:
+    var(--gradient-one) padding-box,
+    var(--gradient-two) padding-box,
+    var(--gradient-three) padding-box,
+    var(--gradient-four) padding-box,
+    var(--gradient-five) padding-box,
+    var(--gradient-six) padding-box,
+    var(--gradient-seven) padding-box,
+    var(--gradient-base) padding-box;
+  mask-image:
+    linear-gradient(to bottom, black, black),
+    radial-gradient(ellipse at 50% 50%, black 40%, transparent 65%),
+    radial-gradient(ellipse at 66% 66%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 66% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 66%, black 5%, transparent 40%),
+    conic-gradient(from var(--cursor-angle) at center, transparent 5%, black 15%, black 85%, transparent 95%);
+  mask-composite: subtract, add, add, add, add, add;
+  opacity: calc(var(--fill-opacity, 0.5) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+  mix-blend-mode: soft-light;
+}
+
+.bg-honeycomb .border-glow-card > .edge-light {
+  inset: calc(var(--glow-padding) * -1);
+  z-index: 1;
+  pointer-events: none;
+  mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    black 2.5%,
+    transparent 10%,
+    transparent 90%,
+    black 97.5%
+  );
+  opacity: calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)));
+  mix-blend-mode: plus-lighter;
+}
+
+.bg-honeycomb .border-glow-card > .edge-light::before {
+  position: absolute;
+  inset: var(--glow-padding);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--glow-color, hsl(40deg 80% 80% / 100%)),
+    inset 0 0 1px 0 var(--glow-color-60, hsl(40deg 80% 80% / 60%)),
+    inset 0 0 3px 0 var(--glow-color-50, hsl(40deg 80% 80% / 50%)),
+    inset 0 0 6px 0 var(--glow-color-40, hsl(40deg 80% 80% / 40%)),
+    inset 0 0 15px 0 var(--glow-color-30, hsl(40deg 80% 80% / 30%)),
+    inset 0 0 25px 2px var(--glow-color-20, hsl(40deg 80% 80% / 20%)),
+    inset 0 0 50px 2px var(--glow-color-10, hsl(40deg 80% 80% / 10%)),
+    0 0 1px 0 var(--glow-color-60, hsl(40deg 80% 80% / 60%)),
+    0 0 3px 0 var(--glow-color-50, hsl(40deg 80% 80% / 50%)),
+    0 0 6px 0 var(--glow-color-40, hsl(40deg 80% 80% / 40%)),
+    0 0 15px 0 var(--glow-color-30, hsl(40deg 80% 80% / 30%)),
+    0 0 25px 2px var(--glow-color-20, hsl(40deg 80% 80% / 20%)),
+    0 0 50px 2px var(--glow-color-10, hsl(40deg 80% 80% / 10%));
+  content: "";
+}
+
+.bg-honeycomb .border-glow-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  padding: clamp(16px, 2.4vw, 24px);
+  border-radius: inherit;
+  text-align: center;
+}
+
+.bg-honeycomb-card__icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  margin-bottom: 0.8rem;
+  place-items: center;
+  border: 1px solid rgba(56, 255, 156, 0.2);
+  border-radius: 14px;
+  color: var(--accent);
+  background: rgba(56, 255, 156, 0.06);
+}
+
+.bg-honeycomb-card__icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+}
+
+.bg-honeycomb-card__status {
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.bg-honeycomb-card__status--live {
+  color: var(--accent);
+}
+
+.bg-honeycomb .bg-honeycomb-card__title {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.bg-honeycomb .bg-honeycomb-card__description {
+  margin: 0.55rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.48;
+  text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+  .bg-honeycomb-panel {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 700px;
+  }
+
+  .bg-honeycomb .border-glow-card {
+    min-height: 225px;
+  }
+
+  .bg-honeycomb-panel--offset > .border-glow-card:nth-child(4),
+  .bg-honeycomb-panel--offset > .border-glow-card:nth-child(6) {
+    grid-column: 2 / span 2;
+  }
+
+  .bg-honeycomb-panel--offset > .border-glow-card:nth-child(5),
+  .bg-honeycomb-panel--offset > .border-glow-card:nth-child(7) {
+    grid-column: 4 / span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .bg-honeycomb {
+    width: calc(100vw - 24px);
+    margin: 40px 0;
+  }
+
+  .bg-honeycomb__window {
+    padding: 28px 18px;
+    border-radius: 22px;
+  }
+
+  /* Na telefonie wyłączamy offset: dwa równe kafelki są czytelniejsze. */
+  .bg-honeycomb-panel,
+  .bg-honeycomb-panel--offset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .bg-honeycomb-panel > .border-glow-card,
+  .bg-honeycomb-panel--offset > .border-glow-card:nth-child(n) {
+    grid-column: auto / span 1;
+  }
+
+  .bg-honeycomb-panel > .border-glow-card:last-child {
+    left: calc(50% + 6px);
+  }
+
+  .bg-honeycomb .border-glow-card {
+    min-height: 158px;
+    aspect-ratio: auto;
+  }
+
+  .bg-honeycomb-card__icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.65rem;
+  }
+
+  .bg-honeycomb .bg-honeycomb-card__description {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .bg-honeycomb-panel,
+  .bg-honeycomb-panel--offset {
+    grid-template-columns: 1fr;
+  }
+
+  .bg-honeycomb-panel > .border-glow-card:last-child {
+    left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-honeycomb .border-glow-card,
+  .bg-honeycomb .border-glow-card::before,
+  .bg-honeycomb .border-glow-card::after,
+  .bg-honeycomb .border-glow-card > .edge-light {
+    transition: none;
+  }
+}
+
+/* ---------- S2. Kontakt ---------- */
+.jm-contact {
+  --jm-bg: #0d1117;
+  --jm-surface: #161b22;
+  --jm-surface-2: #21262d;
+  --jm-border: #30363d;
+  --jm-text: #e6edf3;
+  --jm-text-muted: rgba(230, 237, 243, 0.72);
+  --jm-muted: #8b949e;
+  --jm-accent: #38ff9c;
+  --jm-secondary: #a3b0fb;
+  --jm-radius: 14px;
+  --jm-radius-lg: 22px;
+  --jm-radius-xl: 30px;
+  --jm-display: "Lora", Georgia, "Times New Roman", serif;
+  --jm-body: "Monda", Helvetica, Arial, sans-serif;
+  --jm-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+  max-width: 1120px;
+  margin: 64px auto;
+  color: var(--jm-text);
+  font-family: var(--jm-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.jm-contact *,
+.jm-contact *::before,
+.jm-contact *::after {
+  box-sizing: border-box;
+}
+
+.jm-contact__window {
+  overflow: hidden;
+  border: 1px solid rgba(163, 176, 251, 0.22);
+  border-radius: var(--jm-radius-xl);
+  background:
+    radial-gradient(circle at 14% 0%, rgba(56, 255, 156, 0.15), transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(163, 176, 251, 0.08), transparent 38%),
+    var(--jm-bg);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.46),
+    0 0 54px rgba(56, 255, 156, 0.06);
+}
+
+.jm-contact__topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 0.8rem 1.15rem;
+  border-bottom: 1px solid var(--jm-border);
+  background: rgba(22, 27, 34, 0.86);
+  color: var(--jm-muted);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+}
+
+.jm-contact__controls {
+  display: flex;
+  gap: 0.48rem;
+}
+
+.jm-contact__controls span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--jm-muted);
+}
+
+.jm-contact__controls span:first-child { background: #ff7b72; }
+.jm-contact__controls span:nth-child(2) { background: #ffd166; }
+.jm-contact__controls span:last-child { background: var(--jm-accent); }
+
+.jm-contact__path { color: var(--jm-text-muted); }
+
+.jm-contact__status {
+  justify-self: end;
+  color: var(--jm-accent);
+}
+
+.jm-contact__body { padding: 44px; }
+
+.jm-contact__intro {
+  max-width: 820px;
+  margin-bottom: 2.5rem;
+}
+
+.jm-contact__kicker {
+  margin: 0 0 0.75rem;
+  color: var(--jm-accent);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.jm-contact .jm-contact__intro h1 {
+  max-width: 20ch;
+  margin: 0 0 1rem;
+  color: var(--jm-text);
+  font-family: var(--jm-display);
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.jm-contact .jm-contact__intro > p:last-child {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.jm-contact__section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  color: var(--jm-muted);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+}
+
+.jm-contact__section-heading--spaced { margin-top: 2rem; }
+
+.jm-contact__command {
+  color: var(--jm-accent);
+  font-size: 0.86rem;
+}
+
+.jm-contact__grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.jm-contact__grid--primary,
+.jm-contact__grid--secondary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jm-contact-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.35rem;
+  border: 1px solid rgba(163, 176, 251, 0.2);
+  border-radius: var(--jm-radius-lg);
+  background: rgba(22, 27, 34, 0.88);
+  color: var(--jm-text);
+  text-decoration: none;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.jm-contact-card--email,
+.jm-contact-card--link { min-height: 250px; }
+
+.jm-contact-card--email {
+  border-color: rgba(56, 255, 156, 0.26);
+  background:
+    linear-gradient(180deg, rgba(56, 255, 156, 0.06), transparent 62%),
+    var(--jm-surface);
+}
+
+.jm-contact-card--link:hover,
+.jm-contact-card--compact:hover {
+  transform: translateY(-4px);
+  border-color: var(--jm-secondary);
+  color: var(--jm-text);
+  text-decoration: none;
+}
+
+.jm-contact-card--email:hover {
+  transform: translateY(-4px);
+  border-color: var(--jm-accent);
+}
+
+.jm-contact-card:focus-visible,
+.jm-contact__button:focus-visible {
+  outline: 2px solid var(--jm-accent);
+  outline-offset: 4px;
+}
+
+.jm-contact-card__eyebrow {
+  margin-bottom: 1rem;
+  color: var(--jm-accent);
+  font-family: var(--jm-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jm-contact .jm-contact-card h2 {
+  margin: 0 0 0.65rem;
+  color: var(--jm-text);
+  font-family: var(--jm-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.jm-contact .jm-contact-card p {
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.jm-contact-card__address {
+  display: block;
+  margin-top: 0.85rem;
+  color: var(--jm-secondary);
+  font-family: var(--jm-mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.jm-contact-card__action {
+  margin-top: auto;
+  padding-top: 1.35rem;
+  color: var(--jm-secondary);
+  font-family: var(--jm-mono);
+  font-size: 0.82rem;
+}
+
+.jm-contact-card--compact { min-height: 190px; }
+
+.jm-contact-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.jm-contact .jm-contact__button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.58rem 0.9rem;
+  border: 1px solid var(--jm-border);
+  border-radius: 10px;
+  background: var(--jm-surface-2);
+  color: var(--jm-text);
+  font-family: var(--jm-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.jm-contact .jm-contact__button:hover {
+  border-color: var(--jm-secondary);
+  color: var(--jm-text);
+  text-decoration: none;
+}
+
+.jm-contact .jm-contact__button--primary {
+  border-color: var(--jm-accent);
+  background: var(--jm-accent);
+  color: var(--jm-bg);
+}
+
+.jm-contact .jm-contact__button--primary:hover {
+  border-color: var(--jm-accent);
+  color: var(--jm-bg);
+}
+
+.jm-contact__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.jm-contact__topics span {
+  display: inline-flex;
+  padding: 0.36rem 0.66rem;
+  border: 1px solid rgba(163, 176, 251, 0.24);
+  border-radius: 999px;
+  background: rgba(163, 176, 251, 0.06);
+  color: var(--jm-text-muted);
+  font-family: var(--jm-mono);
+  font-size: 0.74rem;
+}
+
+.jm-contact__note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-top: 2rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--jm-accent);
+  border-radius: 0 var(--jm-radius) var(--jm-radius) 0;
+  background: rgba(56, 255, 156, 0.06);
+}
+
+.jm-contact__note-label {
+  color: var(--jm-accent);
+  font-family: var(--jm-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.jm-contact .jm-contact__note p {
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.jm-contact__toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 9999;
+  max-width: calc(100% - 32px);
+  padding: 0.72rem 1rem;
+  border: 1px solid rgba(56, 255, 156, 0.35);
+  border-radius: 999px;
+  background: rgba(22, 27, 34, 0.98);
+  color: var(--jm-text);
+  font-family: var(--jm-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.jm-contact__toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 720px) {
+  .jm-contact {
+    width: calc(100% - 24px);
+    margin: 40px auto;
+  }
+
+  .jm-contact__topbar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .jm-contact__path { justify-self: end; }
+  .jm-contact__status { display: none; }
+  .jm-contact__body { padding: 24px; }
+
+  .jm-contact__grid--primary,
+  .jm-contact__grid--secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .jm-contact-card--email,
+  .jm-contact-card--link,
+  .jm-contact-card--compact {
+    min-height: auto;
+  }
+
+  .jm-contact__section-heading,
+  .jm-contact__note {
+    grid-template-columns: 1fr;
+  }
+
+  .jm-contact__section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jm-contact-card,
+  .jm-contact__toast {
+    transition: none;
+  }
+
+  .jm-contact-card--email:hover,
+  .jm-contact-card--link:hover,
+  .jm-contact-card--compact:hover {
+    transform: none;
+  }
+}
+
+/* ---------- S3. CV ---------- */
+.jm-cv {
+  --jm-bg: #0d1117;
+  --jm-surface: #161b22;
+  --jm-surface-2: #21262d;
+  --jm-border: #30363d;
+  --jm-text: #e6edf3;
+  --jm-text-muted: rgba(230, 237, 243, 0.72);
+  --jm-muted: #8b949e;
+  --jm-accent: #38ff9c;
+  --jm-secondary: #a3b0fb;
+  --jm-radius: 14px;
+  --jm-radius-lg: 22px;
+  --jm-radius-xl: 30px;
+  --jm-display: "Kaisei Decol", Helvetica, Arial, sans-serif;
+  --jm-body: "Monda", Helvetica, Arial, sans-serif;
+  --jm-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+  max-width: 1120px;
+  margin: 64px auto;
+  color: var(--jm-text);
+  font-family: var(--jm-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.jm-cv *,
+.jm-cv *::before,
+.jm-cv *::after {
+  box-sizing: border-box;
+}
+
+.jm-cv__window {
+  overflow: hidden;
+  border: 1px solid rgba(163, 176, 251, 0.22);
+  border-radius: var(--jm-radius-xl);
+  background:
+    radial-gradient(circle at 14% 0%, rgba(163, 176, 251, 0.16), transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(56, 255, 156, 0.07), transparent 38%),
+    var(--jm-bg);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.46),
+    0 0 54px rgba(163, 176, 251, 0.06);
+}
+
+.jm-cv__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 0.8rem 1.15rem;
+  border-bottom: 1px solid var(--jm-border);
+  background: rgba(22, 27, 34, 0.86);
+  color: var(--jm-muted);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+}
+
+.jm-cv__topbar strong {
+  color: var(--jm-secondary);
+  font-weight: 400;
+}
+
+.jm-cv__body { padding: 44px; }
+
+.jm-cv__intro {
+  max-width: 850px;
+  margin-bottom: 1.5rem;
+}
+
+.jm-cv__kicker {
+  margin: 0 0 0.75rem;
+  color: var(--jm-secondary);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.jm-cv .jm-cv__intro h1 {
+  max-width: 15ch;
+  margin: 0 0 1rem;
+  color: var(--jm-text);
+  font-family: var(--jm-display);
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.jm-cv .jm-cv__intro > p:last-child {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.jm-cv__guide {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin: 0 0 2.25rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--jm-secondary);
+  border-radius: 0 var(--jm-radius) var(--jm-radius) 0;
+  background: rgba(163, 176, 251, 0.06);
+}
+
+.jm-cv__guide-label {
+  color: var(--jm-secondary);
+  font-family: var(--jm-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.jm-cv .jm-cv__guide p {
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.jm-cv .jm-cv__guide strong {
+  color: var(--jm-text);
+  font-weight: 700;
+}
+
+.jm-cv__section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  color: var(--jm-muted);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+}
+
+.jm-cv__section-heading--spaced { margin-top: 2rem; }
+
+.jm-cv__command {
+  color: var(--jm-secondary);
+  font-size: 0.86rem;
+}
+
+.jm-cv__grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.jm-cv__grid--featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jm-cv__grid--secondary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.jm-cv-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 270px;
+  flex-direction: column;
+  padding: 1.35rem;
+  border: 1px solid rgba(163, 176, 251, 0.22);
+  border-radius: var(--jm-radius-lg);
+  background:
+    linear-gradient(180deg, rgba(163, 176, 251, 0.06), transparent 62%),
+    var(--jm-surface);
+  color: var(--jm-text);
+  text-decoration: none;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.jm-cv-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--jm-secondary);
+  color: var(--jm-text);
+  text-decoration: none;
+}
+
+.jm-cv-card:focus-visible {
+  outline: 2px solid var(--jm-accent);
+  outline-offset: 4px;
+}
+
+.jm-cv-card--recommended {
+  border-color: rgba(56, 255, 156, 0.3);
+  background:
+    linear-gradient(180deg, rgba(56, 255, 156, 0.07), transparent 62%),
+    var(--jm-surface);
+}
+
+.jm-cv-card--recommended:hover,
+.jm-cv-card--academic:hover {
+  border-color: var(--jm-accent);
+}
+
+.jm-cv-card--compact {
+  min-height: 250px;
+  background: var(--jm-surface);
+}
+
+.jm-cv-card--academic {
+  border-color: rgba(56, 255, 156, 0.26);
+}
+
+.jm-cv-card__meta {
+  display: flex;
+  min-height: 28px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.jm-cv-card__type,
+.jm-cv-card__badge,
+.jm-cv-card__details,
+.jm-cv-card__action {
+  font-family: var(--jm-mono);
+}
+
+.jm-cv-card__type {
+  display: inline-flex;
+  padding: 0.28rem 0.5rem;
+  border: 1px solid var(--jm-border);
+  border-radius: 8px;
+  background: var(--jm-surface-2);
+  color: var(--jm-text-muted);
+  font-size: 0.7rem;
+}
+
+.jm-cv-card__badge {
+  color: var(--jm-accent);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.jm-cv-card__badge--quiet { color: var(--jm-secondary); }
+.jm-cv-card__badge--academic { color: var(--jm-accent); }
+
+.jm-cv .jm-cv-card h2 {
+  margin: 0 0 0.7rem;
+  color: var(--jm-text);
+  font-family: var(--jm-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.jm-cv .jm-cv-card p {
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.jm-cv-card__details {
+  display: block;
+  margin-top: 1rem;
+  color: var(--jm-muted);
+  font-size: 0.7rem;
+}
+
+.jm-cv-card__action {
+  display: block;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: var(--jm-secondary);
+  font-size: 0.82rem;
+}
+
+.jm-cv-card--recommended .jm-cv-card__action,
+.jm-cv-card--academic .jm-cv-card__action {
+  color: var(--jm-accent);
+}
+
+.jm-cv .jm-cv__footnote {
+  margin: 1.5rem 0 0;
+  color: var(--jm-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.jm-cv .jm-cv__footnote a {
+  color: var(--jm-secondary);
+  text-decoration: none;
+}
+
+.jm-cv .jm-cv__footnote a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .jm-cv__grid--featured,
+  .jm-cv__grid--secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .jm-cv-card,
+  .jm-cv-card--compact {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .jm-cv {
+    width: calc(100% - 24px);
+    margin: 40px auto;
+  }
+
+  .jm-cv__topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .jm-cv__body { padding: 24px; }
+
+  .jm-cv__guide {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .jm-cv__section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jm-cv-card { transition: none; }
+  .jm-cv-card:hover { transform: none; }
+}
+
+
+/* =====================================================================
+   G. KONTAKT i CV – bloki HTML w stylu strony (wersja profesjonalna)
+   Nadpisuje wygląd bloków .jm-contact i .jm-cv; ich układ zostaje.
+   ===================================================================== */
+
+body:not(.home):not(#_) :is(.jm-contact, .jm-cv) {
+  --jm-bg: #0b0c0e;
+  --jm-surface: rgba(20, 20, 24, .92);
+  --jm-surface-2: rgba(34, 34, 40, .92);
+  --jm-border: rgba(255, 255, 255, .1);
+  --jm-text: #ece6da;
+  --jm-text-muted: rgba(236, 230, 218, .74);
+  --jm-muted: #9a948a;
+  --jm-accent: #4fe3a0;                     /* zieleń, jak 1. rząd na stronie głównej */
+  --jm-secondary: #d9c08e;                  /* mosiądz, jak linki na stronie */
+  --jm-radius: 2px;
+  --jm-radius-lg: 3px;
+  --jm-radius-xl: 4px;
+  --jm-display: "Cormorant Garamond", Georgia, serif;
+  --jm-label: "Cinzel", Georgia, serif;
+  color: var(--jm-text);
+}
+body:not(.home):not(#_) :is(.jm-contact, .jm-cv) p { color: var(--jm-text-muted); }
+
+/* okno: przydymione szkło nad kratką, cienka linia akcentu u góry */
+body:not(.home):not(#_) :is(.jm-contact__window, .jm-cv__window) {
+  position: relative;
+  border: 1px solid var(--jm-border);
+  background: linear-gradient(180deg, rgba(18, 18, 22, .84), rgba(10, 10, 13, .9));
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+body:not(.home):not(#_) :is(.jm-contact__window, .jm-cv__window)::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--jm-accent), var(--jm-secondary) 45%, transparent 85%);
+  opacity: .8;
+  pointer-events: none;
+}
+body:not(.home):not(#_) :is(.jm-contact__topbar, .jm-cv__topbar) {
+  background: rgba(255, 255, 255, .025);
+  border-bottom: 1px solid var(--jm-border);
+}
+body:not(.home):not(#_) .jm-contact__controls span {
+  width: .5rem; height: .5rem;
+  border-radius: 0;
+  background: rgba(255, 255, 255, .18);
+}
+body:not(.home):not(#_) .jm-contact__controls span:last-child { background: var(--jm-accent); }
+
+/* nagłówki */
+body:not(.home):not(#_) :is(.jm-contact__kicker, .jm-cv__kicker) {
+  color: var(--jm-accent);
+  font-family: var(--jm-label);
+  font-weight: 600;
+  font-size: .72rem;
+  letter-spacing: .3em;
+}
+body:not(.home):not(#_) :is(.jm-contact, .jm-cv) :is(.jm-contact__intro, .jm-cv__intro) h1 {
+  color: var(--jm-text);
+  font-family: var(--jm-display);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.08;
+}
+body:not(.home):not(#_) .jm-cv .jm-cv__intro h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+body:not(.home):not(#_) .jm-contact .jm-contact__intro h1 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
+body:not(.home):not(#_) :is(.jm-contact, .jm-cv) :is(.jm-contact__intro, .jm-cv__intro) > p:last-child { color: var(--jm-text-muted); }
+
+body:not(.home):not(#_) :is(.jm-contact__section-heading, .jm-cv__section-heading) {
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--jm-border);
+}
+
+/* karty */
+body:not(.home):not(#_) :is(.jm-contact-card, .jm-cv-card) {
+  overflow: hidden;
+  border: 1px solid var(--jm-border);
+  border-top: 2px solid rgba(217, 192, 142, .5);
+  border-radius: var(--jm-radius-lg);
+  background: linear-gradient(180deg, rgba(26, 26, 31, .92), rgba(13, 13, 16, .95));
+  color: var(--jm-text);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+body:not(.home):not(#_) :is(.jm-contact-card--email, .jm-cv-card--recommended, .jm-cv-card--academic) {
+  border-top-color: rgba(79, 227, 160, .7);
+  background:
+    linear-gradient(180deg, rgba(79, 227, 160, .06), transparent 55%),
+    linear-gradient(180deg, rgba(26, 26, 31, .92), rgba(13, 13, 16, .95));
+}
+/* smuga światła przechodząca po karcie */
+body:not(.home):not(#_) :is(.jm-contact-card, .jm-cv-card)::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 250, 240, .07), transparent);
+  transform: skewX(-18deg) translateX(0);
+  pointer-events: none;
+  transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+body:not(.home):not(#_) :is(.jm-contact-card, .jm-cv-card):is(:hover, :focus-visible) {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, .16);
+  border-top-color: var(--jm-accent);
+  color: var(--jm-text);
+  box-shadow:
+    0 0 0 1px rgba(79, 227, 160, .22),
+    0 0 22px rgba(79, 227, 160, .14),
+    0 18px 40px rgba(0, 0, 0, .45);
+}
+body:not(.home):not(#_) :is(.jm-contact-card, .jm-cv-card):is(:hover, :focus-visible)::after { transform: skewX(-18deg) translateX(420%); }
+
+body:not(.home):not(#_) :is(.jm-contact, .jm-cv) :is(.jm-contact-card, .jm-cv-card) h2 {
+  color: var(--jm-text);
+  font-family: var(--jm-display);
+  font-weight: 600;
+  font-size: 1.75rem;
+  letter-spacing: 0;
+}
+body:not(.home):not(#_) :is(.jm-contact, .jm-cv) :is(.jm-contact-card, .jm-cv-card) p { color: var(--jm-text-muted); }
+
+body:not(.home):not(#_) :is(.jm-contact-card__eyebrow, .jm-cv-card__badge) {
+  font-family: var(--jm-label);
+  font-weight: 600;
+  font-size: .64rem;
+  letter-spacing: .24em;
+}
+body:not(.home):not(#_) .jm-contact-card__eyebrow { color: var(--jm-secondary); }
+body:not(.home):not(#_) .jm-contact-card--email .jm-contact-card__eyebrow { color: var(--jm-accent); }
+body:not(.home):not(#_) .jm-cv-card__type {
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .04);
+  color: var(--jm-text-muted);
+}
+body:not(.home):not(#_) :is(.jm-contact-card__action, .jm-cv-card__action) { color: var(--jm-secondary); }
+body:not(.home):not(#_) :is(.jm-contact-card__action, .jm-cv-card__action) > span {
+  display: inline-block;
+  transition: transform .25s ease;
+}
+body:not(.home):not(#_) :is(.jm-contact-card, .jm-cv-card):is(:hover, :focus-visible) :is(.jm-contact-card__action, .jm-cv-card__action) { color: var(--jm-accent); }
+body:not(.home):not(#_) :is(.jm-contact-card, .jm-cv-card):is(:hover, :focus-visible) :is(.jm-contact-card__action, .jm-cv-card__action) > span { transform: translate(3px, -1px); }
+body:not(.home):not(#_) .jm-cv-card__details { color: var(--jm-muted); }
+body:not(.home):not(#_) .jm-contact-card__address { color: var(--jm-secondary); }
+
+/* przyciski w karcie e-mail */
+body:not(.home):not(#_) .jm-contact .jm-contact__button {
+  border-radius: 2px;
+  font-family: var(--jm-label);
+  font-weight: 600;
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid rgba(217, 192, 142, .45);
+  color: var(--jm-text);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+body:not(.home):not(#_) .jm-contact .jm-contact__button:hover {
+  border-color: var(--jm-secondary);
+  background: rgba(217, 192, 142, .08);
+  color: var(--jm-text);
+}
+body:not(.home):not(#_) .jm-contact .jm-contact__button--primary,
+body:not(.home):not(#_) .jm-contact .jm-contact__button--primary:hover {
+  border-color: var(--jm-accent);
+  background: var(--jm-accent);
+  color: #0b0c0e;
+}
+body:not(.home):not(#_) .jm-contact .jm-contact__button--primary:hover {
+  box-shadow: 0 0 0 1px rgba(79, 227, 160, .35), 0 0 18px rgba(79, 227, 160, .35);
+}
+
+/* tagi, wskazówki, stopka, komunikat */
+body:not(.home):not(#_) .jm-contact__topics span {
+  border-radius: 2px;
+  border-color: rgba(217, 192, 142, .25);
+  background: rgba(217, 192, 142, .05);
+}
+body:not(.home):not(#_) :is(.jm-contact__note, .jm-cv__guide) {
+  border-radius: 0;
+  border-left-width: 2px;
+}
+body:not(.home):not(#_) .jm-contact__note { background: rgba(79, 227, 160, .05); }
+body:not(.home):not(#_) .jm-cv__guide { background: rgba(217, 192, 142, .05); }
+body:not(.home):not(#_) :is(.jm-contact__note-label, .jm-cv__guide-label) {
+  font-family: var(--jm-label);
+  font-weight: 600;
+  font-size: .68rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+body:not(.home):not(#_) .jm-cv .jm-cv__footnote a { color: var(--jm-secondary); }
+body:not(.home):not(#_) .jm-contact__toast {
+  border-radius: 2px;
+  border-color: rgba(79, 227, 160, .45);
+  background: rgba(14, 14, 17, .97);
+}
+
+/* =====================================================================
+   I. STRONY TEMATÓW – pakiety tematyczne
+   Rozpoznawanie po KOLEJNOŚCI elementów w kolumnie (bez ustawiania ikon):
+     linia → NAZWA PAKIETU → linia → notatki (ikona sticky-note)
+     → „sprawdź się…” (pierwszy element po notatkach)
+     → ćwiczenia: każdy kolejny element aż do następnej linii.
+   Pełny zestaw (5+ ćwiczeń): test · rozwiązania testu · lista zadań ·
+     rozwiązania zadań · … · interaktywne (zawsze ostatni).
+   Krótszy zestaw: 1. bursztyn, 2. błękit, ostatni – morska zieleń.
+   Dodatkowe pozycje (np. ANKI) przed „interaktywne” – róż.
+   Link bez adresu = „wkrótce”; ożywa sam po dodaniu adresu.
+   ===================================================================== */
+
+/* kolor działu dla stron tematów – dopisuj kolejne adresy do właściwej listy */
+html:has(link[rel="canonical"]:is(
+  [href*="/logika-matematyczna-i-podstawy-matematyki" i], [href*="/teoria-mnogosci" i], [href*="/topologia" i],
+  [href*="/algebra-liniowa-i-abstrakcyjna" i], [href*="/geometria" i], [href*="/matematyka-dyskretna-kombinatoryka-i-teoria-grafow" i],
+  [href*="/analiza-rzeczywista-i-zespolona" i], [href*="/analiza-funkcjonalna-i-teoria-operatorow" i], [href*="/teoria-liczb" i],
+  [href*="/teoria-miary-i-calki" i], [href*="/rownania-rozniczkowe-i-uklady-dynamiczne" i], [href*="/analiza-numeryczna-i-matematyka-obliczeniowa" i]
+)) body { --jm-dzial: 270; }   /* Matematyka */
+
+/* --- panel: kolumna Kubio z pakietami --- */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) {
+  --h: var(--jm-dzial, 270);
+  position: relative;
+  padding: 28px 26px !important;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-top: 2px solid hsl(var(--h) 55% 58% / .8);
+  background: linear-gradient(180deg, rgba(22, 22, 27, .9), rgba(11, 11, 14, .94)) !important;
+  -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 4px;
+  align-content: start;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > * {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+  width: auto !important;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-linkgroup__spacing {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__outer {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+/* --- linie Kubio: ukryte, poza tą, która zaczyna kolejny pakiet --- */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-divider__outer { display: none !important; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) + .wp-block-kubio-divider__outer {
+  display: block !important;
+  height: 3px;
+  margin: 26px 0 22px !important;
+  border: 0 !important;
+  background: linear-gradient(90deg, hsl(var(--h) 70% 60%), hsl(var(--h) 60% 45% / .5) 60%, transparent) !important;
+  box-shadow: 0 0 12px hsl(var(--h) 90% 55% / .45);
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) + .wp-block-kubio-divider__outer * { display: none !important; }
+
+/* --- wspólne dla linków --- */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link {
+  --h: var(--typ, var(--jm-dzial, 270));
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  gap: 14px;
+  margin: 0 !important;
+  color: #ece6da !important;
+  text-decoration: none !important;
+  background-color: transparent;
+  border-radius: 0 !important;
+  cursor: pointer;
+  transition: transform .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, color .25s ease !important;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__icon {
+  flex: none;
+  display: grid !important;
+  place-items: center;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid hsl(var(--h) 60% 60% / .55);
+  background: hsl(var(--h) 60% 50% / .1);
+  color: hsl(var(--h) 70% 72%) !important;
+  fill: currentColor !important;
+  transform: rotate(45deg);
+  transition: transform .6s cubic-bezier(.3, .7, .2, 1), box-shadow .3s ease, background-color .3s ease;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__icon svg {
+  width: 14px !important;
+  height: 14px !important;
+  fill: currentColor !important;
+  transform: rotate(-45deg);
+  transition: transform .6s cubic-bezier(.3, .7, .2, 1);
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__text {
+  color: inherit !important;
+  padding-bottom: 3px;
+  background: linear-gradient(90deg, hsl(var(--h) 80% 70%), hsl(var(--h) 80% 65% / .2)) left calc(100% + 1px) / 0 1px no-repeat;
+  transition: background-size .45s cubic-bezier(.3, .7, .2, 1);
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link[href]:is(:hover, :focus-visible) .wp-block-kubio-link__text { background-size: 100% 1px; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link:focus-visible { outline: 2px solid hsl(var(--h) 80% 70%); outline-offset: 3px; }
+
+/* --- NAZWA PAKIETU --- */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])), .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):first-child) {
+  counter-increment: jm-pakiet;
+  counter-reset: jm-notatka;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])), .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):first-child) .wp-block-kubio-link__link {
+  display: block !important;
+  padding: 0 0 14px !important;
+  margin-bottom: 6px !important;
+  color: hsl(var(--h) 55% 80%) !important;
+  background: linear-gradient(90deg, hsl(var(--h) 50% 55% / .6), transparent) left bottom / 100% 1px no-repeat !important;
+  cursor: default;
+  opacity: 1 !important;
+  filter: none !important;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])), .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):first-child) .wp-block-kubio-link__icon { display: none !important; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])), .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):first-child) .wp-block-kubio-link__text {
+  display: block;
+  padding: 0;
+  background: none;
+  font-family: "Cinzel", Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: 1.02rem !important;
+  letter-spacing: .1em !important;
+  line-height: 1.35 !important;
+  text-transform: uppercase !important;
+}
+
+/* --- NOTATKI: wiersze z numeracją I.1, I.2… --- */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) { counter-increment: jm-notatka; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link {
+  padding: 12px 16px 12px 14px !important;
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-left: 3px solid hsl(var(--h) 55% 55%);
+  background-color: rgba(255, 255, 255, .02) !important;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__text {
+  flex: 1;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: 1.18rem !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__text::first-letter { text-transform: uppercase; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__text::before {
+  content: counter(jm-pakiet, upper-roman) "." counter(jm-notatka) "\2002";
+  font-family: "Cinzel", Georgia, serif;
+  font-size: .7rem;
+  letter-spacing: .12em;
+  color: hsl(var(--h) 55% 68%);
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link::after {
+  content: "\2192";
+  flex: none;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: .9rem;
+  color: hsl(var(--h) 60% 70%);
+  transition: transform .25s ease;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link[href$=".pdf" i]::after {
+  content: "PDF \2193";
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link[href]:is(:hover, :focus-visible) {
+  transform: translateX(4px);
+  background-color: hsl(var(--h) 60% 50% / .08) !important;
+  border-color: hsl(var(--h) 60% 60% / .3);
+  box-shadow: -6px 0 18px -6px hsl(var(--h) 90% 60% / .55);
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link[href]:is(:hover, :focus-visible) .wp-block-kubio-link__icon {
+  transform: rotate(135deg);
+  background: hsl(var(--h) 70% 55% / .22);
+  box-shadow: 0 0 12px hsl(var(--h) 90% 60% / .45);
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link[href]:is(:hover, :focus-visible) .wp-block-kubio-link__icon svg { transform: rotate(-135deg); }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link[href]:is(:hover, :focus-visible)::after { transform: translateY(2px); }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link:not([href]) { cursor: default; opacity: .5; filter: saturate(.35); }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link:not([href])::after {
+  content: "wkrótce";
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+/* --- SPRAWDŹ SIĘ: rozdzielnik ze strzałkami --- */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) { margin: 14px 0 4px !important; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) .wp-block-kubio-link__link {
+  --h: 40;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 !important;
+  color: #d9c08e !important;
+  cursor: default;
+  pointer-events: none;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) .wp-block-kubio-link__text {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  font-family: "Cinzel", Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: .62rem !important;
+  letter-spacing: .2em !important;
+  line-height: 1.5 !important;
+  text-transform: uppercase !important;
+  text-align: center;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) .wp-block-kubio-link__text::before,
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) .wp-block-kubio-link__text::after {
+  content: "";
+  flex: 1 1 24px;
+  min-width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 192, 142, .55));
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) .wp-block-kubio-link__text::after { background: linear-gradient(90deg, rgba(217, 192, 142, .55), transparent); }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) .wp-block-kubio-link__icon {
+  order: 2;
+  width: 18px !important;
+  height: 30px !important;
+  border: none;
+  background: none;
+  transform: none;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) .wp-block-kubio-link__icon svg { display: none !important; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) .wp-block-kubio-link__icon::before {
+  content: "";
+  width: 18px;
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 30' fill='none' stroke='%23d9c08e' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l6 6 6-6' opacity='.3'/%3E%3Cpath d='M3 12l6 6 6-6' opacity='.6'/%3E%3Cpath d='M3 21l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: jm-strzalka 1.8s ease-in-out infinite;
+}
+
+/* --- ĆWICZENIA: klikalne żetony-groty --- */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) {
+  --typ: 330;                              /* domyślnie: dodatkowe pozycje, np. ANKI */
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) + .wp-block-kubio-linkgroup__outer { --typ: 38 !important; }                    /* 1. – bursztyn (test) */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer { --typ: 212 !important; }                   /* 2. w krótkim zestawie – błękit (lista zadań) */
+/* pełny zestaw: test | rozwiązania testu, lista zadań | rozwiązania zadań */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) + .wp-block-kubio-linkgroup__outer:has(+ .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer) { --typ: 38 !important; grid-column: 1; justify-self: stretch; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) + .wp-block-kubio-linkgroup__outer:has(+ .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer) + .wp-block-kubio-linkgroup__outer { --typ: 38 !important; --cien: 1; grid-column: 2; justify-self: stretch; margin-left: -10px !important; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) + .wp-block-kubio-linkgroup__outer:has(+ .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer) + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer { --typ: 212 !important; grid-column: 1; justify-self: stretch; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) + .wp-block-kubio-linkgroup__outer:has(+ .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer) + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer { --typ: 212 !important; --cien: 1; grid-column: 2; justify-self: stretch; margin-left: -10px !important; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child):is(:has(+ .wp-block-kubio-divider__outer), :last-child) { --typ: 168 !important; }                   /* ostatni – morska zieleń (interaktywne) */
+
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) .wp-block-kubio-link__link {
+  gap: 10px;
+  height: 100%;
+  padding: 10px 26px 10px 12px !important;
+  border: 1px solid hsl(var(--h) 60% 58% / .55);
+  background-color: hsl(var(--h) 60% 45% / .14) !important;
+  color: hsl(var(--h) 70% 86%) !important;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%);
+  cursor: pointer;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) .wp-block-kubio-link__icon {
+  width: 22px !important;
+  height: 22px !important;
+  border: none;
+  background: none;
+  transform: none;
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) .wp-block-kubio-link__icon svg { transform: none; }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) .wp-block-kubio-link__text {
+  padding-bottom: 1px;
+  font-family: "Cinzel", Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: .72rem !important;
+  letter-spacing: .14em !important;
+  line-height: 1.3 !important;
+  text-transform: uppercase !important;
+}
+/* „cień”: rozwiązania – przerywana ramka, wcięcie na grot zadania */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) + .wp-block-kubio-linkgroup__outer:has(+ .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer) + .wp-block-kubio-linkgroup__outer .wp-block-kubio-link__link,
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) + .wp-block-kubio-linkgroup__outer:has(+ .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer) + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer .wp-block-kubio-link__link {
+  padding-left: 24px !important;
+  border-style: dashed;
+  background-color: hsl(var(--h) 60% 45% / .04) !important;
+  color: hsl(var(--h) 50% 78%) !important;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%, 11px 50%);
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) + .wp-block-kubio-linkgroup__outer:has(+ .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer) + .wp-block-kubio-linkgroup__outer .wp-block-kubio-link__text,
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])) + .wp-block-kubio-linkgroup__outer:has(+ .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer) + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer + .wp-block-kubio-linkgroup__outer .wp-block-kubio-link__text {
+  font-size: .64rem !important;
+  letter-spacing: .1em !important;
+}
+/* ostatni (interaktywne): pulsująca dioda */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child):is(:has(+ .wp-block-kubio-divider__outer), :last-child) .wp-block-kubio-link__text::after {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px;
+  margin-left: .7em;
+  border-radius: 50%;
+  vertical-align: .1em;
+  background: hsl(168 80% 60%);
+  box-shadow: 0 0 8px hsl(168 90% 60%);
+  animation: jm-dioda 2.2s ease-in-out infinite;
+}
+/* najechanie – wyraźnie klikalne */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) .wp-block-kubio-link__link:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  border-color: hsl(var(--h) 80% 68%);
+  background-color: hsl(var(--h) 70% 50% / .26) !important;
+  color: #fff !important;
+  box-shadow: 0 0 16px hsl(var(--h) 90% 55% / .35);
+}
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) .wp-block-kubio-link__link:is(:hover, :focus-visible) .wp-block-kubio-link__icon { transform: scale(1.15); }
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) .wp-block-kubio-link__link:is(:hover, :focus-visible) .wp-block-kubio-link__text { background-size: 100% 1px; }
+/* bez adresu: nadal kolorowe, tylko nieco przygaszone i z kropkowaną ramką */
+body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) > [class*="wp-block-kubio-column__align"] > .wp-block-kubio-linkgroup__outer:not(:has(.wp-block-kubio-link__icon[name*="sticky-note"])):not(.wp-block-kubio-divider__outer + *):not(.wp-block-kubio-linkgroup__outer:has(.wp-block-kubio-link__icon[name*="sticky-note"]) + *):not(:first-child) .wp-block-kubio-link__link:not([href]) {
+  border-style: dotted;
+  opacity: .72;
+  cursor: default;
+}
+
+/* --- legenda (opcjonalny blok Własny HTML: <div class="jm-legenda">…</div>) --- */
+body:not(#_) .jm-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  margin: 0 auto 40px;
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  font-size: .64rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #9a948a;
+}
+body:not(#_) .jm-legenda span { display: inline-flex; align-items: center; gap: 8px; }
+body:not(#_) .jm-legenda i { width: 9px; height: 9px; transform: rotate(45deg); background: hsl(var(--h, var(--jm-dzial, 270)) 65% 58%); }
+body:not(#_) .jm-legenda .jm-cien i { background: transparent; border: 1px dashed hsl(var(--h) 60% 62%); }
+
+@keyframes jm-strzalka { 0%, 100% { transform: translateY(-3px); opacity: .55; } 50% { transform: translateY(3px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__icon::before,
+  body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__text::after { animation: none !important; }
+  body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__link,
+  body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__icon,
+  body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__icon svg,
+  body:not(.home):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-link__icon[name*="sticky-note"]) .wp-block-kubio-link__text { transition: none !important; }
+}
+/* =====================================================================
+   J. WYSZUKIWARKA – pasek SEARCH (blok Kubio „Search form”)
+   Oprawa jak kafelki Notatek: ciemne żelazo, mosiężne okucia w rogach,
+   ikona w rombie. Po kliknięciu w pole – poświata w kolorze działu.
+   ===================================================================== */
+
+body:not(.home):not(#_) .wp-block-kubio-search-form__outer {
+  --h: var(--jm-dzial, 270);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto 40px !important;
+}
+
+/* pasek */
+body:not(.home):not(#_) .wp-block-kubio-search-form__form {
+  --mosiadz: #8a7350;
+  position: relative;
+  display: flex !important;
+  align-items: stretch;
+  width: 100%;
+  height: 56px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #2e2922 !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(var(--mosiadz), var(--mosiadz)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) top right / 14px 1px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) top right / 1px 14px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) bottom left / 14px 1px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) bottom left / 1px 14px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--mosiadz), var(--mosiadz)) bottom right / 1px 14px no-repeat,
+    linear-gradient(180deg, #1d1b20 0%, #141217 55%, #0f0d11 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .05),
+    inset 0 0 0 1px rgba(0, 0, 0, .7),
+    0 6px 14px rgba(0, 0, 0, .55);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+/* poświata za paskiem (widoczna przy wpisywaniu) */
+body:not(.home):not(#_) .wp-block-kubio-search-form__form::before {
+  content: "";
+  position: absolute;
+  inset: -40% -6%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, hsl(var(--h) 100% 60% / .45), hsl(var(--h) 90% 40% / .15) 55%, transparent 78%);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+/* kreska pod tekstem – rozwija się przy wpisywaniu */
+body:not(.home):not(#_) .wp-block-kubio-search-form__form::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  bottom: 11px;
+  width: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, hsl(var(--h) 90% 70%), hsl(var(--h) 90% 60% / .1));
+  transition: width .5s cubic-bezier(.3, .7, .2, 1);
+}
+
+/* pole tekstowe */
+body:not(.home):not(#_) .wp-block-kubio-search-form__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 16px 0 22px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #ece6da !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 500 !important;
+  font-size: 1.25rem !important;
+  letter-spacing: .01em;
+  caret-color: hsl(var(--h) 90% 72%);
+}
+body:not(.home):not(#_) .wp-block-kubio-search-form__input::placeholder {
+  color: #8a8275;
+  font-style: italic;
+  opacity: 1;
+}
+/* autouzupełnianie przeglądarki nie może wybielić pola */
+body:not(.home):not(#_) .wp-block-kubio-search-form__input:-webkit-autofill {
+  -webkit-text-fill-color: #ece6da;
+  box-shadow: inset 0 0 0 100px #151318 !important;
+}
+
+/* przycisk z ikoną w rombie */
+body:not(.home):not(#_) .wp-block-kubio-search-form__button {
+  flex: none;
+  display: grid !important;
+  place-items: center;
+  width: 60px !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-left: 1px solid #2e2922 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+body:not(.home):not(#_) .wp-block-kubio-search-form__icon {
+  display: grid !important;
+  place-items: center;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  border: 1px solid hsl(var(--h) 60% 60% / .55);
+  background: hsl(var(--h) 60% 50% / .1);
+  transform: rotate(45deg);
+  transition: transform .6s cubic-bezier(.3, .7, .2, 1), background-color .3s ease, box-shadow .3s ease;
+}
+body:not(.home):not(#_) .wp-block-kubio-search-form__icon svg {
+  width: 13px !important;
+  height: 13px !important;
+  fill: hsl(var(--h) 70% 74%) !important;
+  transform: rotate(-45deg);
+  transition: transform .6s cubic-bezier(.3, .7, .2, 1), fill .3s ease;
+}
+
+/* stan aktywny: pisanie w polu */
+body:not(.home):not(#_) .wp-block-kubio-search-form__form:focus-within {
+  --mosiadz: hsl(var(--h) 80% 72%);
+  border-color: hsl(var(--h) 60% 45%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    inset 0 0 22px hsl(var(--h) 90% 45% / .18),
+    0 0 0 1px hsl(var(--h) 100% 75% / .45),
+    0 0 12px 1px hsl(var(--h) 100% 60% / .55),
+    0 0 30px 4px hsl(var(--h) 95% 45% / .25);
+}
+body:not(.home):not(#_) .wp-block-kubio-search-form__form:focus-within::before { opacity: 1; }
+body:not(.home):not(#_) .wp-block-kubio-search-form__form:has(.wp-block-kubio-search-form__input:focus)::after { width: calc(100% - 104px); }
+
+/* najechanie na przycisk / fokus na przycisku */
+body:not(.home):not(#_) .wp-block-kubio-search-form__button:is(:hover, :focus-visible) .wp-block-kubio-search-form__icon {
+  transform: rotate(135deg);
+  background: hsl(var(--h) 70% 55% / .25);
+  box-shadow: 0 0 12px hsl(var(--h) 90% 60% / .5);
+}
+body:not(.home):not(#_) .wp-block-kubio-search-form__button:is(:hover, :focus-visible) .wp-block-kubio-search-form__icon svg {
+  transform: rotate(-135deg);
+  fill: #fff !important;
+}
+body:not(.home):not(#_) .wp-block-kubio-search-form__button:focus-visible {
+  outline: 2px solid hsl(var(--h) 90% 70%) !important;
+  outline-offset: -6px;
+}
+
+@media (max-width: 600px) {
+  body:not(.home):not(#_) .wp-block-kubio-search-form__form { height: 50px !important; }
+  body:not(.home):not(#_) .wp-block-kubio-search-form__input { font-size: 1.1rem !important; padding-left: 18px !important; }
+  body:not(.home):not(#_) .wp-block-kubio-search-form__button { width: 52px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.home):not(#_) .wp-block-kubio-search-form__form,
+  body:not(.home):not(#_) .wp-block-kubio-search-form__form::before,
+  body:not(.home):not(#_) .wp-block-kubio-search-form__form::after,
+  body:not(.home):not(#_) .wp-block-kubio-search-form__icon,
+  body:not(.home):not(#_) .wp-block-kubio-search-form__icon svg { transition: none !important; }
+}
+
+/* =========================================================
+   MARGINALIA ARCANA — prawa kolumna stron z notatkami
+   Wklej do: Wygląd → Dostosuj → Dodatkowy CSS (lub globalny CSS Kubio).
+   Czysty CSS, zero JavaScriptu — nie koliduje ze skryptami notatek.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+
+/* ---------- 1. Frakcje: jeden kolor na kategorię ---------- */
+.ma--matematyka              { --arc: #612c96; }
+.ma--mat-fin                 { --arc: #412c96; }
+.ma--probabilistyka          { --arc: #2c3696; }
+.ma--statystyka              { --arc: #2c5696; }
+.ma--matematyka-aktuarialna  { --arc: #812c96; }
+.ma--procesy-stochastyczne   { --arc: #962c8b; }
+.ma--badania                 { --arc: #2c7696; }
+.ma--informatyka             { --arc: #2c9696; }
+.ma--lingwistyka             { --arc: #966c2c; }
+.ma--programowanie           { --arc: #2c9676; }
+.ma--data-science            { --arc: #2c9656; }
+.ma--ai                      { --arc: #962c6c; }
+.ma--ekonomia                { --arc: #968b2c; }
+.ma--ekonometria             { --arc: #81962c; }
+.ma--fizyka                  { --arc: #962c2c; }
+.ma--rynki-finansowe         { --arc: #61962c; }
+.ma--ubezpieczenia           { --arc: #41962c; }
+.ma--systemy                 { --arc: #962c4c; }
+.ma--filozofia               { --arc: #964c2c; }
+.ma--varia                   { --arc: #2c9636; }
+
+/* ---------- 2. Paleta pochodna — liczona z --arc ---------- */
+.ma {
+  --arc: #612c96; /* domyślnie: matematyka */
+  --ma-bg:       color-mix(in srgb, var(--arc) 5%,  #0b0a09);
+  --ma-surface:  color-mix(in srgb, var(--arc) 7%,  #14100d);
+  --ma-line:     color-mix(in srgb, var(--arc) 45%, #7a5c30);
+  --ma-line-dim: color-mix(in srgb, var(--arc) 30%, #3d2d1a);
+  --ma-bright:   color-mix(in srgb, var(--arc) 82%, #ffffff);
+  --ma-label:    color-mix(in srgb, var(--arc) 58%, #ffffff);
+  --ma-muted:    color-mix(in srgb, var(--arc) 15%, #a8997f);
+  --ma-metal:    color-mix(in srgb, var(--arc) 20%, #d8a54a);
+  --ma-core:     color-mix(in srgb, var(--arc) 25%, #f0c77a);
+  --ma-text:     #eee4cf;
+  --ma-soft:     #cfc3aa;
+  --ma-glow:      color-mix(in srgb, var(--arc) 80%, transparent);
+  --ma-glow-soft: color-mix(in srgb, var(--arc) 18%, transparent);
+
+  --ma-display: "Cinzel", Georgia, serif;
+  --ma-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 552px; /* 400px + ok. 2 cm z każdej strony */
+  margin-inline: auto;
+  padding: 28px 24px;
+  background: var(--ma-bg);
+  color: var(--ma-text);
+  font-family: var(--ma-body);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.ma *, .ma *::before, .ma *::after { box-sizing: border-box; }
+.ma p { margin: 0; }
+.ma em { color: var(--ma-core); }
+.ma a { color: var(--ma-label); }
+.ma a:hover { color: var(--ma-core); }
+
+/* ---------- 3. Sigil (nagłówek kolumny) ---------- */
+.ma-sigil { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ma-sigil svg { width: 100%; max-width: 300px; height: auto; }
+.ma-sigil__ring  { fill: none; stroke: var(--ma-bright); stroke-width: 4; filter: drop-shadow(0 0 7px var(--ma-glow)); }
+.ma-sigil__outer { fill: none; stroke: var(--ma-line-dim); stroke-width: 1; }
+.ma-sigil__text  { font-family: var(--ma-body); font-style: italic; font-size: 19px; fill: var(--ma-label); filter: drop-shadow(0 0 4px var(--ma-glow)); }
+.ma-sigil__inner { font-family: var(--ma-body); font-size: 15px; fill: var(--ma-metal); }
+.ma-sigil__core  { font-family: var(--ma-body); font-size: 96px; font-weight: 500; fill: var(--ma-core); text-anchor: middle; filter: drop-shadow(0 0 10px var(--ma-glow)); }
+.ma-sigil__caption { font-style: italic; font-size: 16px; color: var(--ma-muted); }
+.ma-kicker { font-family: var(--ma-display); font-size: 11px; letter-spacing: 0.3em; color: var(--ma-muted); }
+
+/* ---------- 4. Karta: wspólna oprawa ---------- */
+.ma-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px;
+  background: var(--ma-surface);
+  border: 1px solid var(--ma-line);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 5px var(--ma-bg), inset 0 0 0 6px var(--ma-line-dim);
+}
+.ma-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ma-card__type { font-family: var(--ma-display); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ma-label); }
+.ma-card__meta { font-size: 14px; color: var(--ma-muted); }
+.ma-card__title { margin: 0; font-family: var(--ma-body); font-weight: 500; font-size: 25px; line-height: 1.1; color: var(--ma-text); }
+.ma-card__formula { font-size: 26px; text-align: center; color: var(--ma-core); padding: 4px 0; }
+.ma-card__source { font-size: 15px; font-style: italic; color: var(--ma-muted); }
+
+/* Portret — okno łukowe */
+.ma-portrait { display: flex; gap: 14px; align-items: center; }
+.ma-portrait__frame {
+  width: 72px; height: 88px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--ma-line); border-radius: 36px 36px 4px 4px;
+  background: var(--ma-bg); font-size: 38px; color: var(--ma-core);
+  overflow: hidden;
+}
+.ma-portrait__frame img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) sepia(.35); }
+.ma-quote { font-size: 18px; font-style: italic; line-height: 1.4; color: var(--ma-core); }
+
+/* Literatura — arkada */
+.ma-card--literatura { border-radius: 120px 120px 4px 4px; box-shadow: none; border-color: var(--ma-line-dim); text-align: center; padding-top: 34px; }
+.ma-card--literatura .ma-card__head { justify-content: center; }
+.ma-card--literatura p:not(.ma-card__source) { text-align: left; }
+
+/* Paradoks — karta przeklęta */
+.ma-card--paradoks {
+  border-color: var(--ma-bright);
+  box-shadow: inset 0 0 0 5px var(--ma-bg), inset 0 0 0 6px var(--ma-line-dim), 0 0 22px var(--ma-glow-soft);
+}
+
+/* Glosa / ciekawostka lekka — bez ramy, jak dopisek na marginesie */
+.ma-gloss {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 18px 20px;
+  border-top: 1px solid var(--ma-line-dim);
+  border-bottom: 1px solid var(--ma-line-dim);
+}
+
+/* ---------- 5. Zagadka: <details>, bez JS ---------- */
+.ma-riddle summary {
+  display: inline-flex; align-items: center; min-height: 44px;
+  cursor: pointer; list-style: none;
+  font-family: var(--ma-display); font-size: 11px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ma-label);
+}
+.ma-riddle summary::-webkit-details-marker { display: none; }
+.ma-riddle summary::before { content: "◇"; margin-right: 8px; color: var(--ma-core); }
+.ma-riddle[open] summary::before { content: "◆"; }
+.ma-riddle summary:focus-visible { outline: 1px solid var(--ma-core); outline-offset: 4px; }
+.ma-riddle__answer { font-size: 16px; color: var(--ma-soft); }
+.ma-riddle[open] .ma-riddle__answer { animation: ma-reveal .35s ease-out; }
+@keyframes ma-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 6. Księgozbiór ---------- */
+.ma-books { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ma-book { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--ma-line-dim); }
+.ma-book:first-child { border-top: 0; padding-top: 4px; }
+.ma-book::before { content: ""; width: 5px; flex-shrink: 0; border-radius: 3px; background: var(--ma-line); }
+.ma-book--podrecznik::before  { background: var(--arc); }
+.ma-book--historia::before    { background: var(--ma-line-dim); }
+.ma-book__author { font-family: var(--ma-display); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ma-muted); }
+.ma-book__title  { font-size: 17px; font-style: italic; line-height: 1.25; }
+.ma-book__pub    { font-size: 14px; color: var(--ma-muted); }
+.ma-book__tags   { color: var(--ma-label); letter-spacing: 0.15em; }
+
+/* ---------- 7. Zakończenie kolumny ---------- */
+.ma-end { display: flex; align-items: center; gap: 12px; color: var(--ma-label); font-size: 22px; }
+.ma-end::before, .ma-end::after { content: ""; height: 1px; flex-grow: 1; background: var(--ma-line-dim); }
+
+/* ---------- 8. Dostępność i telefony ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ma-riddle[open] .ma-riddle__answer { animation: none; }
+}
+@media (max-width: 900px) {
+  .ma { max-width: 600px; margin-top: 32px; }
+}

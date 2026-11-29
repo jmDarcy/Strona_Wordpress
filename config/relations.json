@@ -1,0 +1,337 @@
+{
+  "_opis": "Główne powiązania pokazane na mapie (map/elevation.svg) i w glosach płyt. typ: fund, appl, meth, comp, epi.",
+  "typy": {
+    "fund": {
+      "nazwa": "Fundacyjna",
+      "opis": "one discipline supplies the language of another",
+      "kolor": "#d9c08e",
+      "kreska": null
+    },
+    "meth": {
+      "nazwa": "Metodologiczna",
+      "opis": "a method shared by several disciplines",
+      "kolor": "#8fb7c9",
+      "kreska": "7 5"
+    },
+    "appl": {
+      "nazwa": "Teoria → zastosowanie",
+      "opis": "theory meeting practice",
+      "kolor": "#d98b52",
+      "kreska": "12 4 2 4"
+    },
+    "comp": {
+      "nazwa": "Obliczeniowa",
+      "opis": "algorithms, numerics, machines",
+      "kolor": "#e0624a",
+      "kreska": "1.5 4.5"
+    },
+    "epi": {
+      "nazwa": "Epistemologiczna",
+      "opis": "what we know and how: philosophy looking at a field",
+      "kolor": "#b9a7d6",
+      "kreska": null
+    }
+  },
+  "powiazania": [
+    {
+      "od": "analiza",
+      "do": "prob",
+      "typ": "fund",
+      "pojecie": "teoria miary"
+    },
+    {
+      "od": "analiza",
+      "do": "dyn",
+      "typ": "fund",
+      "pojecie": "analiza"
+    },
+    {
+      "od": "algebra",
+      "do": "prob",
+      "typ": "fund",
+      "pojecie": "algebra liniowa"
+    },
+    {
+      "od": "algebra",
+      "do": "ml",
+      "typ": "fund",
+      "pojecie": "algebra liniowa"
+    },
+    {
+      "od": "prob",
+      "do": "fin",
+      "typ": "appl",
+      "pojecie": "modele stochastyczne"
+    },
+    {
+      "od": "prob",
+      "do": "econ",
+      "typ": "appl",
+      "pojecie": "ekonometria"
+    },
+    {
+      "od": "prob",
+      "do": "ml",
+      "typ": "appl",
+      "pojecie": "uczenie statystyczne"
+    },
+    {
+      "od": "dyn",
+      "do": "fin",
+      "typ": "appl",
+      "pojecie": "SDE"
+    },
+    {
+      "od": "dyn",
+      "do": "econ",
+      "typ": "appl",
+      "pojecie": "sterowanie optymalne"
+    },
+    {
+      "od": "informatyka",
+      "do": "ml",
+      "typ": "comp",
+      "pojecie": "algorytmy"
+    },
+    {
+      "od": "algebra",
+      "do": "informatyka",
+      "typ": "meth",
+      "pojecie": "matematyka dyskretna"
+    },
+    {
+      "od": "fin",
+      "do": "econ",
+      "typ": "meth",
+      "pojecie": "ekonomia finansowa"
+    },
+    {
+      "od": "econ",
+      "do": "ml",
+      "typ": "meth",
+      "pojecie": "optymalizacja"
+    },
+    {
+      "od": "filozofia",
+      "do": "informatyka",
+      "typ": "epi",
+      "pojecie": "logika"
+    },
+    {
+      "od": "filozofia",
+      "do": "prob",
+      "typ": "epi",
+      "pojecie": "indukcja"
+    },
+    {
+      "od": "filozofia",
+      "do": "econ",
+      "typ": "epi",
+      "pojecie": "racjonalność"
+    },
+    {
+      "od": "lingwistyka",
+      "do": "informatyka",
+      "typ": "comp",
+      "pojecie": "gramatyki formalne"
+    },
+    {
+      "od": "lingwistyka",
+      "do": "ml",
+      "typ": "comp",
+      "pojecie": "modele językowe"
+    },
+    {
+      "od": "lingwistyka",
+      "do": "prob",
+      "typ": "fund",
+      "pojecie": "teoria informacji"
+    }
+  ],
+  "pojecia_wspolne": [
+    {
+      "nazwa": "Teoria miary",
+      "dyscypliny": [
+        "analiza",
+        "prob"
+      ],
+      "typ": "fund"
+    },
+    {
+      "nazwa": "Algebra liniowa w statystyce",
+      "dyscypliny": [
+        "algebra",
+        "prob",
+        "ml"
+      ],
+      "typ": "fund"
+    },
+    {
+      "nazwa": "Teoria informacji",
+      "dyscypliny": [
+        "prob",
+        "lingwistyka",
+        "ml"
+      ],
+      "typ": "fund"
+    },
+    {
+      "nazwa": "Punkt stały i równowaga",
+      "dyscypliny": [
+        "analiza",
+        "econ",
+        "informatyka"
+      ],
+      "typ": "fund"
+    },
+    {
+      "nazwa": "Matematyka dyskretna i grafy",
+      "dyscypliny": [
+        "algebra",
+        "informatyka"
+      ],
+      "typ": "fund"
+    },
+    {
+      "nazwa": "Stochastyczne równania różniczkowe",
+      "dyscypliny": [
+        "prob",
+        "dyn",
+        "fin"
+      ],
+      "typ": "meth"
+    },
+    {
+      "nazwa": "Procesy Markowa",
+      "dyscypliny": [
+        "prob",
+        "informatyka",
+        "fin"
+      ],
+      "typ": "meth"
+    },
+    {
+      "nazwa": "Optymalizacja",
+      "dyscypliny": [
+        "analiza",
+        "econ",
+        "ml"
+      ],
+      "typ": "meth"
+    },
+    {
+      "nazwa": "Teoria gier",
+      "dyscypliny": [
+        "econ",
+        "informatyka",
+        "prob"
+      ],
+      "typ": "meth"
+    },
+    {
+      "nazwa": "Sterowanie optymalne",
+      "dyscypliny": [
+        "dyn",
+        "econ",
+        "fin"
+      ],
+      "typ": "meth"
+    },
+    {
+      "nazwa": "Semantyka formalna",
+      "dyscypliny": [
+        "lingwistyka",
+        "informatyka",
+        "filozofia"
+      ],
+      "typ": "meth"
+    },
+    {
+      "nazwa": "Uczenie statystyczne i GLM",
+      "dyscypliny": [
+        "prob",
+        "ml",
+        "econ",
+        "fin"
+      ],
+      "typ": "appl"
+    },
+    {
+      "nazwa": "Szeregi czasowe",
+      "dyscypliny": [
+        "prob",
+        "econ",
+        "fin"
+      ],
+      "typ": "appl"
+    },
+    {
+      "nazwa": "Wiarygodność i modele bayesowskie",
+      "dyscypliny": [
+        "prob",
+        "fin"
+      ],
+      "typ": "appl"
+    },
+    {
+      "nazwa": "Analiza numeryczna",
+      "dyscypliny": [
+        "analiza",
+        "informatyka",
+        "dyn"
+      ],
+      "typ": "comp"
+    },
+    {
+      "nazwa": "Gramatyki formalne i automaty",
+      "dyscypliny": [
+        "lingwistyka",
+        "informatyka"
+      ],
+      "typ": "comp"
+    },
+    {
+      "nazwa": "Modele językowe",
+      "dyscypliny": [
+        "lingwistyka",
+        "ml"
+      ],
+      "typ": "comp"
+    },
+    {
+      "nazwa": "Logika i podstawy matematyki",
+      "dyscypliny": [
+        "filozofia",
+        "informatyka",
+        "analiza"
+      ],
+      "typ": "epi"
+    },
+    {
+      "nazwa": "Interpretacje prawdopodobieństwa i indukcja",
+      "dyscypliny": [
+        "filozofia",
+        "prob"
+      ],
+      "typ": "epi"
+    },
+    {
+      "nazwa": "Racjonalność i teoria decyzji",
+      "dyscypliny": [
+        "filozofia",
+        "econ",
+        "prob"
+      ],
+      "typ": "epi"
+    },
+    {
+      "nazwa": "Umysł, znaczenie i sztuczna inteligencja",
+      "dyscypliny": [
+        "filozofia",
+        "lingwistyka",
+        "ml"
+      ],
+      "typ": "epi"
+    }
+  ]
+}

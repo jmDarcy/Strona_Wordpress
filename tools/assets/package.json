@@ -1,0 +1,8 @@
+{
+  "name": "codex-notatki-assets",
+  "private": true,
+  "description": "Generator obraz\u00f3w p\u0142yt Codex Illuminatus (zob. README w tools/)",
+  "dependencies": {
+    "opentype.js": "^1.3.4"
+  }
+}

@@ -1,0 +1,605 @@
+{
+  "_opis": "Jedno źródło prawdy dla dziesięciu dyscyplin. build/build.py tworzy z niego tokeny CSS. match: fragmenty adresu, po których CSS rozpoznaje przycisk (bez rozróżniania wielkości liter) — pasują zarówno do obecnych, jak i docelowych adresów. poczatek_ksiegi: true = nad tą płytą stoi nagłówek księgi.",
+  "dyscypliny": [
+    {
+      "id": "analiza",
+      "nazwa": "Analiza",
+      "krotka": "Analiza",
+      "numer": "§ I.1",
+      "ksiega": "I",
+      "poczatek_ksiegi": true,
+      "inicjal": "A",
+      "epitet": "Liber continui",
+      "adres_obecny": "https://jakubmikolajczak.pl/Notatki/analiza",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/analiza/",
+      "match": [
+        "/notatki/analiza"
+      ],
+      "kolory": {
+        "tlo": "#0c0f1a",
+        "tusz": "#ece3cf",
+        "akcent": "#d9b25f",
+        "akcent2": "#e8c878",
+        "barwa1": "#23408e",
+        "barwa1b": "#4f6fd6",
+        "barwa2": "#4f6fd6",
+        "barwa3": "#d9b25f",
+        "barwa4": "#ece3cf",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Night vellum",
+          "hex": "#0c0f1a"
+        },
+        {
+          "nazwa": "Lapis",
+          "hex": "#23408e"
+        },
+        {
+          "nazwa": "Ultramarine",
+          "hex": "#4f6fd6"
+        },
+        {
+          "nazwa": "Gold leaf",
+          "hex": "#d9b25f"
+        },
+        {
+          "nazwa": "Ivory",
+          "hex": "#ece3cf"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/analiza.webp",
+        "ruch": "hover/analiza.svg",
+        "rama": "frame/analiza.svg",
+        "inicjal": "initial/analiza.svg",
+        "glosa": "gloss/analiza.svg"
+      }
+    },
+    {
+      "id": "algebra",
+      "nazwa": "Algebra i geometria",
+      "krotka": "Algebra i geometria",
+      "numer": "§ I.2",
+      "ksiega": "I",
+      "poczatek_ksiegi": false,
+      "inicjal": "A",
+      "epitet": "Liber symmetriae",
+      "adres_obecny": "https://jakubmikolajczak.pl/Notatki/algebra-i-geometria",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/algebra-i-geometria/",
+      "match": [
+        "algebra-i-geometria"
+      ],
+      "kolory": {
+        "tlo": "#0b1412",
+        "tusz": "#e9e2cf",
+        "akcent": "#d9b25f",
+        "akcent2": "#2fb39a",
+        "barwa1": "#1f6f5c",
+        "barwa1b": "#2fb39a",
+        "barwa2": "#2fb39a",
+        "barwa3": "#e9e2cf",
+        "barwa4": "#b5523b",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Deep malachite",
+          "hex": "#0b1412"
+        },
+        {
+          "nazwa": "Malachite",
+          "hex": "#1f6f5c"
+        },
+        {
+          "nazwa": "Verdigris",
+          "hex": "#2fb39a"
+        },
+        {
+          "nazwa": "Ivory",
+          "hex": "#e9e2cf"
+        },
+        {
+          "nazwa": "Carnelian",
+          "hex": "#b5523b"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/algebra.webp",
+        "ruch": "hover/algebra.svg",
+        "rama": "frame/algebra.svg",
+        "inicjal": "initial/algebra.svg",
+        "glosa": "gloss/algebra.svg"
+      }
+    },
+    {
+      "id": "informatyka",
+      "nazwa": "Informatyka i logika",
+      "krotka": "Informatyka i logika",
+      "numer": "§ I.3",
+      "ksiega": "I",
+      "poczatek_ksiegi": false,
+      "inicjal": "I",
+      "epitet": "Liber calculi",
+      "adres_obecny": "https://jakubmikolajczak.pl/Notatki/Informatyka-i-logika",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/",
+      "match": [
+        "informatyka-i-logika"
+      ],
+      "kolory": {
+        "tlo": "#101113",
+        "tusz": "#e8e0cc",
+        "akcent": "#e0624a",
+        "akcent2": "#e8e0cc",
+        "barwa1": "#c4452f",
+        "barwa1b": "#c4452f",
+        "barwa2": "#23262b",
+        "barwa3": "#e8e0cc",
+        "barwa4": "#c4452f",
+        "rama": "#b89b5e",
+        "akcent_ilustracji": "#c4452f"
+      },
+      "paleta": [
+        {
+          "nazwa": "Carbon",
+          "hex": "#101113"
+        },
+        {
+          "nazwa": "Graphite",
+          "hex": "#23262b"
+        },
+        {
+          "nazwa": "Cinnabar rubric",
+          "hex": "#c4452f"
+        },
+        {
+          "nazwa": "Bone",
+          "hex": "#e8e0cc"
+        },
+        {
+          "nazwa": "Brass",
+          "hex": "#b89b5e"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/informatyka.webp",
+        "ruch": "hover/informatyka.svg",
+        "rama": "frame/informatyka.svg",
+        "inicjal": "initial/informatyka.svg",
+        "glosa": "gloss/informatyka.svg"
+      }
+    },
+    {
+      "id": "prob",
+      "nazwa": "Probabilistyka i statystyka",
+      "krotka": "Probabilistyka",
+      "numer": "§ II.1",
+      "ksiega": "II",
+      "poczatek_ksiegi": true,
+      "inicjal": "P",
+      "epitet": "Liber fortunae",
+      "adres_obecny": "https://jakubmikolajczak.pl/Notatki/probabilistyka-i-statystyka",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/probabilistyka-i-statystyka/",
+      "match": [
+        "probabilistyka"
+      ],
+      "kolory": {
+        "tlo": "#0d0e1a",
+        "tusz": "#e7e9ee",
+        "akcent": "#cfd4dc",
+        "akcent2": "#cfd4dc",
+        "barwa1": "#2b2f6b",
+        "barwa1b": "#6c78d8",
+        "barwa2": "#6c78d8",
+        "barwa3": "#cfd4dc",
+        "barwa4": "#e07a5f",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Night indigo",
+          "hex": "#0d0e1a"
+        },
+        {
+          "nazwa": "Indigo",
+          "hex": "#2b2f6b"
+        },
+        {
+          "nazwa": "Periwinkle",
+          "hex": "#6c78d8"
+        },
+        {
+          "nazwa": "Silver",
+          "hex": "#cfd4dc"
+        },
+        {
+          "nazwa": "Coral",
+          "hex": "#e07a5f"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/prob.webp",
+        "ruch": "hover/prob.svg",
+        "rama": "frame/prob.svg",
+        "inicjal": "initial/prob.svg",
+        "glosa": "gloss/prob.svg"
+      }
+    },
+    {
+      "id": "dyn",
+      "nazwa": "Równania różniczkowe i układy dynamiczne",
+      "krotka": "Układy dynamiczne",
+      "numer": "§ II.2",
+      "ksiega": "II",
+      "poczatek_ksiegi": false,
+      "inicjal": "R",
+      "epitet": "Liber fluxionum",
+      "adres_obecny": "https://jakubmikolajczak.pl/Notatki/rownania-",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/rownania-rozniczkowe-i-uklady-dynamiczne/",
+      "match": [
+        "/notatki/rownania",
+        "uklady-dynamiczne"
+      ],
+      "kolory": {
+        "tlo": "#0a1218",
+        "tusz": "#e3d7b8",
+        "akcent": "#e3d7b8",
+        "akcent2": "#e3d7b8",
+        "barwa1": "#3f88a6",
+        "barwa1b": "#3f88a6",
+        "barwa2": "#6fb3c9",
+        "barwa3": "#e3d7b8",
+        "barwa4": "#d1495b",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Deep water",
+          "hex": "#0a1218"
+        },
+        {
+          "nazwa": "Prussian blue",
+          "hex": "#12324a"
+        },
+        {
+          "nazwa": "Tide",
+          "hex": "#3f88a6"
+        },
+        {
+          "nazwa": "Parchment",
+          "hex": "#e3d7b8"
+        },
+        {
+          "nazwa": "Vermilion",
+          "hex": "#d1495b"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/dyn.webp",
+        "ruch": "hover/dyn.svg",
+        "rama": "frame/dyn.svg",
+        "inicjal": "initial/dyn.svg",
+        "glosa": "gloss/dyn.svg"
+      }
+    },
+    {
+      "id": "fin",
+      "nazwa": "Matematyka finansowa i aktuarialna",
+      "krotka": "Finanse i aktuariat",
+      "numer": "§ III.1",
+      "ksiega": "III",
+      "poczatek_ksiegi": true,
+      "inicjal": "M",
+      "epitet": "Liber fati et pretii",
+      "adres_obecny": "https://jakubmikolajczak.pl/Notatki/Matematyka%20finansowa-i-aktuarialna",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/matematyka-finansowa-i-aktuarialna/",
+      "match": [
+        "aktuarialna",
+        "matematyka-finansowa"
+      ],
+      "kolory": {
+        "tlo": "#120d0b",
+        "tusz": "#efe6cf",
+        "akcent": "#c9a24a",
+        "akcent2": "#c9a24a",
+        "barwa1": "#6b1f2a",
+        "barwa1b": "#8e2c3a",
+        "barwa2": "#7a5230",
+        "barwa3": "#c9a24a",
+        "barwa4": "#8e2c3a",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Ledger black",
+          "hex": "#120d0b"
+        },
+        {
+          "nazwa": "Oxblood",
+          "hex": "#6b1f2a"
+        },
+        {
+          "nazwa": "Sepia",
+          "hex": "#7a5230"
+        },
+        {
+          "nazwa": "Intaglio gold",
+          "hex": "#c9a24a"
+        },
+        {
+          "nazwa": "Bottle green",
+          "hex": "#2f5d4a"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/fin.webp",
+        "ruch": "hover/fin.svg",
+        "rama": "frame/fin.svg",
+        "inicjal": "initial/fin.svg",
+        "glosa": "gloss/fin.svg"
+      }
+    },
+    {
+      "id": "econ",
+      "nazwa": "Ekonomia i ekonometria",
+      "krotka": "Ekonomia",
+      "numer": "§ III.2",
+      "ksiega": "III",
+      "poczatek_ksiegi": false,
+      "inicjal": "E",
+      "epitet": "Liber aequilibrii",
+      "adres_obecny": "https://jakubmikolajczak.pl/Notatki/Ekonomia-i-ekonometria",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/ekonomia-i-ekonometria/",
+      "match": [
+        "ekonometria"
+      ],
+      "kolory": {
+        "tlo": "#12100c",
+        "tusz": "#ece3cf",
+        "akcent": "#d39a3a",
+        "akcent2": "#d39a3a",
+        "barwa1": "#d39a3a",
+        "barwa1b": "#d39a3a",
+        "barwa2": "#7f93ad",
+        "barwa3": "#ece3cf",
+        "barwa4": "#c0392b",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Umber",
+          "hex": "#12100c"
+        },
+        {
+          "nazwa": "Ochre",
+          "hex": "#d39a3a"
+        },
+        {
+          "nazwa": "Slate",
+          "hex": "#3c4a5c"
+        },
+        {
+          "nazwa": "Ivory",
+          "hex": "#ece3cf"
+        },
+        {
+          "nazwa": "Crimson",
+          "hex": "#c0392b"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/econ.webp",
+        "ruch": "hover/econ.svg",
+        "rama": "frame/econ.svg",
+        "inicjal": "initial/econ.svg",
+        "glosa": "gloss/econ.svg"
+      }
+    },
+    {
+      "id": "ml",
+      "nazwa": "Machine Learning i Data Science",
+      "krotka": "ML i Data Science",
+      "numer": "§ III.3",
+      "ksiega": "III",
+      "poczatek_ksiegi": false,
+      "inicjal": "M",
+      "epitet": "Liber repraesentationis",
+      "adres_obecny": "https://jakubmikolajczak.pl/Notatki/Machine-Learning-I-Data-Science",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/machine-learning-i-data-science/",
+      "match": [
+        "machine-learning",
+        "data-science"
+      ],
+      "kolory": {
+        "tlo": "#0b0d10",
+        "tusz": "#dfe9f1",
+        "akcent": "#4fe3a0",
+        "akcent2": "#4fe3a0",
+        "barwa1": "#4fe3a0",
+        "barwa1b": "#4fe3a0",
+        "barwa2": "#ad63ee",
+        "barwa3": "#dfe9f1",
+        "barwa4": "#ad63ee",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Graphite",
+          "hex": "#0b0d10"
+        },
+        {
+          "nazwa": "Signal green",
+          "hex": "#4fe3a0"
+        },
+        {
+          "nazwa": "Violet",
+          "hex": "#ad63ee"
+        },
+        {
+          "nazwa": "Ice",
+          "hex": "#dfe9f1"
+        },
+        {
+          "nazwa": "Panel",
+          "hex": "#1a1d22"
+        }
+      ],
+      "font_tytulu": "Chakra Petch",
+      "pliki": {
+        "ilustracja": "art/ml.webp",
+        "ruch": "hover/ml.svg",
+        "rama": "frame/ml.svg",
+        "inicjal": "initial/ml.svg",
+        "glosa": "gloss/ml.svg"
+      }
+    },
+    {
+      "id": "filozofia",
+      "nazwa": "Filozofia",
+      "krotka": "Filozofia",
+      "numer": "§ IV.1",
+      "ksiega": "IV",
+      "poczatek_ksiegi": true,
+      "inicjal": "F",
+      "epitet": "Liber quaestionum",
+      "adres_obecny": "https://jakubmikolajczak.pl/Notatki/Filozofia",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/filozofia/",
+      "match": [
+        "filozofia"
+      ],
+      "kolory": {
+        "tlo": "#140b0e",
+        "tusz": "#efe9df",
+        "akcent": "#c8a45a",
+        "akcent2": "#e8e2d6",
+        "barwa1": "#6b2d3c",
+        "barwa1b": "#8b3d50",
+        "barwa2": "#8b3d50",
+        "barwa3": "#e8e2d6",
+        "barwa4": "#9a8fa3",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Porphyry black",
+          "hex": "#140b0e"
+        },
+        {
+          "nazwa": "Porphyry",
+          "hex": "#6b2d3c"
+        },
+        {
+          "nazwa": "Marble",
+          "hex": "#e8e2d6"
+        },
+        {
+          "nazwa": "Slate violet",
+          "hex": "#9a8fa3"
+        },
+        {
+          "nazwa": "Gold",
+          "hex": "#c8a45a"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/filozofia.webp",
+        "ruch": "hover/filozofia.svg",
+        "rama": "frame/filozofia.svg",
+        "inicjal": "initial/filozofia.svg",
+        "glosa": "gloss/filozofia.svg"
+      }
+    },
+    {
+      "id": "lingwistyka",
+      "nazwa": "Lingwistyka i modele językowe",
+      "krotka": "Lingwistyka",
+      "numer": "§ IV.2",
+      "ksiega": "IV",
+      "poczatek_ksiegi": false,
+      "inicjal": "L",
+      "epitet": "Liber sermonis",
+      "adres_obecny": "https://jakubmikolajczak.pl/Notatki/Lingwistyka-i-modele-jezykowe",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/lingwistyka-i-modele-jezykowe/",
+      "match": [
+        "lingwistyka"
+      ],
+      "kolory": {
+        "tlo": "#15120f",
+        "tusz": "#efe4cc",
+        "akcent": "#e2a93b",
+        "akcent2": "#efe4cc",
+        "barwa1": "#8a6a48",
+        "barwa1b": "#a07e58",
+        "barwa2": "#8a6a48",
+        "barwa3": "#9d8cf0",
+        "barwa4": "#6d5bd0",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Oak-gall black",
+          "hex": "#15120f"
+        },
+        {
+          "nazwa": "Iron-gall ink",
+          "hex": "#8a6a48"
+        },
+        {
+          "nazwa": "Vellum",
+          "hex": "#efe4cc"
+        },
+        {
+          "nazwa": "Ink violet",
+          "hex": "#6d5bd0"
+        },
+        {
+          "nazwa": "Saffron",
+          "hex": "#e2a93b"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/lingwistyka.webp",
+        "ruch": "hover/lingwistyka.svg",
+        "rama": "frame/lingwistyka.svg",
+        "inicjal": "initial/lingwistyka.svg",
+        "glosa": "gloss/lingwistyka.svg"
+      }
+    }
+  ],
+  "ksiegi": {
+    "I": {
+      "naglowek": [
+        "Liber I",
+        "Fundamenta"
+      ]
+    },
+    "II": {
+      "naglowek": [
+        "Liber II",
+        "Mutatio et casus"
+      ]
+    },
+    "III": {
+      "naglowek": [
+        "Liber III",
+        "Usus"
+      ]
+    },
+    "IV": {
+      "naglowek": [
+        "Liber IV",
+        "Sermo et mens"
+      ]
+    }
+  }
+}

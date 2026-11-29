@@ -1,0 +1,74 @@
+/* ===================================================================
+   POZIOM I · KODEKS — strona https://jakubmikolajczak.pl/notatki/
+   Strukturę tworzy w Kubio jeden blok Przyciski (dziesięć przycisków).
+   Ten plik: układ strony, frontyspis z mapą, nagłówki ksiąg.
+   =================================================================== */
+
+/* kolumna z przyciskami zajmuje całą szerokość wiersza */
+{{SCOPE}} {{BODY}} .wp-block-kubio-column__container:has({{GROUP_PATH}}) {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+{{SCOPE}} {{BODY}} [class*="wp-block-kubio-column__inner"]:has({{GROUP_PATH}}) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* blok przycisków wychodzi poza wąską sekcję Kubio (do 1240 px) */
+{{SCOPE}} {{BODY}} .wp-block-kubio-buttongroup__outer:has(> {{GROUP_PATH}}) {
+  width: min(1240px, calc(100vw - 32px)) !important;
+  max-width: none !important;
+  margin-left: calc(50% - min(620px, 50vw - 16px)) !important;
+  margin-right: 0 !important;
+}
+
+/* lista płyt: jedna kolumna, duże odstępy */
+{{SCOPE}} {{BODY}} {{GROUP}} {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* frontyspis: mapa zależności nad pierwszą płytą */
+{{SCOPE}} {{BODY}} {{GROUP}}::before {
+  content: "";
+  display: block;
+  width: 100%;
+  aspect-ratio: 1180 / 820;
+  margin: 8px auto 88px;
+  background: url("{{ASSETS}}map/elevation.svg") center / contain no-repeat;
+}
+@media (max-width: 700px) {
+  {{SCOPE}} {{BODY}} {{GROUP}}::before {
+    aspect-ratio: 600 / 1120;
+    max-width: 520px;
+    margin-bottom: 56px;
+    background-image: url("{{ASSETS}}map/elevation-mobile.svg");
+  }
+}
+{{SCOPE}} {{BODY}} {{GROUP}}::after { content: none !important; }
+
+/* nagłówki ksiąg przed pierwszą płytą każdej księgi */
+{{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer::before {
+  content: none;
+}
+{{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer:is({{BOOK_STARTS}}) { --p-off: 180px; }
+{{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer:is({{BOOK_STARTS}})::before {
+  content: var(--cx-ksiega);
+  content: var(--cx-ksiega) / "";
+  display: block;
+  position: static;
+  inset: auto;
+  opacity: 1;
+  filter: none;
+  background: none;
+  animation: none;
+  white-space: pre;
+  box-sizing: border-box;
+  height: 120px;
+  margin: 20px 0 40px;
+  text-align: center;
+  font: 600 clamp(26px, 3vw, 38px)/1.3 var(--cx-font-tytul);
+  letter-spacing: .06em;
+  color: var(--cx-tusz);
+}

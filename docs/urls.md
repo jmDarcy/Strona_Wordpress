@@ -1,0 +1,84 @@
+# Links and pages — what to fix and what to create
+
+Audit of https://jakubmikolajczak.pl/notatki/ on 2026-11-29. The page has one
+Kubio *Buttons* block with ten buttons. The CSS recognises each button **by a
+fragment of its link** (case-insensitive), so the labels can say anything, but
+the links must contain the fragments in the last column.
+
+## The ten buttons
+
+| # | Label now | Link now | Status now | Link to set | CSS fragment |
+|---|---|---|---|---|---|
+| 1 | analiza | `/Notatki/analiza` | redirect-guessed to `/analiza-rzeczywista-i-zespolona/` | `https://jakubmikolajczak.pl/notatki/analiza/` | `/notatki/analiza` |
+| 2 | ALGEBRA I GEOMETRIA | `/Notatki/algebra-i-geometria` | 404 | `https://jakubmikolajczak.pl/notatki/algebra-i-geometria/` | `algebra-i-geometria` |
+| 3 | Informatyka i logika | `/Notatki/Informatyka-i-logika` | 404 | `https://jakubmikolajczak.pl/notatki/informatyka-i-logika/` | `informatyka-i-logika` |
+| 4 | PROBabilistyka i statystyka | `/Notatki/probabilistyka-i-statystyka` | 404 | `https://jakubmikolajczak.pl/notatki/probabilistyka-i-statystyka/` | `probabilistyka` |
+| 5 | Równania różniczkowe i układy dynamiczne | `/Notatki/rownania-` (cut off) | 404 | `https://jakubmikolajczak.pl/notatki/rownania-rozniczkowe-i-uklady-dynamiczne/` | `/notatki/rownania` or `uklady-dynamiczne` |
+| 6 | Matematyka finansowa i aktuarialna | `/Notatki/Matematyka%20finansowa-i-aktuarialna` (contains a space) | 404 | `https://jakubmikolajczak.pl/notatki/matematyka-finansowa-i-aktuarialna/` | `aktuarialna` or `matematyka-finansowa` |
+| 7 | Ekonomia i ekonometria | `/Notatki/Ekonomia-i-ekonometria` | 404 | `https://jakubmikolajczak.pl/notatki/ekonomia-i-ekonometria/` | `ekonometria` |
+| 8 | Machine Learning i Data Science | `/Notatki/Machine-Learning-I-Data-Science` | 404 | `https://jakubmikolajczak.pl/notatki/machine-learning-i-data-science/` | `machine-learning` or `data-science` |
+| 9 | Filozofia | `/Notatki/Filozofia` | redirects to the top-level page `/filozofia/` | `https://jakubmikolajczak.pl/notatki/filozofia/` | `filozofia` |
+| 10 | Lingwistyka i modele językowe | `/Notatki/Lingwistyka-i-modele-jezykowe` | 404 | `https://jakubmikolajczak.pl/notatki/lingwistyka-i-modele-jezykowe/` | `lingwistyka` |
+
+The plates already work with the **current** links, because the fragments were
+chosen to match both versions. Fixing the links is about the pages behind them,
+not about the design.
+
+### Labels
+
+The plate shows the button label as its title, in capitals. Suggested labels
+(the case you type does not matter, CSS capitalises it):
+
+`Analiza` · `Algebra i geometria` · `Informatyka i logika` ·
+`Probabilistyka i statystyka` · `Równania różniczkowe i układy dynamiczne` ·
+`Matematyka finansowa i aktuarialna` · `Ekonomia i ekonometria` ·
+`Machine Learning i Data Science` · `Filozofia` · `Lingwistyka i modele językowe`
+
+Fix only the two odd ones: `analiza` → `Analiza` (not needed for looks, but
+screen readers read it as typed), and `PROBabilistyka…` → `Probabilistyka…`.
+
+“Układy dynamiczne” is the short name used on the map, the book headings and in
+the glosses. The button keeps the full name; shorten the label to
+`Układy dynamiczne` if you prefer — nothing else needs to change.
+
+## Pages to create (Level II)
+
+Create each page with **Parent = Notatki** (Page settings → *Parent page*).
+WordPress then builds the address itself from the title:
+
+| Page title | Address WordPress will give it |
+|---|---|
+| Analiza | `/notatki/analiza/` |
+| Algebra i geometria | `/notatki/algebra-i-geometria/` |
+| Informatyka i logika | `/notatki/informatyka-i-logika/` |
+| Probabilistyka i statystyka | `/notatki/probabilistyka-i-statystyka/` |
+| Równania różniczkowe i układy dynamiczne | `/notatki/rownania-rozniczkowe-i-uklady-dynamiczne/` |
+| Matematyka finansowa i aktuarialna | `/notatki/matematyka-finansowa-i-aktuarialna/` |
+| Ekonomia i ekonometria | `/notatki/ekonomia-i-ekonometria/` |
+| Machine Learning i Data Science | `/notatki/machine-learning-i-data-science/` |
+| Filozofia | `/notatki/filozofia/` (see below) |
+| Lingwistyka i modele językowe | `/notatki/lingwistyka-i-modele-jezykowe/` |
+
+Check the *Permalink / URL slug* field after saving: it must match the table
+(Polish letters are converted automatically: ó→o, ż→z, ę→e).
+
+**Filozofia** already exists as a top-level page (`/filozofia/`). Two options:
+1. *Recommended:* open that page, set *Parent = Notatki*. Its address becomes
+   `/notatki/filozofia/`. Visit the old address once afterwards; if it no longer
+   redirects, keep a link to the new one wherever you referenced it.
+2. Leave it where it is and point the button at `/filozofia/`. The plate still
+   works (the fragment is just `filozofia`), but the page will not get the
+   Level II styling, which is keyed to `/notatki/…/` addresses.
+
+**Analiza**: the current link only “works” because WordPress guesses
+`/analiza-rzeczywista-i-zespolona/`. That page is a natural **Level III**
+subcategory: after creating `/notatki/analiza/`, you can set its parent to
+*Analiza* (address becomes `/notatki/analiza/analiza-rzeczywista-i-zespolona/`)
+and add a button to it on the Analiza page.
+
+## Rules for future links
+
+* lower case, hyphens, no spaces, no Polish letters, trailing slash;
+* always the full address: `https://jakubmikolajczak.pl/notatki/…/`;
+* a Level III page is a child of its Level II page:
+  `/notatki/<discipline>/<subcategory>/`.
