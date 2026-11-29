@@ -7,15 +7,17 @@ Tylko biblioteka standardowa Pythona (3.8+). Bez npm, bez bundlerów.
 Użycie (z katalogu głównego repozytorium):
 
     python3 build/build.py                       # dist/codex-notatki.css (zasoby z jsDelivr)
-    python3 build/build.py --tag notatki-v2      # inna wersja (tag Git) zasobów
+    python3 build/build.py --ref <hash|tag>      # wersja zasobów: hash commita lub tag
     python3 build/build.py --assets https://example.com/codex/   # dowolny adres bazowy
     python3 build/build.py --inline --out preview/codex-inline.css  # zasoby jako data: (podgląd)
 
 Co robi:
   1. czyta config/disciplines.json,
   2. skleja css/codex/tokens.css, css/pages/notes-index.css, css/codex/plate.css,
+     css/pages/map.css,
   3. dopisuje tokeny każdej dyscypliny (wygenerowane z konfiguracji),
   4. dopisuje ręczne poprawki z css/disciplines/<id>.css, jeśli istnieją,
+     oraz pozycje węzłów mapy i nakładki (assets/notatki/map/nodes.json),
   5. podstawia znaczniki {{SCOPE}}, {{BODY}}, {{GROUP}}, {{GROUP_PATH}}, {{ASSETS}},
      {{BOOK_STARTS}}.
 """
@@ -30,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "jmDarcy/Strona_Wordpress"
-DEFAULT_TAG = "notatki-v1"
+DEFAULT_REF = "notatki-v2"   # tag Git albo pełny hash commita
 
 # Zakres: wyłącznie strona, której link kanoniczny kończy się na /notatki/.
 # Strony II poziomu (/notatki/analiza/ itd.) NIE są objęte — mają własny zakres.
@@ -39,19 +41,25 @@ SCOPE = 'html:has(link[rel="canonical"][href$="/notatki/" i])'
 # (te używają pojedynczego :not(#_)). Niczego nie wybiera, tylko podnosi wagę.
 BODY = "body:not(#_):not(#_)"
 # Blok przycisków, w którym jest choć jeden link do /notatki/… — to „spis ksiąg”.
+# Linki z #mapa należą do mapy, nie do płyt.
 GROUP = ('.wp-block-kubio-buttongroup__spacing'
-         ':has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i])')
+         ':has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i]))')
 # Ta sama ścieżka bez :has() — do użycia WEWNĄTRZ :has() przodków (kolumna,
 # blok przycisków). Zagnieżdżone :has(:has()) jest w CSS niedozwolone i cała
 # reguła zostałaby po cichu odrzucona.
 GROUP_PATH = ('.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer'
-              ' > a[href*="/notatki/" i]')
+              ' > a[href*="/notatki/" i]:not([href*="#mapa" i])')
+# Mapa: blok przycisków, których linki zawierają #mapa (np. …/notatki/analiza/#mapa).
+MAP = '.wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i])'
+MAP_PATH = '.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a[href*="#mapa" i]'
+
 PLATE = "{{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer"
 
 SOURCES = [
     "css/codex/tokens.css",
     "css/pages/notes-index.css",
     "css/codex/plate.css",
+    "css/pages/map.css",
 ]
 
 
@@ -94,8 +102,8 @@ def discipline_block(d, books, base, inline):
         f"  --p-epitet: {css_str(d['epitet'])};",
     ]
     for var, key in (("--p-ilustracja", "ilustracja"), ("--p-ruch", "ruch"),
-                     ("--p-rama", "rama"), ("--p-inicjal-tlo", "inicjal"),
-                     ("--p-glosa", "glosa")):
+                     ("--p-rama", "rama"), ("--p-pierscien", "pierscien"),
+                     ("--p-inicjal-tlo", "inicjal")):
         if p.get(key):
             lines.append(f'  {var}: url("{asset_url(base, p[key], inline)}");')
     if d.get("font_tytulu"):
@@ -105,6 +113,27 @@ def discipline_block(d, books, base, inline):
         lines.append(f"  --cx-ksiega: {css_str(head)};")
     lines.append("}")
     return "\n".join(lines)
+
+
+def map_blocks(discs, base, inline):
+    nodes = json.loads((ROOT / "assets" / "notatki" / "map" / "nodes.json").read_text("utf-8"))
+    node = "{{BODY}} {{MAP}} > .wp-block-kubio-button__outer"
+    out = ["/* ===== mapa: pozycje węzłów i nakładki (z assets/notatki/map/nodes.json) ===== */"]
+    for d in discs:
+        b = nodes["desktop"][d["id"]]
+        out.append(f"{node}{href_match(d['match'])} {{ left: {b['left']}%; top: {b['top']}%; }}")
+    out.append("@media (max-width: 700px) {")
+    for d in discs:
+        b = nodes["phone"][d["id"]]
+        out.append(f"  {node}{href_match(d['match'])} {{ left: {b['left']}%; top: {b['top']}%; }}")
+    out.append("}")
+    out.append("@media (min-width: 701px) {")
+    for d in discs:
+        foc = asset_url(base, d["pliki"]["mapa_fokus"], inline)
+        out.append(f"  {{{{BODY}}}} {{{{MAP}}}}:has(> .wp-block-kubio-button__outer:is(:hover, :focus-within){href_match(d['match'])[5:-1]}) "
+                   f"{{ background-image: url(\"{foc}\"), var(--cx-mapa-tlo); }}")
+    out.append("}")
+    return "\n".join(out)
 
 
 def build(base, inline, tag):
@@ -132,12 +161,16 @@ def build(base, inline, tag):
         if extra.exists():
             parts.append(f"/* poprawki: css/disciplines/{d['id']}.css */\n"
                          + extra.read_text("utf-8").strip())
+    parts.append(map_blocks(discs, base, inline))
     parts.append("/* CODEX-NOTATKI:END */\n")
 
     css = "\n\n".join(parts)
     starts = [href_match(d["match"]) for d in discs if d.get("poczatek_ksiegi")]
     # {{BOOK_STARTS}} trafia do :is(...), więc same :has(...) rozdzielone przecinkami
     css = css.replace("{{BOOK_STARTS}}", ", ".join(starts))
+    preload = ", ".join(f'url("{asset_url(base, d["pliki"]["mapa_fokus"], inline)}")' for d in discs) if not inline else "none"
+    css = css.replace("{{MAP_PRELOAD}}", preload)
+    css = css.replace("{{MAP_PATH}}", MAP_PATH).replace("{{MAP}}", MAP)
     css = css.replace("{{SCOPE}}", SCOPE).replace("{{BODY}}", BODY).replace("{{GROUP_PATH}}", GROUP_PATH).replace("{{GROUP}}", GROUP)
 
     if inline:
@@ -156,7 +189,8 @@ def build(base, inline, tag):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tag", default=DEFAULT_TAG, help="tag Git, z którego jsDelivr poda zasoby")
+    ap.add_argument("--ref", "--tag", dest="tag", default=DEFAULT_REF,
+                    help="tag Git lub pełny hash commita, z którego jsDelivr poda zasoby")
     ap.add_argument("--assets", help="własny adres bazowy zasobów (zakończony /)")
     ap.add_argument("--inline", action="store_true", help="wszystkie zasoby jako data: URI (podgląd offline)")
     ap.add_argument("--out", default="dist/codex-notatki.css")

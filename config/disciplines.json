@@ -55,7 +55,8 @@
         "ruch": "hover/analiza.svg",
         "rama": "frame/analiza.svg",
         "inicjal": "initial/analiza.svg",
-        "glosa": "gloss/analiza.svg"
+        "pierscien": "ring/analiza.svg",
+        "mapa_fokus": "map/focus/analiza.svg"
       }
     },
     {
@@ -112,7 +113,8 @@
         "ruch": "hover/algebra.svg",
         "rama": "frame/algebra.svg",
         "inicjal": "initial/algebra.svg",
-        "glosa": "gloss/algebra.svg"
+        "pierscien": "ring/algebra.svg",
+        "mapa_fokus": "map/focus/algebra.svg"
       }
     },
     {
@@ -170,7 +172,8 @@
         "ruch": "hover/informatyka.svg",
         "rama": "frame/informatyka.svg",
         "inicjal": "initial/informatyka.svg",
-        "glosa": "gloss/informatyka.svg"
+        "pierscien": "ring/informatyka.svg",
+        "mapa_fokus": "map/focus/informatyka.svg"
       }
     },
     {
@@ -227,7 +230,8 @@
         "ruch": "hover/prob.svg",
         "rama": "frame/prob.svg",
         "inicjal": "initial/prob.svg",
-        "glosa": "gloss/prob.svg"
+        "pierscien": "ring/prob.svg",
+        "mapa_fokus": "map/focus/prob.svg"
       }
     },
     {
@@ -285,7 +289,8 @@
         "ruch": "hover/dyn.svg",
         "rama": "frame/dyn.svg",
         "inicjal": "initial/dyn.svg",
-        "glosa": "gloss/dyn.svg"
+        "pierscien": "ring/dyn.svg",
+        "mapa_fokus": "map/focus/dyn.svg"
       }
     },
     {
@@ -343,7 +348,8 @@
         "ruch": "hover/fin.svg",
         "rama": "frame/fin.svg",
         "inicjal": "initial/fin.svg",
-        "glosa": "gloss/fin.svg"
+        "pierscien": "ring/fin.svg",
+        "mapa_fokus": "map/focus/fin.svg"
       }
     },
     {
@@ -400,7 +406,8 @@
         "ruch": "hover/econ.svg",
         "rama": "frame/econ.svg",
         "inicjal": "initial/econ.svg",
-        "glosa": "gloss/econ.svg"
+        "pierscien": "ring/econ.svg",
+        "mapa_fokus": "map/focus/econ.svg"
       }
     },
     {
@@ -458,7 +465,8 @@
         "ruch": "hover/ml.svg",
         "rama": "frame/ml.svg",
         "inicjal": "initial/ml.svg",
-        "glosa": "gloss/ml.svg"
+        "pierscien": "ring/ml.svg",
+        "mapa_fokus": "map/focus/ml.svg"
       }
     },
     {
@@ -515,7 +523,8 @@
         "ruch": "hover/filozofia.svg",
         "rama": "frame/filozofia.svg",
         "inicjal": "initial/filozofia.svg",
-        "glosa": "gloss/filozofia.svg"
+        "pierscien": "ring/filozofia.svg",
+        "mapa_fokus": "map/focus/filozofia.svg"
       }
     },
     {
@@ -572,7 +581,8 @@
         "ruch": "hover/lingwistyka.svg",
         "rama": "frame/lingwistyka.svg",
         "inicjal": "initial/lingwistyka.svg",
-        "glosa": "gloss/lingwistyka.svg"
+        "pierscien": "ring/lingwistyka.svg",
+        "mapa_fokus": "map/focus/lingwistyka.svg"
       }
     }
   ],
@@ -601,5 +611,12 @@
         "Sermo et mens"
       ]
     }
+  },
+  "mapa": {
+    "_opis": "Interaktywna mapa: drugi blok Przyciski, linki zakończone na #mapa. Pozycje węzłów: assets/notatki/map/nodes.json (generator).",
+    "znacznik": "#mapa",
+    "tlo": "map/base.svg",
+    "zycie": "map/life.svg",
+    "telefon": "map/mobile.svg"
   }
 }

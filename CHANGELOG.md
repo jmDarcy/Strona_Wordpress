@@ -1,5 +1,22 @@
 # Changelog
 
+## v2 — 2026-11-29 · interactive map, smaller and livelier plates
+
+* **Interactive map.** Built from a second Buttons block whose links end in
+  `#mapa`: every button becomes an invisible hit area over its medallion.
+  Hover/focus dims the rest, makes that discipline's relations flow with their
+  concepts on labels, and the caption says what it rests on and leads to.
+  Sparks travel along all relations at rest. Works on any page; until the
+  block exists, a static map stays above the plates.
+* **Plates about 40 % smaller** (≈ 1120 × 400 px instead of 1240 × 700),
+  landscape illustrations re-cropped from the original motifs.
+* **No more “Powiązania” gloss** on plates — relations live only on the map.
+* **Much richer hover animation** on every plate (see `docs/design-system.md`),
+  a comet around the frame, a slow zoom, a glowing initial. On touch screens
+  the animation plays while the plate is visible. Reduced motion: all off.
+* Maths symbols in SVGs fall back to DejaVu glyphs (no missing characters).
+* Images are served by commit hash (no tag needed).
+
 ## notatki-v1 — 2026-11-29 · Phase I (Level I, /notatki/)
 
 * Ten discipline plates built from the existing Kubio Buttons block, no HTML

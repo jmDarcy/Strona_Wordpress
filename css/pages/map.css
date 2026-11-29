@@ -1,0 +1,119 @@
+/* ===================================================================
+   MAPA ZALEŻNOŚCI — interaktywna, zbudowana z drugiego bloku Przyciski.
+   Każdy przycisk, którego link kończy się na #mapa, staje się węzłem mapy
+   (niewidzialne pole nad medalionem). Najechanie / fokus klawiatury
+   podmienia nakładkę: powiązania tej dyscypliny płyną, reszta przygasa.
+   Działa na dowolnej stronie — mapę można przenieść choćby na osobną stronę.
+   =================================================================== */
+
+/* kolumna i blok mapy: pełna szerokość, do 1120 px */
+{{BODY}} .wp-block-kubio-column__container:has({{MAP_PATH}}) {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+{{BODY}} [class*="wp-block-kubio-column__inner"]:has({{MAP_PATH}}) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+{{BODY}} .wp-block-kubio-buttongroup__outer:has(> {{MAP_PATH}}) {
+  width: min(1120px, calc(100vw - 32px)) !important;
+  max-width: none !important;
+  margin-left: calc(50% - min(560px, 50vw - 16px)) !important;
+  margin-right: 0 !important;
+}
+
+/* płaszczyzna mapy */
+{{BODY}} {{MAP}} {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 1180 / 900;
+  margin: 8px 0 64px !important;
+  padding: 0 !important;
+  --cx-mapa-tlo: url("{{ASSETS}}map/base.svg");
+  background-image: url("{{ASSETS}}map/life.svg"), var(--cx-mapa-tlo);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+{{BODY}} {{MAP}}::before { content: none !important; }
+/* gdy kursor wchodzi na mapę, przeglądarka zaczyna pobierać nakładki */
+{{BODY}} {{MAP}}::after { content: none !important; }
+@media (hover: hover) {
+  {{BODY}} {{MAP}}:hover::after {
+    content: "" !important;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    left: 0;
+    top: 0;
+    opacity: .01;
+    pointer-events: none;
+    background: {{MAP_PRELOAD}};
+    background-size: 1px 1px;
+  }
+}
+
+/* węzły: niewidzialne pola nad medalionami (pozycje: map/nodes.json) */
+{{BODY}} {{MAP}} > .wp-block-kubio-button__outer {
+  position: absolute !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  width: 14.9%;
+  height: 16.7%;
+  z-index: 1;
+}
+{{BODY}} {{MAP}} > .wp-block-kubio-button__outer::before,
+{{BODY}} {{MAP}} > .wp-block-kubio-button__outer::after,
+{{BODY}} {{MAP}} > .wp-block-kubio-button__outer > a::before,
+{{BODY}} {{MAP}} > .wp-block-kubio-button__outer > a::after { content: none !important; }
+{{BODY}} {{MAP}} > .wp-block-kubio-button__outer > div { display: none !important; }
+{{BODY}} {{MAP}} > .wp-block-kubio-button__outer > a,
+{{BODY}} {{MAP}} > .wp-block-kubio-button__outer > a:hover {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 40% 40% 14px 14px !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  cursor: pointer;
+}
+/* napis przycisku zostaje dla czytników ekranu, ale znika z widoku */
+{{BODY}} {{MAP}} > .wp-block-kubio-button__outer .wp-block-kubio-button__text {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+{{BODY}} {{MAP}} > .wp-block-kubio-button__outer > a:focus-visible {
+  outline: 2px solid var(--cx-mosiadz-jasny, #d9c08e) !important;
+  outline-offset: 2px;
+}
+
+/* telefony: pionowa mapa, węzły jako zwykłe linki (bez nakładek) */
+@media (max-width: 700px) {
+  {{BODY}} {{MAP}} {
+    aspect-ratio: 600 / 1120;
+    max-width: 520px;
+    margin: 8px auto 48px !important;
+    background-image: url("{{ASSETS}}map/mobile.svg");
+  }
+  {{BODY}} {{MAP}} > .wp-block-kubio-button__outer {
+    width: 30%;
+    height: 13.4%;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 701px) {
+  {{BODY}} {{MAP}} { background-image: var(--cx-mapa-tlo); }
+}

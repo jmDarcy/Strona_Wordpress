@@ -249,17 +249,20 @@ function glossSVG(D) {
 }
 
 async function BUILD() {
-  await document.fonts.load('26px Uncial'); await document.fonts.load('19px Fell');
+  await document.fonts.load('26px Uncial'); await document.fonts.load('19px Fell'); await document.fonts.load('italic 16px CormI');
   const files = {};
   for (const D of DISC) {
-    const { webp, m, L } = await art(D);
+    const { webp, m, L } = await artV2(D);          // plates.js
     files[`art/${D.id}.webp`] = webp;
-    const hv = hover(D, m, L); if (hv) files[`hover/${D.id}.svg`] = hv;
+    files[`hover/${D.id}.svg`] = RICH[D.id](D, m, L);
+    files[`ring/${D.id}.svg`] = ringSVG(D);
     files[`frame/${D.id}.svg`] = frameSVG(D, L);
     files[`initial/${D.id}.svg`] = initialSVG(D, L);
-    files[`gloss/${D.id}.svg`] = glossSVG(D);
+    files[`map/focus/${D.id}.svg`] = mapFocus(D.id);  // mapi.js
   }
-  files['map/elevation.svg'] = mapSVG(null, false);
-  files['map/elevation-mobile.svg'] = mapMobile();
+  files['map/base.svg'] = mapBaseV2();
+  files['map/life.svg'] = mapLife();
+  files['map/mobile.svg'] = mapMobile();
+  files['map/nodes.json'] = JSON.stringify(mapNodeBoxes(), null, 1);
   return files;
 }

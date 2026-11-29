@@ -31,11 +31,29 @@ formalisation (⊢) as the cornerstone.
 | § IV.1 | Filozofia | Filozofia | F | *Liber quaestionum* | `#140b0e` / `#c8a45a` | 32 KB | 38 KB |
 | § IV.2 | Lingwistyka i modele językowe | Lingwistyka | L | *Liber sermonis* | `#15120f` / `#e2a93b` | 22 KB | 8 KB |
 
-Each plate is made of: brass frame (`frame/`), illustration on the right
-(`art/`, WebP), animated overlay shown only on hover/focus (`hover/`, SVG with
-internal CSS animation), illuminated initial box (`initial/`), Latin epithet,
-and a **gloss**: a miniature of the map with this discipline's own relations
-highlighted and named (`gloss/`).
+Each plate (about 1120 × 400 px on a desktop) is made of: brass frame
+(`frame/`), a landscape illustration on the right (`art/`, WebP 1100 × 651),
+an illuminated initial (`initial/`), the title and the Latin epithet.
+
+On hover or keyboard focus the plate comes alive (`hover/`, one SVG per
+discipline, animated with SMIL + CSS, same viewBox as the illustration):
+
+| Plate | What happens |
+|---|---|
+| Analiza | zeros ripple, poles spin, a contour integral is traced around one pole and then both, the residue sum appears; a point runs the unit circle; the phase wheel turns |
+| Algebra i geometria | the central rosette rotates by 60° steps, the D₆ orbit of the fundamental domain fills in, six mirror axes are drawn, a copy of the domain hops along the lattice, lattice points ripple outwards |
+| Informatyka i logika | a Rule 110 computation grows row by row; the automaton reads 1001 from a tape, token and states light up step by step, “9 ≡ 0 (mod 3) ✓”; a scan line passes |
+| Probabilistyka i statystyka | eight random walks race to the histogram and light their bin; a N(0, t) slice sweeps and widens like √t; beads fall through a Galton board |
+| Układy dynamiczne | particles flow along every orbit of the pendulum's phase portrait at their true relative speeds; a pendulum swings in sync with the highlighted orbit; the separatrix breathes |
+| Matematyka fin. i aktuarialna | three lives cross the Lexis diagram (one censored), the calendar-period line sweeps, age 65 glows, guilloché rosettes turn |
+| Ekonomia i ekonometria | tâtonnement turns the price line, trade carries ω to the Walrasian equilibrium, the tangent indifference curves are drawn, light runs along the contract curve |
+| Machine Learning i Data Science | data streams out along both spirals, a radar sweep classifies, the decision boundary flows, a small network fires, the loss curve falls |
+| Filozofia | light descends Porphyry's tree, each differentia is affirmed in gold while its negation is struck through, the three individuals appear, the porphyry flecks twinkle |
+| Lingwistyka i modele językowe | the sentence is read word by word, dependency arcs are drawn as their words are read, tokens appear, the Chomsky archivolts pulse outwards |
+
+A comet of the discipline's accent runs around the frame (`ring/`), the
+illustration slowly zooms (3.5 %), and the initial box glows. On touch screens
+(no hover) the animation plays while the plate is on screen.
 
 ## Relationship map
 
@@ -74,8 +92,12 @@ pair); each carries the concept that links the two:
 | lingwistyka → ml | comp | modele językowe |
 | lingwistyka → prob | fund | teoria informacji |
 
-Phones get `map/elevation-mobile.svg`: the same storeys stacked vertically,
-showing only the foundation, application and computation links.
+The map is **interactive** (see `docs/architecture.md`): at rest sparks travel
+along all relations; hovering a discipline dims the rest, makes its relations
+flow from foundation to application with the concept on each, and the caption
+lists what it rests on and what it leads to. Phones get `map/mobile.svg`: the
+same storeys stacked vertically, showing only the foundation, application and
+computation links.
 
 ## Colour
 
@@ -89,28 +111,32 @@ Each discipline adds one ground tint and one accent (table above).
 * **Codex Inicjal** (Cinzel Decorative, served from `assets/notatki/fonts/`) — initials.
 * **Cormorant Garamond** italic — epithets.
 * **Chakra Petch** — the Machine Learning title (the one modern voice).
-* Text inside SVG images is converted to outlines, so the images need no fonts.
+* Text inside SVG images is converted to outlines, so the images need no fonts
+  (mathematical symbols fall back to DejaVu Sans / Sans Mono).
 
 ## Motion
 
 * At rest nothing moves. Animation appears only while a plate is hovered or
   focused with the keyboard, and only inside the illustration area.
-* `prefers-reduced-motion: reduce` removes the overlay entirely (twice: in the
-  CSS and inside each SVG).
+* `prefers-reduced-motion: reduce` removes the plate overlays, the frame
+  comet, the zoom and the map sparks (in the CSS, and again inside each SVG).
 
 ## Accessibility
 
 * Every plate is still one real link with its real text label; decorative
   generated text has an empty accessible name.
+* Map nodes are real links too; their labels stay readable to screen readers
+  while being hidden visually, and Tab moves through them with the same
+  highlight as hover.
 * Keyboard focus shows the same highlight as hover plus a 2 px outline.
 * Contrast (checked): titles 13–16 : 1 on their grounds; accent text (numerals, epithets, “Otwórz rozdział”) 5.4–13 : 1. Informatyka's rubric red `#c4452f` stays in its artwork, but its text accent is the lighter `#e0624a` (3.8 → 5.4 : 1).
-* The map is decorative for assistive technology; the ten links carry the
-  navigation. (Optional: add a short text paragraph under the page title,
-  e.g. “Księgi: Fundamenta, Mutatio et casus, Usus, Sermo et mens.”)
+
 
 ## Performance
 
-* Images: ~1.5 MB in total for ten plates + map, WebP for raster, SVG for line
-  art. Hover overlays are only downloaded when first hovered.
+* At rest the page loads ~0.6 MB of images (ten WebP illustrations, frames,
+  initials, the map). Plate animations (17–100 KB each) download only when a
+  plate is first hovered; map overlays (40–70 KB each) start downloading when
+  the cursor enters the map.
 * `content-visibility: auto` on plates: the browser skips off-screen plates.
 * No JavaScript.

@@ -38,7 +38,7 @@ Fix only the two odd ones: `analiza` → `Analiza` (not needed for looks, but
 screen readers read it as typed), and `PROBabilistyka…` → `Probabilistyka…`.
 
 “Układy dynamiczne” is the short name used on the map, the book headings and in
-the glosses. The button keeps the full name; shorten the label to
+the map caption. The button keeps the full name; shorten the label to
 `Układy dynamiczne` if you prefer — nothing else needs to change.
 
 ## Pages to create (Level II)
@@ -82,3 +82,26 @@ and add a button to it on the Analiza page.
 * always the full address: `https://jakubmikolajczak.pl/notatki/…/`;
 * a Level III page is a child of its Level II page:
   `/notatki/<discipline>/<subcategory>/`.
+
+## The map buttons (`#mapa`)
+
+The interactive map is a **second Buttons block** with the same ten links,
+each ending in `#mapa`. The fragment only tells the CSS “this button is a map
+node”; clicking it opens the same page (there is no `mapa` anchor, so the page
+just opens at the top).
+
+| Label (read by screen readers) | Link |
+|---|---|
+| Analiza | `https://jakubmikolajczak.pl/notatki/analiza/#mapa` |
+| Algebra i geometria | `https://jakubmikolajczak.pl/notatki/algebra-i-geometria/#mapa` |
+| Informatyka i logika | `https://jakubmikolajczak.pl/notatki/informatyka-i-logika/#mapa` |
+| Probabilistyka i statystyka | `https://jakubmikolajczak.pl/notatki/probabilistyka-i-statystyka/#mapa` |
+| Układy dynamiczne | `https://jakubmikolajczak.pl/notatki/rownania-rozniczkowe-i-uklady-dynamiczne/#mapa` |
+| Matematyka finansowa i aktuarialna | `https://jakubmikolajczak.pl/notatki/matematyka-finansowa-i-aktuarialna/#mapa` |
+| Ekonomia i ekonometria | `https://jakubmikolajczak.pl/notatki/ekonomia-i-ekonometria/#mapa` |
+| Machine Learning i Data Science | `https://jakubmikolajczak.pl/notatki/machine-learning-i-data-science/#mapa` |
+| Filozofia | `https://jakubmikolajczak.pl/notatki/filozofia/#mapa` |
+| Lingwistyka i modele językowe | `https://jakubmikolajczak.pl/notatki/lingwistyka-i-modele-jezykowe/#mapa` |
+
+Order inside the block does not matter: each node finds its place on the map
+by its link.

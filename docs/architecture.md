@@ -28,14 +28,31 @@ break the styling as long as its address stays the same.
 
 * One Buttons block, ten buttons, nothing else needed.
 * Each button becomes a large plate. Discipline identity (colours, initial,
-  numeral, epithet, illustration, hover animation, frame, gloss) comes from
+  numeral, epithet, illustration, hover animation, frame) comes from
   `config/disciplines.json` through tokens (`--p-…` custom properties).
 * A button the CSS does not recognise still gets a neutral brass plate, so
   adding an 11th discipline never looks broken — it just looks plain until it
   gets its own entry in the config and its images.
-* Above the plates sits the relationship map (`map/elevation.svg`, a simpler
-  stacked version on phones). Book headings (*Liber I · Fundamenta* …) appear
-  above the first plate of each book.
+* Book headings (*Liber I · Fundamenta* …) appear above the first plate of
+  each book.
+
+### The interactive map
+
+* A **second Buttons block** whose links end in `#mapa` (see `docs/urls.md`).
+  CSS turns that block into the map: the background is `map/base.svg` (plus
+  `map/life.svg`, sparks travelling along the relations), and every button
+  becomes an invisible hit area over its medallion — positions come from
+  `map/nodes.json`, written by the generator.
+* Hovering a medallion (or reaching it with Tab) swaps in
+  `map/focus/<id>.svg`: everything else dims, that discipline's relations
+  light up and flow from foundation to application, each with its concept
+  on a label, and the caption below says what it rests on and what it leads to.
+  Clicking opens the discipline.
+* The map CSS is not tied to `/notatki/`: the block works on any page, so the
+  map can later move to a page of its own.
+* While no `#mapa` block exists on /notatki/, a static map stands above the
+  plates as before — nothing breaks in between.
+* Phones get the vertical map (`map/mobile.svg`); nodes are plain links there.
 
 ## Level II (Phase II — plan, not built yet)
 
@@ -82,7 +99,8 @@ config/disciplines.json   names, numerals, initials, epithets, colours, link fra
 config/relations.json     the 19 relations on the map (type + concept)
 css/codex/tokens.css      shared colours, fonts, the initial font face
 css/codex/plate.css       the plate component (generic, driven by tokens)
-css/pages/notes-index.css Level I page layout, map, book headings
+css/pages/notes-index.css Level I page layout, book headings, static map fallback
+css/pages/map.css         the interactive map (any page with a #mapa Buttons block)
 css/disciplines/<id>.css  optional hand-made tweaks per discipline
 css/legacy/…              snapshot of the existing global CSS (reference only)
 build/build.py            assembles dist/codex-notatki.css (Python, no dependencies)
@@ -99,7 +117,7 @@ preview/notatki.html      offline copy of the page for testing
 * `:has()` cannot be nested inside `:has()`. Ancestor rules therefore use a
   plain path (`{{GROUP_PATH}}`), and only the group itself uses `:has()`.
 * Pseudo-elements are allocated once per plate: book heading, numeral,
-  illustration layer, call-to-action, initial, epithet + gloss. This is why the
+  illustration layer, call-to-action, initial, epithet. This is why the
   plate needs no extra HTML.
 * `content: "…" / ""` gives decorative generated text an empty accessible name,
   so screen readers read only the button label.

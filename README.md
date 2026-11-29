@@ -34,13 +34,15 @@ docs/          documentation
 
 **Remember:** pushing to GitHub does not change the website. The CSS is pasted
 by hand; the images are fetched by visitors' browsers from jsDelivr, which reads
-this repository only if it is **public** and only at a **tag**
-(`notatki-v1`). See `docs/wordpress-integration.md`.
+this repository only if it is **public** and only at a fixed version
+(a tag or a commit hash). See `docs/wordpress-integration.md`.
 
 ## Adding a discipline or subcategory
 
 * **New subcategory** (Level II, from Phase II on): create the page under its
   discipline, add a button with its label and link. Nothing else.
+* **Interactive map:** a second Buttons block with the same links ending in
+  `#mapa` (see `docs/urls.md`).
 * **New discipline** (Level I): add a button on /notatki/ — it immediately
   shows as a neutral brass plate. To give it its own look, add an entry to
   `config/disciplines.json`, generate its images, tag, rebuild, re-paste.

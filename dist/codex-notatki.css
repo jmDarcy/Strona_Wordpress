@@ -1,6 +1,6 @@
 /* =====================================================================
    CODEX ILLUMINATUS · strona Notatki — plik wygenerowany, nie edytuj.
-   Źródło: github.com/jmDarcy/Strona_Wordpress · wersja zasobów: notatki-v1
+   Źródło: github.com/jmDarcy/Strona_Wordpress · wersja zasobów: notatki-v2
    Zbudowano: 2026-11-29 przez build/build.py
    Wklej W CAŁOŚCI na KOŃCU globalnego CSS (Kubio → Ogólne ustawienia → CSS).
    Usunięcie tego bloku przywraca poprzedni wygląd strony.
@@ -17,7 +17,7 @@
    pierwszy wiersz globalnego CSS — @import Google Fonts). */
 @font-face {
   font-family: "Codex Inicjal";
-  src: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/fonts/cinzel-decorative-400.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/fonts/cinzel-decorative-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -40,59 +40,61 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) {
 /* ===================================================================
    POZIOM I · KODEKS — strona https://jakubmikolajczak.pl/notatki/
    Strukturę tworzy w Kubio jeden blok Przyciski (dziesięć przycisków).
-   Ten plik: układ strony, frontyspis z mapą, nagłówki ksiąg.
+   Ten plik: układ strony i nagłówki ksiąg. Mapa: css/pages/map.css.
    =================================================================== */
 
 /* kolumna z przyciskami zajmuje całą szerokość wiersza */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-column__container:has(.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a[href*="/notatki/" i]) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-column__container:has(.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) {
   flex: 0 0 100% !important;
   max-width: 100% !important;
 }
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a[href*="/notatki/" i]) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) {
   padding-left: 0 !important;
   padding-right: 0 !important;
 }
 
-/* blok przycisków wychodzi poza wąską sekcję Kubio (do 1240 px) */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__outer:has(> .wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a[href*="/notatki/" i]) {
-  width: min(1240px, calc(100vw - 32px)) !important;
+/* blok przycisków wychodzi poza wąską sekcję Kubio (do 1120 px) */
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__outer:has(> .wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) {
+  width: min(1120px, calc(100vw - 32px)) !important;
   max-width: none !important;
-  margin-left: calc(50% - min(620px, 50vw - 16px)) !important;
+  margin-left: calc(50% - min(560px, 50vw - 16px)) !important;
   margin-right: 0 !important;
 }
 
-/* lista płyt: jedna kolumna, duże odstępy */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) {
+/* lista płyt: jedna kolumna */
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) {
   display: block !important;
   margin: 0 !important;
   padding: 0 !important;
 }
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i]))::before,
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i]))::after { content: none !important; }
 
-/* frontyspis: mapa zależności nad pierwszą płytą */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i])::before {
-  content: "";
+/* Zapas: dopóki na stronie nie ma interaktywnej mapy (przyciski z #mapa),
+   nad płytami stoi jej statyczny obraz. */
+html:has(link[rel="canonical"][href$="/notatki/" i]):not(:has(a[href*="#mapa" i])) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i]))::before {
+  content: "" !important;
   display: block;
   width: 100%;
-  aspect-ratio: 1180 / 820;
-  margin: 8px auto 88px;
-  background: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/map/elevation.svg") center / contain no-repeat;
+  aspect-ratio: 1180 / 900;
+  margin: 8px auto 64px;
+  background: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/base.svg") center / contain no-repeat;
 }
 @media (max-width: 700px) {
-  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i])::before {
+  html:has(link[rel="canonical"][href$="/notatki/" i]):not(:has(a[href*="#mapa" i])) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i]))::before {
     aspect-ratio: 600 / 1120;
     max-width: 520px;
-    margin-bottom: 56px;
-    background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/map/elevation-mobile.svg");
+    margin-bottom: 48px;
+    background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/mobile.svg");
   }
 }
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i])::after { content: none !important; }
 
 /* nagłówki ksiąg przed pierwszą płytą każdej księgi */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer::before {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer::before {
   content: none;
 }
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:is(:has(> a:is([href*="/notatki/analiza" i])), :has(> a:is([href*="probabilistyka" i])), :has(> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])), :has(> a:is([href*="filozofia" i]))) { --p-off: 180px; }
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:is(:has(> a:is([href*="/notatki/analiza" i])), :has(> a:is([href*="probabilistyka" i])), :has(> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])), :has(> a:is([href*="filozofia" i])))::before {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:is(:has(> a:is([href*="/notatki/analiza" i])), :has(> a:is([href*="probabilistyka" i])), :has(> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])), :has(> a:is([href*="filozofia" i]))) { --p-off: 124px; }
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:is(:has(> a:is([href*="/notatki/analiza" i])), :has(> a:is([href*="probabilistyka" i])), :has(> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])), :has(> a:is([href*="filozofia" i])))::before {
   content: var(--cx-ksiega);
   content: var(--cx-ksiega) / "";
   display: block;
@@ -104,10 +106,10 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   animation: none;
   white-space: pre;
   box-sizing: border-box;
-  height: 120px;
-  margin: 20px 0 40px;
+  height: 92px;
+  margin: 8px 0 24px;
   text-align: center;
-  font: 600 clamp(26px, 3vw, 38px)/1.3 var(--cx-font-tytul);
+  font: 600 clamp(22px, 2.4vw, 30px)/1.3 var(--cx-font-tytul);
   letter-spacing: .06em;
   color: var(--cx-tusz);
 }
@@ -115,19 +117,20 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
 /* ===================================================================
    PŁYTA — jeden przycisk Kubio = jedna kompozycja dyscypliny.
    Każdy przycisk w bloku dostaje ten wygląd; tokeny (kolory, ilustracja,
-   inicjał…) nadaje plik dyscypliny. Przycisk bez tokenów dostaje
-   wygląd domyślny w barwach mosiądzu, więc nic się nie psuje.
+   inicjał…) nadaje blok dyscypliny wygenerowany z config/disciplines.json.
+   Przycisk bez tokenów dostaje wygląd domyślny w barwach mosiądzu.
+   v2: płyty niższe (ok. 400 px), bez glosy, z bogatą animacją po najechaniu.
    =================================================================== */
 
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer {
   --p-tlo: #121216;
   --p-tusz: var(--cx-tusz);
   --p-akcent: var(--cx-mosiadz-jasny);
   --p-ilustracja: none;
   --p-ruch: none;
   --p-rama: none;
+  --p-pierscien: none;
   --p-inicjal-tlo: none;
-  --p-glosa: none;
   --p-inicjal: "§";
   --p-numer: "§";
   --p-epitet: "";
@@ -138,20 +141,20 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   box-sizing: border-box;
   display: block !important;
   width: auto !important;
-  margin: 0 0 80px !important;
+  margin: 0 0 44px !important;
   padding: 0 !important;          /* Kubio dodaje 0 15px */
   transform: none !important;
   container-type: inline-size;
   content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
+  contain-intrinsic-size: auto 420px;
 }
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer::after {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer::after {
   /* numer rozdziału w lewym górnym rogu płyty */
   content: var(--p-numer);
   content: var(--p-numer) / "";
   position: absolute;
   z-index: 2;
-  inset: calc(var(--p-off, 0px) + 50px) auto auto 64px;
+  inset: calc(var(--p-off, 0px) + 32px) auto auto 48px;
   width: auto;
   height: auto;
   margin: 0;
@@ -162,14 +165,14 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   mask: none;
   animation: none;
   pointer-events: none;
-  font: 600 15px/1 var(--cx-font-tytul);
+  font: 600 13px/1 var(--cx-font-tytul);
   letter-spacing: .2em;
   color: var(--p-akcent);
 }
 
 /* sam link: siatka, rama, tło */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link,
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:hover {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link,
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:hover {
   position: relative;
   isolation: isolate;
   box-sizing: border-box !important;
@@ -179,8 +182,8 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   align-content: start;
   width: 100% !important;
   height: auto !important;
-  min-height: clamp(600px, 56cqi, 760px);
-  padding: 96px 60px 56px 64px !important;
+  min-height: clamp(340px, 36cqi, 410px);
+  padding: 62px 40px 38px 48px !important;
   overflow: hidden;
   text-align: left;
   text-decoration: none;
@@ -188,36 +191,38 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   border: 1px solid var(--cx-mosiadz) !important;
   border-radius: 0 !important;
   outline: 1px solid color-mix(in srgb, var(--cx-mosiadz) 40%, transparent);
-  outline-offset: -12px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, .45);
+  outline-offset: -10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
   background: var(--p-rama) 0 0 / 100% 100% no-repeat, var(--p-tlo) !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   transition: border-color .3s ease, box-shadow .3s ease;
 }
 
-/* warstwa ilustracji (prawe 64 %) z łagodnym przejściem w tło kolumny tekstu */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before {
+/* warstwa ilustracji (prawe ~62 %) z łagodnym przejściem w kolumnę tekstu */
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 36px 36px 36px 34%;
-  left: 34%;
-  top: 36px;
-  bottom: 36px;
+  inset: 14px 14px 14px 36%;
+  left: 36%;
+  top: 14px;
+  bottom: 14px;
   width: auto;
   height: auto;
   clip-path: none;
   filter: none;
-  transform: none;
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: 100% 50%;
   background:
-    linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
+    linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 22%),
     var(--p-ilustracja) center / cover no-repeat;
-  transition: none;
+  transition: transform 1.2s ease;
 }
 
 /* „Otwórz rozdział” na dole kolumny tekstu */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::after {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::after {
   content: "Otwórz rozdział  →";
   content: "Otwórz rozdział  →" / "";
   display: block !important;
@@ -227,13 +232,13 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   align-self: end;
   width: auto;
   height: auto;
-  margin-top: 28px;
+  margin-top: 20px;
   opacity: 1;
   transform: none;
   background: none;
   border: 0;
   box-shadow: none;
-  font: 600 14px/1 var(--cx-font-tytul);
+  font: 600 13px/1 var(--cx-font-tytul);
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--p-akcent);
@@ -241,270 +246,465 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
 }
 
 /* tytuł = tekst przycisku */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer .wp-block-kubio-button__text {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer .wp-block-kubio-button__text {
   display: block;
   grid-column: 1;
   grid-row: 1;
-  font: 600 clamp(30px, 3.5cqi, 46px)/1.08 var(--p-font-tytul) !important;
+  font: 600 clamp(24px, 2.7cqi, 34px)/1.1 var(--p-font-tytul) !important;
   letter-spacing: .02em !important;
   text-transform: uppercase !important;
   color: var(--p-tusz) !important;
-  text-shadow: none !important;
+  text-shadow: 0 2px 18px var(--p-tlo) !important;
   overflow-wrap: normal;
   hyphens: manual;
 }
 /* inicjał w ozdobnej ramce nad tytułem */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer .wp-block-kubio-button__text::before {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer .wp-block-kubio-button__text::before {
   content: var(--p-inicjal);
   content: var(--p-inicjal) / "";
   display: grid;
   place-items: center;
-  width: 128px;
-  height: 128px;
-  margin: 0 0 30px;
-  padding-top: 6px;
-  font: 400 86px/1 var(--cx-font-inicjal);
+  width: 84px;
+  height: 84px;
+  margin: 0 0 20px;
+  padding-top: 4px;
+  font: 400 56px/1 var(--cx-font-inicjal);
   letter-spacing: 0;
   text-transform: none;
   color: var(--p-akcent);
   background: var(--p-inicjal-tlo) center / 100% 100% no-repeat, var(--p-tlo);
+  transition: box-shadow .5s ease;
 }
-/* epitet łaciński i glosa z powiązaniami */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer .wp-block-kubio-button__text::after {
+/* epitet łaciński */
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer .wp-block-kubio-button__text::after {
   content: var(--p-epitet);
   content: var(--p-epitet) / "";
   display: block;
-  margin-top: 12px;
-  padding: 0 0 290px;   /* miejsce na glosę 360 × 257 px */
+  margin-top: 10px;
+  padding: 0;
   border-top: 0;
-  font: italic 500 26px/1.25 var(--cx-font-tekst);
+  font: italic 500 21px/1.25 var(--cx-font-tekst);
   letter-spacing: 0;
   text-transform: none;
   color: var(--p-akcent);
-  background: var(--p-glosa) left bottom / min(100%, 360px) auto no-repeat;
+  background: none;
 }
 
-/* najechanie i fokus: rama w kolorze dyscypliny, animacja ilustracji */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible) {
+/* najechanie i fokus: animacja w ilustracji, kometa na ramie, poświata inicjału */
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible) {
   border-color: var(--p-akcent) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-akcent) 40%, transparent), 0 30px 80px rgba(0, 0, 0, .55);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-akcent) 40%, transparent), 0 24px 70px rgba(0, 0, 0, .55);
   outline-color: color-mix(in srgb, var(--p-akcent) 55%, transparent);
+  background: var(--p-pierscien) 0 0 / 100% 100% no-repeat, var(--p-rama) 0 0 / 100% 100% no-repeat, var(--p-tlo) !important;
 }
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::before {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::before {
+  transform: scale(1.035);
+  transition: transform 7s ease-out;
   background:
     var(--p-ruch) center / cover no-repeat,
-    linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
+    linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 22%),
     var(--p-ilustracja) center / cover no-repeat;
 }
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::after {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::after {
   letter-spacing: .26em;
 }
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:focus-visible {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible) .wp-block-kubio-button__text::before {
+  box-shadow: 0 0 0 1px var(--p-akcent), 0 0 28px color-mix(in srgb, var(--p-akcent) 45%, transparent);
+}
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:focus-visible {
   outline: 2px solid var(--p-akcent);
-  outline-offset: 6px;
+  outline-offset: 5px;
+}
+
+/* ekrany dotykowe (bez najechania): animacja gra stale, ale tylko
+   na płytach widocznych na ekranie (content-visibility pomija resztę) */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before {
+    background:
+      var(--p-ruch) center / cover no-repeat,
+      linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 22%),
+      var(--p-ilustracja) center / cover no-repeat;
+  }
 }
 
 /* telefony i wąskie okna: ilustracja nad tekstem */
-@container (max-width: 760px) {
-  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link,
-  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:hover {
+@container (max-width: 640px) {
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link,
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:hover {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
-    padding: calc(66cqi + 20px) 46px 66px 50px !important;   /* poza pasami ramy */
+    padding: calc(56cqi + 12px) 40px 52px 44px !important;
   }
-  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before {
-    inset: 14px 14px auto 14px;
-    left: 14px;
-    top: 14px;
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before,
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::before {
+    inset: 12px 12px auto 12px;
+    left: 12px;
+    top: 12px;
     bottom: auto;
-    height: 66cqi;
+    height: 56cqi;
+    transform: none;
+  }
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before {
     background:
-      linear-gradient(0deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 30%),
+      linear-gradient(0deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
       var(--p-ilustracja) center / cover no-repeat;
   }
-  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer::after {
-    inset: calc(var(--p-off, 0px) + 30px) auto auto 30px;
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::before {
+    background:
+      var(--p-ruch) center / cover no-repeat,
+      linear-gradient(0deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
+      var(--p-ilustracja) center / cover no-repeat;
   }
-  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer .wp-block-kubio-button__text::before {
-    width: 92px;
-    height: 92px;
-    margin: -64px 0 20px;
-    font-size: 60px;
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer::after {
+    inset: calc(var(--p-off, 0px) + 26px) auto auto 28px;
   }
-  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer .wp-block-kubio-button__text {
-    font-size: clamp(24px, 7cqi, 34px) !important;
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer .wp-block-kubio-button__text::before {
+    width: 64px;
+    height: 64px;
+    margin: -44px 0 14px;
+    font-size: 40px;
   }
-  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer .wp-block-kubio-button__text::after {
-    font-size: 22px;
-    padding-bottom: 224px;                 /* glosa ≤ 280 × 200 px */
-    background-size: min(100%, 280px) auto;
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer .wp-block-kubio-button__text {
+    font-size: clamp(21px, 6.6cqi, 30px) !important;
+  }
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer .wp-block-kubio-button__text::after {
+    font-size: 18px;
+  }
+}
+@container (max-width: 640px) {
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before {
+      background:
+        var(--p-ruch) center / cover no-repeat,
+        linear-gradient(0deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
+        var(--p-ilustracja) center / cover no-repeat;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::before {
-    background:
-      linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
-      var(--p-ilustracja) center / cover no-repeat;
+  /* !important na zmiennych wygrywa z tokenami dyscyplin: bez animacji, bez komety */
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer {
+    --p-ruch: none !important;
+    --p-pierscien: none !important;
   }
-  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer * { transition: none !important; }
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::before {
+    transform: none;
+  }
+  html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer * { transition: none !important; }
+}
+
+/* ===================================================================
+   MAPA ZALEŻNOŚCI — interaktywna, zbudowana z drugiego bloku Przyciski.
+   Każdy przycisk, którego link kończy się na #mapa, staje się węzłem mapy
+   (niewidzialne pole nad medalionem). Najechanie / fokus klawiatury
+   podmienia nakładkę: powiązania tej dyscypliny płyną, reszta przygasa.
+   Działa na dowolnej stronie — mapę można przenieść choćby na osobną stronę.
+   =================================================================== */
+
+/* kolumna i blok mapy: pełna szerokość, do 1120 px */
+body:not(#_):not(#_) .wp-block-kubio-column__container:has(.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a[href*="#mapa" i]) {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+body:not(#_):not(#_) [class*="wp-block-kubio-column__inner"]:has(.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a[href*="#mapa" i]) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__outer:has(> .wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a[href*="#mapa" i]) {
+  width: min(1120px, calc(100vw - 32px)) !important;
+  max-width: none !important;
+  margin-left: calc(50% - min(560px, 50vw - 16px)) !important;
+  margin-right: 0 !important;
+}
+
+/* płaszczyzna mapy */
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 1180 / 900;
+  margin: 8px 0 64px !important;
+  padding: 0 !important;
+  --cx-mapa-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/base.svg");
+  background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/life.svg"), var(--cx-mapa-tlo);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i])::before { content: none !important; }
+/* gdy kursor wchodzi na mapę, przeglądarka zaczyna pobierać nakładki */
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i])::after { content: none !important; }
+@media (hover: hover) {
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):hover::after {
+    content: "" !important;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    left: 0;
+    top: 0;
+    opacity: .01;
+    pointer-events: none;
+    background: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/analiza.svg"), url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/algebra.svg"), url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/informatyka.svg"), url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/prob.svg"), url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/dyn.svg"), url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/fin.svg"), url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/econ.svg"), url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/ml.svg"), url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/filozofia.svg"), url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/lingwistyka.svg");
+    background-size: 1px 1px;
+  }
+}
+
+/* węzły: niewidzialne pola nad medalionami (pozycje: map/nodes.json) */
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer {
+  position: absolute !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  width: 14.9%;
+  height: 16.7%;
+  z-index: 1;
+}
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer::before,
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer::after,
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer > a::before,
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer > a::after { content: none !important; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer > div { display: none !important; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer > a,
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer > a:hover {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 40% 40% 14px 14px !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  cursor: pointer;
+}
+/* napis przycisku zostaje dla czytników ekranu, ale znika z widoku */
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer .wp-block-kubio-button__text {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer > a:focus-visible {
+  outline: 2px solid var(--cx-mosiadz-jasny, #d9c08e) !important;
+  outline-offset: 2px;
+}
+
+/* telefony: pionowa mapa, węzły jako zwykłe linki (bez nakładek) */
+@media (max-width: 700px) {
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) {
+    aspect-ratio: 600 / 1120;
+    max-width: 520px;
+    margin: 8px auto 48px !important;
+    background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/mobile.svg");
+  }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer {
+    width: 30%;
+    height: 13.4%;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 701px) {
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) { background-image: var(--cx-mapa-tlo); }
 }
 
 /* ===== tokeny dyscyplin (z config/disciplines.json) ===== */
 
 /* § I.1 · Analiza */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/analiza" i])) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/analiza" i])) {
   --p-tlo: #0c0f1a;
   --p-tusz: #ece3cf;
   --p-akcent: #d9b25f;
   --p-inicjal: "A";
   --p-numer: "§ I.1";
   --p-epitet: "Liber continui";
-  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/art/analiza.webp");
-  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/hover/analiza.svg");
-  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/frame/analiza.svg");
-  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/initial/analiza.svg");
-  --p-glosa: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/gloss/analiza.svg");
+  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/art/analiza.webp");
+  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/hover/analiza.svg");
+  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/frame/analiza.svg");
+  --p-pierscien: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/ring/analiza.svg");
+  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/initial/analiza.svg");
   --cx-ksiega: "Liber I\A Fundamenta";
 }
 
 /* § I.2 · Algebra i geometria */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="algebra-i-geometria" i])) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="algebra-i-geometria" i])) {
   --p-tlo: #0b1412;
   --p-tusz: #e9e2cf;
   --p-akcent: #d9b25f;
   --p-inicjal: "A";
   --p-numer: "§ I.2";
   --p-epitet: "Liber symmetriae";
-  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/art/algebra.webp");
-  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/hover/algebra.svg");
-  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/frame/algebra.svg");
-  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/initial/algebra.svg");
-  --p-glosa: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/gloss/algebra.svg");
+  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/art/algebra.webp");
+  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/hover/algebra.svg");
+  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/frame/algebra.svg");
+  --p-pierscien: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/ring/algebra.svg");
+  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/initial/algebra.svg");
 }
 
 /* § I.3 · Informatyka i logika */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="informatyka-i-logika" i])) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="informatyka-i-logika" i])) {
   --p-tlo: #101113;
   --p-tusz: #e8e0cc;
   --p-akcent: #e0624a;
   --p-inicjal: "I";
   --p-numer: "§ I.3";
   --p-epitet: "Liber calculi";
-  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/art/informatyka.webp");
-  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/hover/informatyka.svg");
-  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/frame/informatyka.svg");
-  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/initial/informatyka.svg");
-  --p-glosa: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/gloss/informatyka.svg");
+  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/art/informatyka.webp");
+  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/hover/informatyka.svg");
+  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/frame/informatyka.svg");
+  --p-pierscien: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/ring/informatyka.svg");
+  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/initial/informatyka.svg");
 }
 
 /* § II.1 · Probabilistyka i statystyka */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="probabilistyka" i])) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="probabilistyka" i])) {
   --p-tlo: #0d0e1a;
   --p-tusz: #e7e9ee;
   --p-akcent: #cfd4dc;
   --p-inicjal: "P";
   --p-numer: "§ II.1";
   --p-epitet: "Liber fortunae";
-  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/art/prob.webp");
-  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/hover/prob.svg");
-  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/frame/prob.svg");
-  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/initial/prob.svg");
-  --p-glosa: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/gloss/prob.svg");
+  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/art/prob.webp");
+  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/hover/prob.svg");
+  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/frame/prob.svg");
+  --p-pierscien: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/ring/prob.svg");
+  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/initial/prob.svg");
   --cx-ksiega: "Liber II\A Mutatio et casus";
 }
 
 /* § II.2 · Równania różniczkowe i układy dynamiczne */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) {
   --p-tlo: #0a1218;
   --p-tusz: #e3d7b8;
   --p-akcent: #e3d7b8;
   --p-inicjal: "R";
   --p-numer: "§ II.2";
   --p-epitet: "Liber fluxionum";
-  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/art/dyn.webp");
-  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/hover/dyn.svg");
-  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/frame/dyn.svg");
-  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/initial/dyn.svg");
-  --p-glosa: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/gloss/dyn.svg");
+  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/art/dyn.webp");
+  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/hover/dyn.svg");
+  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/frame/dyn.svg");
+  --p-pierscien: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/ring/dyn.svg");
+  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/initial/dyn.svg");
 }
 
 /* § III.1 · Matematyka finansowa i aktuarialna */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])) {
   --p-tlo: #120d0b;
   --p-tusz: #efe6cf;
   --p-akcent: #c9a24a;
   --p-inicjal: "M";
   --p-numer: "§ III.1";
   --p-epitet: "Liber fati et pretii";
-  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/art/fin.webp");
-  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/hover/fin.svg");
-  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/frame/fin.svg");
-  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/initial/fin.svg");
-  --p-glosa: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/gloss/fin.svg");
+  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/art/fin.webp");
+  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/hover/fin.svg");
+  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/frame/fin.svg");
+  --p-pierscien: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/ring/fin.svg");
+  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/initial/fin.svg");
   --cx-ksiega: "Liber III\A Usus";
 }
 
 /* § III.2 · Ekonomia i ekonometria */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="ekonometria" i])) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="ekonometria" i])) {
   --p-tlo: #12100c;
   --p-tusz: #ece3cf;
   --p-akcent: #d39a3a;
   --p-inicjal: "E";
   --p-numer: "§ III.2";
   --p-epitet: "Liber aequilibrii";
-  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/art/econ.webp");
-  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/hover/econ.svg");
-  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/frame/econ.svg");
-  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/initial/econ.svg");
-  --p-glosa: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/gloss/econ.svg");
+  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/art/econ.webp");
+  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/hover/econ.svg");
+  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/frame/econ.svg");
+  --p-pierscien: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/ring/econ.svg");
+  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/initial/econ.svg");
 }
 
 /* § III.3 · Machine Learning i Data Science */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="machine-learning" i], [href*="data-science" i])) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="machine-learning" i], [href*="data-science" i])) {
   --p-tlo: #0b0d10;
   --p-tusz: #dfe9f1;
   --p-akcent: #4fe3a0;
   --p-inicjal: "M";
   --p-numer: "§ III.3";
   --p-epitet: "Liber repraesentationis";
-  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/art/ml.webp");
-  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/hover/ml.svg");
-  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/frame/ml.svg");
-  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/initial/ml.svg");
-  --p-glosa: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/gloss/ml.svg");
+  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/art/ml.webp");
+  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/hover/ml.svg");
+  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/frame/ml.svg");
+  --p-pierscien: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/ring/ml.svg");
+  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/initial/ml.svg");
   --p-font-tytul: "Chakra Petch", var(--cx-font-tytul);
 }
 
 /* § IV.1 · Filozofia */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="filozofia" i])) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="filozofia" i])) {
   --p-tlo: #140b0e;
   --p-tusz: #efe9df;
   --p-akcent: #c8a45a;
   --p-inicjal: "F";
   --p-numer: "§ IV.1";
   --p-epitet: "Liber quaestionum";
-  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/art/filozofia.webp");
-  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/hover/filozofia.svg");
-  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/frame/filozofia.svg");
-  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/initial/filozofia.svg");
-  --p-glosa: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/gloss/filozofia.svg");
+  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/art/filozofia.webp");
+  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/hover/filozofia.svg");
+  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/frame/filozofia.svg");
+  --p-pierscien: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/ring/filozofia.svg");
+  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/initial/filozofia.svg");
   --cx-ksiega: "Liber IV\A Sermo et mens";
 }
 
 /* § IV.2 · Lingwistyka i modele językowe */
-html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="lingwistyka" i])) {
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="lingwistyka" i])) {
   --p-tlo: #15120f;
   --p-tusz: #efe4cc;
   --p-akcent: #e2a93b;
   --p-inicjal: "L";
   --p-numer: "§ IV.2";
   --p-epitet: "Liber sermonis";
-  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/art/lingwistyka.webp");
-  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/hover/lingwistyka.svg");
-  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/frame/lingwistyka.svg");
-  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/initial/lingwistyka.svg");
-  --p-glosa: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v1/assets/notatki/gloss/lingwistyka.svg");
+  --p-ilustracja: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/art/lingwistyka.webp");
+  --p-ruch: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/hover/lingwistyka.svg");
+  --p-rama: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/frame/lingwistyka.svg");
+  --p-pierscien: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/ring/lingwistyka.svg");
+  --p-inicjal-tlo: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/initial/lingwistyka.svg");
+}
+
+/* ===== mapa: pozycje węzłów i nakładki (z assets/notatki/map/nodes.json) ===== */
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/analiza" i])) { left: 22.2%; top: 65.11%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="algebra-i-geometria" i])) { left: 42.54%; top: 65.11%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="informatyka-i-logika" i])) { left: 62.88%; top: 65.11%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="probabilistyka" i])) { left: 32.37%; top: 40.44%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) { left: 52.71%; top: 40.44%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])) { left: 22.2%; top: 16%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="ekonometria" i])) { left: 42.54%; top: 16%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="machine-learning" i], [href*="data-science" i])) { left: 62.88%; top: 16%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="filozofia" i])) { left: 2.54%; top: 34.89%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="lingwistyka" i])) { left: 82.54%; top: 34.89%; }
+@media (max-width: 700px) {
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/analiza" i])) { left: 3.33%; top: 57.32%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="algebra-i-geometria" i])) { left: 35%; top: 57.32%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="informatyka-i-logika" i])) { left: 66.67%; top: 57.32%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="probabilistyka" i])) { left: 19.17%; top: 33.21%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) { left: 50.83%; top: 33.21%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])) { left: 3.33%; top: 9.11%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="ekonometria" i])) { left: 35%; top: 9.11%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="machine-learning" i], [href*="data-science" i])) { left: 66.67%; top: 9.11%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="filozofia" i])) { left: 19.17%; top: 81.43%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="lingwistyka" i])) { left: 50.83%; top: 81.43%; }
+}
+@media (min-width: 701px) {
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="/notatki/analiza" i])) { background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/analiza.svg"), var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="algebra-i-geometria" i])) { background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/algebra.svg"), var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="informatyka-i-logika" i])) { background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/informatyka.svg"), var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="probabilistyka" i])) { background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/prob.svg"), var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) { background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/dyn.svg"), var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])) { background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/fin.svg"), var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="ekonometria" i])) { background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/econ.svg"), var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="machine-learning" i], [href*="data-science" i])) { background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/ml.svg"), var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="filozofia" i])) { background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/filozofia.svg"), var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="lingwistyka" i])) { background-image: url("https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@notatki-v2/assets/notatki/map/focus/lingwistyka.svg"), var(--cx-mapa-tlo); }
 }
 
 /* CODEX-NOTATKI:END */

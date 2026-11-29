@@ -1,8 +1,9 @@
 /* ===================================================================
    PŁYTA — jeden przycisk Kubio = jedna kompozycja dyscypliny.
    Każdy przycisk w bloku dostaje ten wygląd; tokeny (kolory, ilustracja,
-   inicjał…) nadaje plik dyscypliny. Przycisk bez tokenów dostaje
-   wygląd domyślny w barwach mosiądzu, więc nic się nie psuje.
+   inicjał…) nadaje blok dyscypliny wygenerowany z config/disciplines.json.
+   Przycisk bez tokenów dostaje wygląd domyślny w barwach mosiądzu.
+   v2: płyty niższe (ok. 400 px), bez glosy, z bogatą animacją po najechaniu.
    =================================================================== */
 
 {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer {
@@ -12,8 +13,8 @@
   --p-ilustracja: none;
   --p-ruch: none;
   --p-rama: none;
+  --p-pierscien: none;
   --p-inicjal-tlo: none;
-  --p-glosa: none;
   --p-inicjal: "§";
   --p-numer: "§";
   --p-epitet: "";
@@ -24,12 +25,12 @@
   box-sizing: border-box;
   display: block !important;
   width: auto !important;
-  margin: 0 0 80px !important;
+  margin: 0 0 44px !important;
   padding: 0 !important;          /* Kubio dodaje 0 15px */
   transform: none !important;
   container-type: inline-size;
   content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
+  contain-intrinsic-size: auto 420px;
 }
 {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer::after {
   /* numer rozdziału w lewym górnym rogu płyty */
@@ -37,7 +38,7 @@
   content: var(--p-numer) / "";
   position: absolute;
   z-index: 2;
-  inset: calc(var(--p-off, 0px) + 50px) auto auto 64px;
+  inset: calc(var(--p-off, 0px) + 40px) auto auto 48px;
   width: auto;
   height: auto;
   margin: 0;
@@ -48,7 +49,7 @@
   mask: none;
   animation: none;
   pointer-events: none;
-  font: 600 15px/1 var(--cx-font-tytul);
+  font: 600 13px/1 var(--cx-font-tytul);
   letter-spacing: .2em;
   color: var(--p-akcent);
 }
@@ -65,8 +66,8 @@
   align-content: start;
   width: 100% !important;
   height: auto !important;
-  min-height: clamp(600px, 56cqi, 760px);
-  padding: 96px 60px 56px 64px !important;
+  min-height: clamp(340px, 36cqi, 410px);
+  padding: 68px 40px 48px 48px !important;
   overflow: hidden;
   text-align: left;
   text-decoration: none;
@@ -74,32 +75,34 @@
   border: 1px solid var(--cx-mosiadz) !important;
   border-radius: 0 !important;
   outline: 1px solid color-mix(in srgb, var(--cx-mosiadz) 40%, transparent);
-  outline-offset: -12px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, .45);
+  outline-offset: -10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
   background: var(--p-rama) 0 0 / 100% 100% no-repeat, var(--p-tlo) !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   transition: border-color .3s ease, box-shadow .3s ease;
 }
 
-/* warstwa ilustracji (prawe 64 %) z łagodnym przejściem w tło kolumny tekstu */
+/* warstwa ilustracji (prawe ~62 %) z łagodnym przejściem w kolumnę tekstu */
 {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 36px 36px 36px 34%;
-  left: 34%;
-  top: 36px;
-  bottom: 36px;
+  inset: 14px 14px 14px 36%;
+  left: 36%;
+  top: 14px;
+  bottom: 14px;
   width: auto;
   height: auto;
   clip-path: none;
   filter: none;
-  transform: none;
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: 100% 50%;
   background:
-    linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
+    linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 22%),
     var(--p-ilustracja) center / cover no-repeat;
-  transition: none;
+  transition: transform 1.2s ease;
 }
 
 /* „Otwórz rozdział” na dole kolumny tekstu */
@@ -113,13 +116,13 @@
   align-self: end;
   width: auto;
   height: auto;
-  margin-top: 28px;
+  margin-top: 20px;
   opacity: 1;
   transform: none;
   background: none;
   border: 0;
   box-shadow: none;
-  font: 600 14px/1 var(--cx-font-tytul);
+  font: 600 13px/1 var(--cx-font-tytul);
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--p-akcent);
@@ -131,11 +134,11 @@
   display: block;
   grid-column: 1;
   grid-row: 1;
-  font: 600 clamp(30px, 3.5cqi, 46px)/1.08 var(--p-font-tytul) !important;
+  font: 600 clamp(24px, 2.7cqi, 34px)/1.1 var(--p-font-tytul) !important;
   letter-spacing: .02em !important;
   text-transform: uppercase !important;
   color: var(--p-tusz) !important;
-  text-shadow: none !important;
+  text-shadow: 0 2px 18px var(--p-tlo) !important;
   overflow-wrap: normal;
   hyphens: manual;
 }
@@ -145,93 +148,132 @@
   content: var(--p-inicjal) / "";
   display: grid;
   place-items: center;
-  width: 128px;
-  height: 128px;
-  margin: 0 0 30px;
-  padding-top: 6px;
-  font: 400 86px/1 var(--cx-font-inicjal);
+  width: 84px;
+  height: 84px;
+  margin: 0 0 20px;
+  padding-top: 4px;
+  font: 400 56px/1 var(--cx-font-inicjal);
   letter-spacing: 0;
   text-transform: none;
   color: var(--p-akcent);
   background: var(--p-inicjal-tlo) center / 100% 100% no-repeat, var(--p-tlo);
+  transition: box-shadow .5s ease;
 }
-/* epitet łaciński i glosa z powiązaniami */
+/* epitet łaciński */
 {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer .wp-block-kubio-button__text::after {
   content: var(--p-epitet);
   content: var(--p-epitet) / "";
   display: block;
-  margin-top: 12px;
-  padding: 0 0 290px;   /* miejsce na glosę 360 × 257 px */
+  margin-top: 10px;
+  padding: 0;
   border-top: 0;
-  font: italic 500 26px/1.25 var(--cx-font-tekst);
+  font: italic 500 21px/1.25 var(--cx-font-tekst);
   letter-spacing: 0;
   text-transform: none;
   color: var(--p-akcent);
-  background: var(--p-glosa) left bottom / min(100%, 360px) auto no-repeat;
+  background: none;
 }
 
-/* najechanie i fokus: rama w kolorze dyscypliny, animacja ilustracji */
+/* najechanie i fokus: animacja w ilustracji, kometa na ramie, poświata inicjału */
 {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible) {
   border-color: var(--p-akcent) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-akcent) 40%, transparent), 0 30px 80px rgba(0, 0, 0, .55);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-akcent) 40%, transparent), 0 24px 70px rgba(0, 0, 0, .55);
   outline-color: color-mix(in srgb, var(--p-akcent) 55%, transparent);
+  background: var(--p-pierscien) 0 0 / 100% 100% no-repeat, var(--p-rama) 0 0 / 100% 100% no-repeat, var(--p-tlo) !important;
 }
 {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::before {
+  transform: scale(1.035);
+  transition: transform 7s ease-out;
   background:
     var(--p-ruch) center / cover no-repeat,
-    linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
+    linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 22%),
     var(--p-ilustracja) center / cover no-repeat;
 }
 {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::after {
   letter-spacing: .26em;
 }
+{{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible) .wp-block-kubio-button__text::before {
+  box-shadow: 0 0 0 1px var(--p-akcent), 0 0 28px color-mix(in srgb, var(--p-akcent) 45%, transparent);
+}
 {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:focus-visible {
   outline: 2px solid var(--p-akcent);
-  outline-offset: 6px;
+  outline-offset: 5px;
+}
+
+/* ekrany dotykowe (bez najechania): animacja gra stale, ale tylko
+   na płytach widocznych na ekranie (content-visibility pomija resztę) */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before {
+    background:
+      var(--p-ruch) center / cover no-repeat,
+      linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 22%),
+      var(--p-ilustracja) center / cover no-repeat;
+  }
 }
 
 /* telefony i wąskie okna: ilustracja nad tekstem */
-@container (max-width: 760px) {
+@container (max-width: 640px) {
   {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link,
   {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:hover {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
-    padding: calc(66cqi + 20px) 46px 66px 50px !important;   /* poza pasami ramy */
+    padding: calc(56cqi + 12px) 40px 52px 44px !important;
+  }
+  {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before,
+  {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::before {
+    inset: 12px 12px auto 12px;
+    left: 12px;
+    top: 12px;
+    bottom: auto;
+    height: 56cqi;
+    transform: none;
   }
   {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before {
-    inset: 14px 14px auto 14px;
-    left: 14px;
-    top: 14px;
-    bottom: auto;
-    height: 66cqi;
     background:
-      linear-gradient(0deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 30%),
+      linear-gradient(0deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
+      var(--p-ilustracja) center / cover no-repeat;
+  }
+  {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::before {
+    background:
+      var(--p-ruch) center / cover no-repeat,
+      linear-gradient(0deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
       var(--p-ilustracja) center / cover no-repeat;
   }
   {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer::after {
-    inset: calc(var(--p-off, 0px) + 30px) auto auto 30px;
+    inset: calc(var(--p-off, 0px) + 26px) auto auto 28px;
   }
   {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer .wp-block-kubio-button__text::before {
-    width: 92px;
-    height: 92px;
-    margin: -64px 0 20px;
-    font-size: 60px;
+    width: 64px;
+    height: 64px;
+    margin: -44px 0 14px;
+    font-size: 40px;
   }
   {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer .wp-block-kubio-button__text {
-    font-size: clamp(24px, 7cqi, 34px) !important;
+    font-size: clamp(21px, 6.6cqi, 30px) !important;
   }
   {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer .wp-block-kubio-button__text::after {
-    font-size: 22px;
-    padding-bottom: 224px;                 /* glosa ≤ 280 × 200 px */
-    background-size: min(100%, 280px) auto;
+    font-size: 18px;
+  }
+}
+@container (max-width: 640px) {
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link::before {
+      background:
+        var(--p-ruch) center / cover no-repeat,
+        linear-gradient(0deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
+        var(--p-ilustracja) center / cover no-repeat;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* !important na zmiennych wygrywa z tokenami dyscyplin: bez animacji, bez komety */
+  {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer {
+    --p-ruch: none !important;
+    --p-pierscien: none !important;
+  }
   {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer > a.wp-block-kubio-button__link:is(:hover, :focus-visible)::before {
-    background:
-      linear-gradient(90deg, var(--p-tlo) 0%, color-mix(in srgb, var(--p-tlo) 0%, transparent) 26%),
-      var(--p-ilustracja) center / cover no-repeat;
+    transform: none;
   }
   {{SCOPE}} {{BODY}} {{GROUP}} > .wp-block-kubio-button__outer * { transition: none !important; }
 }
