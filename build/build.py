@@ -42,8 +42,11 @@ SCOPE = 'html:has(link[rel="canonical"][href$="/notatki/" i])'
 BODY = "body:not(#_):not(#_)"
 # Blok przycisków, w którym jest choć jeden link do /notatki/… — to „spis ksiąg”.
 # Linki z #mapa należą do mapy, nie do płyt.
+# Blok z choćby jednym linkiem #mapa to mapa — nigdy płyty (nawet gdy w mapie
+# któryś link przez pomyłkę nie ma #mapa).
 GROUP = ('.wp-block-kubio-buttongroup__spacing'
-         ':has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i]))')
+         ':has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i]))'
+         ':not(:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]))')
 # Ta sama ścieżka bez :has() — do użycia WEWNĄTRZ :has() przodków (kolumna,
 # blok przycisków). Zagnieżdżone :has(:has()) jest w CSS niedozwolone i cała
 # reguła zostałaby po cichu odrzucona.
