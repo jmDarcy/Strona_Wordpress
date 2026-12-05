@@ -7,6 +7,8 @@ The site is WordPress + Kubio. Everything here works within what the editor
 allows: pages, a Buttons block, labels, links, and the global CSS box.
 No HTML blocks, no JavaScript, no plugins.
 
+> **Agents and collaborators:** start with [`AGENTS.md`](AGENTS.md) — the style guide and working rules for the notes section.
+
 ## Quick start
 
 | I want to… | Read / run |
