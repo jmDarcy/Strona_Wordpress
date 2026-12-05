@@ -119,6 +119,7 @@ const TILES = {
   lingwistyka: P => [18, `<rect x="3" y="15" width="10" height="1.8" fill="${P.frame}" fill-opacity=".75"/>`]
 };
 function cornerOf(D, L) {
+  if (L.corner) return L.corner;
   const P = D.pal, m = L.orn.match(/<g transform="translate\(24 24\) rotate\(0\)">([\s\S]*?)<\/g><g transform="translate\(1176 24\)/);
   let c = m ? m[1] : '';
   c = c.replace(/<text x="6" y="16" class="pm" fill="([^"]+)">ε<\/text>/, (q, f) => `<path d="M13 5.5c-4-1.5-7 0-6.5 2.5c.3 1.5 2 2 4 2c-2.5 0-4.5.8-4.3 2.8c.3 2.6 4 3 7 1.4" fill="none" stroke="${f}" stroke-width="1.3"/>`);
@@ -147,7 +148,7 @@ function frameSVG(D, L) {
 function initialSVG(D, L) {
   const P = D.pal;
   const m = L.orn.match(/<clipPath id="clip-[^"]+"><rect x="6" y="6" width="128" height="128"\/><\/clipPath><g clip-path="url\(#clip-[^"]+\)">([\s\S]*?)<\/g>\s*<text x="70" y="112"/);
-  const inner = m ? m[1] : '';
+  const inner = L.initial || (m ? m[1] : '');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140"><rect width="140" height="140" fill="${P.ground}" stroke="${P.frame}" stroke-width="2"/><rect x="6" y="6" width="128" height="128" fill="none" stroke="${P.accent}" stroke-opacity=".5"/><clipPath id="k"><rect x="6" y="6" width="128" height="128"/></clipPath><g clip-path="url(#k)" opacity=".85">${inner}</g></svg>`;
 }
 
@@ -164,7 +165,10 @@ const EDGES = [
   ['informatyka', 'ml', 'comp', 'algorytmy'],
   ['algebra', 'informatyka', 'meth', 'matematyka dyskretna'], ['fin', 'econ', 'meth', 'ekonomia finansowa'], ['econ', 'ml', 'meth', 'optymalizacja'],
   ['filozofia', 'informatyka', 'epi', 'logika'], ['filozofia', 'prob', 'epi', 'indukcja'], ['filozofia', 'econ', 'epi', 'racjonalność'],
-  ['lingwistyka', 'informatyka', 'comp', 'gramatyki formalne'], ['lingwistyka', 'ml', 'comp', 'modele językowe'], ['lingwistyka', 'prob', 'fund', 'teoria informacji']
+  ['lingwistyka', 'informatyka', 'comp', 'gramatyki formalne'], ['lingwistyka', 'ml', 'comp', 'modele językowe'], ['lingwistyka', 'prob', 'fund', 'teoria informacji'],
+  // v3: the two pillar buckets
+  ['analiza', 'fizyka', 'fund', 'równania różniczkowe'], ['dyn', 'fizyka', 'appl', 'mechanika'], ['prob', 'fizyka', 'appl', 'fizyka statystyczna'], ['filozofia', 'fizyka', 'epi', 'filozofia przyrody'],
+  ['prob', 'czlowiek', 'appl', 'psychometria'], ['ml', 'czlowiek', 'comp', 'modele poznawcze'], ['econ', 'czlowiek', 'meth', 'ekonomia behawioralna'], ['lingwistyka', 'czlowiek', 'meth', 'psycholingwistyka']
 ];
 function edgePath(a, b, type, P1, P2) {
   const [x1, y1] = P1, [x2, y2] = P2;

@@ -528,12 +528,70 @@
       }
     },
     {
-      "id": "lingwistyka",
-      "nazwa": "Lingwistyka i modele językowe",
-      "krotka": "Lingwistyka",
+      "id": "fizyka",
+      "nazwa": "Fizyka i nauki przyrodnicze",
+      "krotka": "Fizyka",
       "numer": "§ IV.2",
       "ksiega": "IV",
       "poczatek_ksiegi": false,
+      "inicjal": "F",
+      "epitet": "Liber naturae",
+      "adres_obecny": null,
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/fizyka-i-nauki-przyrodnicze/",
+      "match": [
+        "/fizyka"
+      ],
+      "kolory": {
+        "tlo": "#070d16",
+        "tusz": "#e8f1f8",
+        "akcent": "#8fd3ff",
+        "akcent2": "#bfe3ff",
+        "barwa1": "#1d4e89",
+        "barwa1b": "#2f6fb4",
+        "barwa2": "#f2c14e",
+        "barwa3": "#bfe3ff",
+        "barwa4": "#ff9e6b",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Night water",
+          "hex": "#070d16"
+        },
+        {
+          "nazwa": "Deep wave",
+          "hex": "#1d4e89"
+        },
+        {
+          "nazwa": "Crest",
+          "hex": "#bfe3ff"
+        },
+        {
+          "nazwa": "Photon gold",
+          "hex": "#f2c14e"
+        },
+        {
+          "nazwa": "Cyan",
+          "hex": "#8fd3ff"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/fizyka.webp",
+        "ruch": "hover/fizyka.svg",
+        "rama": "frame/fizyka.svg",
+        "inicjal": "initial/fizyka.svg",
+        "pierscien": "ring/fizyka.svg",
+        "mapa_fokus": "map/focus/fizyka.svg"
+      }
+    },
+    {
+      "id": "lingwistyka",
+      "nazwa": "Lingwistyka i modele językowe",
+      "krotka": "Lingwistyka",
+      "numer": "§ V.1",
+      "ksiega": "V",
+      "poczatek_ksiegi": true,
       "inicjal": "L",
       "epitet": "Liber sermonis",
       "adres_obecny": "https://jakubmikolajczak.pl/Notatki/Lingwistyka-i-modele-jezykowe",
@@ -584,6 +642,64 @@
         "pierscien": "ring/lingwistyka.svg",
         "mapa_fokus": "map/focus/lingwistyka.svg"
       }
+    },
+    {
+      "id": "czlowiek",
+      "nazwa": "Nauki o człowieku",
+      "krotka": "Nauki o człowieku",
+      "numer": "§ V.2",
+      "ksiega": "V",
+      "poczatek_ksiegi": false,
+      "inicjal": "N",
+      "epitet": "Liber hominis",
+      "adres_obecny": null,
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/nauki-o-czlowieku/",
+      "match": [
+        "nauki-o-czlowieku"
+      ],
+      "kolory": {
+        "tlo": "#150e14",
+        "tusz": "#f3e9ec",
+        "akcent": "#e8a0b8",
+        "akcent2": "#f0d9c4",
+        "barwa1": "#7a3b5e",
+        "barwa1b": "#9b4f78",
+        "barwa2": "#6f9ce8",
+        "barwa3": "#f0d9c4",
+        "barwa4": "#e85d5d",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Plum black",
+          "hex": "#150e14"
+        },
+        {
+          "nazwa": "Plum",
+          "hex": "#7a3b5e"
+        },
+        {
+          "nazwa": "Paper",
+          "hex": "#f0d9c4"
+        },
+        {
+          "nazwa": "Stroop blue",
+          "hex": "#6f9ce8"
+        },
+        {
+          "nazwa": "Rose",
+          "hex": "#e8a0b8"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/czlowiek.webp",
+        "ruch": "hover/czlowiek.svg",
+        "rama": "frame/czlowiek.svg",
+        "inicjal": "initial/czlowiek.svg",
+        "pierscien": "ring/czlowiek.svg",
+        "mapa_fokus": "map/focus/czlowiek.svg"
+      }
     }
   ],
   "ksiegi": {
@@ -608,7 +724,13 @@
     "IV": {
       "naglowek": [
         "Liber IV",
-        "Sermo et mens"
+        "Philosophia naturalis"
+      ]
+    },
+    "V": {
+      "naglowek": [
+        "Liber V",
+        "Homo loquens"
       ]
     }
   },

@@ -1,5 +1,17 @@
 # Links and pages — what to fix and what to create
 
+> **v3 (Dec 2026):** two more disciplines on the pillars. Add these buttons
+> (plates block: without `#mapa`; map block: with `#mapa`):
+>
+> | Label | Plate link | Map link |
+> |---|---|---|
+> | Fizyka i nauki przyrodnicze | `https://jakubmikolajczak.pl/notatki/fizyka-i-nauki-przyrodnicze/` | `…/notatki/fizyka-i-nauki-przyrodnicze/#mapa` |
+> | Nauki o człowieku | `https://jakubmikolajczak.pl/notatki/nauki-o-czlowieku/` | `…/notatki/nauki-o-czlowieku/#mapa` |
+>
+> Put “Fizyka…” right after Filozofia and “Nauki o człowieku” right after
+> Lingwistyka in the plates block, so the book headings fall in place.
+> The CSS recognises them by `/fizyka` and `nauki-o-czlowieku` in the link.
+
 Audit of https://jakubmikolajczak.pl/notatki/ on 2026-11-29. The page has one
 Kubio *Buttons* block with ten buttons. The CSS recognises each button **by a
 fragment of its link** (case-insensitive), so the labels can say anything, but

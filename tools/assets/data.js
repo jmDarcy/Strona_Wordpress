@@ -208,6 +208,31 @@ DISC.push(
     sub: 'Theoretical linguistics: X-bar trees. Syntax and semantics: lambda terms beside a parse. Formal grammars: a pushdown automaton. Mathematical linguistics: Zipf and Heaps laws from a real corpus. NLP: an attention matrix from a real model. Large language models: the transformer block as a cathedral elevation.' } }
 );
 
+/* v3 (Dec 2026): two "bucket" disciplines on the pillars — the natural world and the human being */
+DISC.push(
+{ id: 'fizyka', short: 'Fizyka', n: '§ IV.2', stratum: 'IV', title: ['Fizyka', 'i nauki przyrodnicze'], initial: 'F', epithet: 'Liber naturae',
+  subs: ['mechanika klasyczna', 'fizyka statystyczna', 'mechanika kwantowa', 'biologia matematyczna i epidemiologia', 'chemia i nauki o Ziemi'],
+  persp: ['def', 'intu', 'comp', 'emp'], strong: ['intu', 'emp'],
+  alt: 'a ripple tank: a plane wave passes two slits and interferes; the intensity on the screen shows the fringes',
+  pal: { ground: '#070d16', c1: '#1d4e89', c1b: '#2f6fb4', c2: '#f2c14e', c3: '#bfe3ff', c4: '#ff9e6b', accent: '#8fd3ff', accent2: '#bfe3ff', ink: '#e8f1f8', frame: '#b89b5e' },
+  sw: [['Night water', '#070d16'], ['Deep wave', '#1d4e89'], ['Crest', '#bfe3ff'], ['Photon gold', '#f2c14e'], ['Cyan', '#8fd3ff']],
+  spec: { concept: '<b>Liber naturae: the book of nature.</b> The double-slit experiment as a ripple tank: the one picture that holds waves, probability and measurement at once.' }
+},
+{ id: 'czlowiek', short: 'Nauki o człowieku', n: '§ V.2', stratum: 'V', title: ['Nauki', 'o człowieku'], initial: 'N', epithet: 'Liber hominis',
+  subs: ['psychologia i psychometria', 'kognitywistyka', 'ekonomia behawioralna', 'obliczeniowe nauki społeczne', 'LLM jako badani'],
+  persp: ['def', 'intu', 'comp', 'emp'], strong: ['emp', 'comp'],
+  alt: 'a sociogram of four communities, a questionnaire item and the item characteristic curves of psychometrics',
+  pal: { ground: '#150e14', c1: '#7a3b5e', c1b: '#9b4f78', c2: '#6f9ce8', c3: '#f0d9c4', c4: '#e85d5d', accent: '#e8a0b8', accent2: '#f0d9c4', ink: '#f3e9ec', frame: '#b89b5e' },
+  sw: [['Plum black', '#150e14'], ['Plum', '#7a3b5e'], ['Paper', '#f0d9c4'], ['Stroop blue', '#6f9ce8'], ['Rose', '#e8a0b8']],
+  spec: { concept: '<b>Liber hominis: the book of the human being.</b> People as a network, a mind as a questionnaire and a reaction time: the human sciences measured.' }
+}
+);
+(() => {
+  const order = ['analiza', 'algebra', 'informatyka', 'prob', 'dyn', 'fin', 'econ', 'ml', 'filozofia', 'fizyka', 'lingwistyka', 'czlowiek'];
+  DISC.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  const lg = DISC.find(d => d.id === 'lingwistyka'); lg.n = '§ V.1'; lg.stratum = 'V';
+})();
+
 /* full subdiscipline lists as they would appear on the plates (proposal; you decide the final set) */
 const SUBS = {
   analiza: ['Analiza rzeczywista', 'Analiza zespolona', 'Teoria miary i całki', 'Analiza funkcjonalna', 'Topologia ogólna', 'Analiza numeryczna'],

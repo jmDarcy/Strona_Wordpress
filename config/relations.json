@@ -146,6 +146,54 @@
       "do": "prob",
       "typ": "fund",
       "pojecie": "teoria informacji"
+    },
+    {
+      "od": "analiza",
+      "do": "fizyka",
+      "typ": "fund",
+      "pojecie": "równania różniczkowe"
+    },
+    {
+      "od": "dyn",
+      "do": "fizyka",
+      "typ": "appl",
+      "pojecie": "mechanika"
+    },
+    {
+      "od": "prob",
+      "do": "fizyka",
+      "typ": "appl",
+      "pojecie": "fizyka statystyczna"
+    },
+    {
+      "od": "filozofia",
+      "do": "fizyka",
+      "typ": "epi",
+      "pojecie": "filozofia przyrody"
+    },
+    {
+      "od": "prob",
+      "do": "czlowiek",
+      "typ": "appl",
+      "pojecie": "psychometria"
+    },
+    {
+      "od": "ml",
+      "do": "czlowiek",
+      "typ": "comp",
+      "pojecie": "modele poznawcze"
+    },
+    {
+      "od": "econ",
+      "do": "czlowiek",
+      "typ": "meth",
+      "pojecie": "ekonomia behawioralna"
+    },
+    {
+      "od": "lingwistyka",
+      "do": "czlowiek",
+      "typ": "meth",
+      "pojecie": "psycholingwistyka"
     }
   ],
   "pojecia_wspolne": [

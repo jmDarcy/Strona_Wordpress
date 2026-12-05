@@ -105,14 +105,14 @@
 /* telefony: pionowa mapa, węzły jako zwykłe linki (bez nakładek) */
 @media (max-width: 700px) {
   {{BODY}} {{MAP}} {
-    aspect-ratio: 600 / 1200;
+    aspect-ratio: 600 / 1520;
     max-width: 520px;
     margin: 8px auto 48px !important;
     background-image: url("{{ASSETS}}map/mobile.svg");
   }
   {{BODY}} {{MAP}} > .wp-block-kubio-button__outer {
     width: 30%;
-    height: 12.5%;
+    height: 9.87%;
   }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 701px) {

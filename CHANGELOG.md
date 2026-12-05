@@ -1,5 +1,18 @@
 # Changelog
 
+## v3 — 2026-12-05 · two pillar buckets
+
+* **§ IV.2 Fizyka i nauki przyrodnicze** (*Liber naturae*): a ripple tank behind
+  a double slit; hover: plane waves pass the slits, wavelets interfere, single
+  photons land one by one and build the fringes.
+* **§ V.2 Nauki o człowieku** (*Liber hominis*): a sociogram, a questionnaire
+  item and IRT curves; hover: an idea spreads through the network, the
+  questionnaire is answered, the curves light up, Stroop words flash.
+* Books renamed: **Liber IV · Philosophia naturalis** (Filozofia, Fizyka) and
+  **Liber V · Homo loquens** (Lingwistyka § V.1, Nauki o człowieku).
+* Map: two medallions per pillar, eight new relations, same-pillar links bow
+  outward, concept labels kept inside the map; phone map has five books.
+
 ## v2.4 — 2026-11-29
 
 * Legend under the map removed (the connection colours stay as they were).

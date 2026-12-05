@@ -12,9 +12,10 @@ const EL = {
   fin: [500, 190], econ: [820, 190], ml: [1140, 190],
   prob: [660, 410], dyn: [980, 410],
   analiza: [500, 632], algebra: [820, 632], informatyka: [1140, 632],
-  filozofia: [150, 360], lingwistyka: [1490, 360]
+  filozofia: [150, 250], fizyka: [150, 540], lingwistyka: [1490, 250], czlowiek: [1490, 540]
 };
-const NAME_LINES = { analiza: ['ANALIZA'], algebra: ['ALGEBRA', 'I GEOMETRIA'], informatyka: ['INFORMATYKA', 'I LOGIKA'], prob: ['PROBABILISTYKA', 'I STATYSTYKA'], dyn: ['UKŁADY', 'DYNAMICZNE'], fin: ['MATEMATYKA FIN.', 'I AKTUARIALNA'], econ: ['EKONOMIA', 'I EKONOMETRIA'], ml: ['MACHINE LEARNING', 'I DATA SCIENCE'], filozofia: ['FILOZOFIA'], lingwistyka: ['LINGWISTYKA', 'I MODELE JĘZYKOWE'] };
+const PILLAR = new Set(['filozofia', 'fizyka', 'lingwistyka', 'czlowiek']);
+const NAME_LINES = { fizyka: ['FIZYKA I NAUKI', 'PRZYRODNICZE'], czlowiek: ['NAUKI', 'O CZŁOWIEKU'], analiza: ['ANALIZA'], algebra: ['ALGEBRA', 'I GEOMETRIA'], informatyka: ['INFORMATYKA', 'I LOGIKA'], prob: ['PROBABILISTYKA', 'I STATYSTYKA'], dyn: ['UKŁADY', 'DYNAMICZNE'], fin: ['MATEMATYKA FIN.', 'I AKTUARIALNA'], econ: ['EKONOMIA', 'I EKONOMETRIA'], ml: ['MACHINE LEARNING', 'I DATA SCIENCE'], filozofia: ['FILOZOFIA'], lingwistyka: ['LINGWISTYKA', 'I MODELE JĘZYKOWE'] };
 const capBand = inner => `<rect x="${MC - 450}" y="823" width="900" height="74" fill="#0b0c0e" stroke="#b89b5e" stroke-opacity=".5"/>` + inner;
 
 /* ---- routing: straight lines inside the bay; the side pillars' relations get
@@ -40,7 +41,11 @@ function routeOf(a, b, ty) {
   const key = a + '>' + b; if (ROUTES[key]) return ROUTES[key];
   const P1 = EL[a], P2 = EL[b];
   let r;
-  if (a === 'filozofia' || b === 'filozofia' || a === 'lingwistyka' || b === 'lingwistyka') {
+  if (PILLAR.has(a) && PILLAR.has(b) && P1[0] === P2[0]) {
+    // two disciplines on the same pillar: a bow bulging outward, clear of the names
+    const out = P1[0] < MC ? -1 : 1, bx = P1[0] + out * 112, c1 = [bx, P1[1] + 40], c2 = [bx, P2[1] - 40];
+    r = { d: `M${P1[0]} ${P1[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${P2[0]} ${P2[1]}`, pt: t => cub(P1, c1, c2, P2, t) };
+  } else if (PILLAR.has(a) || PILLAR.has(b)) {
     const rnd = rng(key.length * 97 + P2[0]), others = Object.values(ROUTES).map(q => q.samples);
     let best = null;
     for (let i = 0; i < 6000; i++) {
@@ -60,7 +65,7 @@ function routeOf(a, b, ty) {
   return (ROUTES[key] = r);
 }
 // route bay-internal edges first, then the pillar relations (they avoid the rest)
-const routeAll = () => { for (const [a, b, ty] of EDGES) if (![a, b].some(n => n === 'filozofia' || n === 'lingwistyka')) routeOf(a, b, ty); for (const [a, b, ty] of EDGES) routeOf(a, b, ty); };
+const routeAll = () => { for (const [a, b, ty] of EDGES) if (![a, b].some(n => PILLAR.has(n))) routeOf(a, b, ty); for (const [a, b, ty] of EDGES) routeOf(a, b, ty); };
 
 
 function mapBaseV2() {
@@ -74,13 +79,13 @@ function mapBaseV2() {
   s += `<rect x="${MC - 28}" y="742" width="56" height="56" fill="#0b0c0e" stroke="#c4452f" stroke-width="1.6"/><path d="M${MC - 9} 756V786M${MC - 9} 771H${MC + 14}" stroke="#c4452f" stroke-width="3" fill="none"/>`;
   s += T(MC, 66, 'MAPA ZALEŻNOŚCI', { f: 'cinzel', s: 26, a: 'middle', fill: '#ece6da', ls: 4 });
   s += T(BL + 14, 140, 'LIBER III · USUS', { f: 'cinzel', s: 12, fill: mute, ls: 2 }) + T(BL + 14, 322, 'LIBER II · MUTATIO ET CASUS', { f: 'cinzel', s: 12, fill: mute, ls: 2 }) + T(BL + 14, 542, 'LIBER I · FUNDAMENTA', { f: 'cinzel', s: 12, fill: mute, ls: 2 });
-  s += T(PLX + 78, 150, 'LIBER IV', { f: 'cinzel', s: 12, a: 'middle', fill: mute, ls: 2 }) + T(PRX + 78, 150, 'LIBER IV', { f: 'cinzel', s: 12, a: 'middle', fill: mute, ls: 2 });
+  [[PLX + 78, ['LIBER IV', 'PHILOSOPHIA', 'NATURALIS']], [PRX + 78, ['LIBER V', 'HOMO', 'LOQUENS']]].forEach(([x, ls]) => ls.forEach((t, i) => { s += T(x, 146 + i * 16, t, { f: 'cinzel', s: i ? 10 : 12, a: 'middle', fill: mute, ls: 2 }); }));
   s += T(MC, 815, 'formalizacja: kamień węgielny · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: '#c4452f' });
   // relations: a dark casing first, so the architecture's lines stop where a relation crosses them
   for (const [a, b, ty] of EDGES) s += `<path d="${routeOf(a, b, ty).d}" fill="none" stroke="#0b0c0e" stroke-width="7" stroke-linecap="round"/>`;
   for (const [a, b, ty] of EDGES) { const Tt = RTYPES[ty]; s += `<path d="${routeOf(a, b, ty).d}" fill="none" stroke="${Tt[2]}" stroke-width="1.7" stroke-opacity=".7" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''} stroke-linecap="round"/>`; }
   for (const d of DISC) { const [x, y] = EL[d.id]; s += medallion(d.id, x, y, 36, false, false);
-    NAME_LINES[d.id].forEach((l, i) => { s += T(x, y + 64 + i * 19, l, { f: 'cinzel', s: d.id === 'filozofia' || d.id === 'lingwistyka' ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); }
+    NAME_LINES[d.id].forEach((l, i) => { s += T(x, y + 64 + i * 19, l, { f: 'cinzel', s: PILLAR.has(d.id) ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); }
   // (no legend: the colours and line styles of the relations speak for themselves)
   s += capBand(T(MC, 853, 'Najedź na dyscyplinę — zobaczysz, na czym się opiera i do czego prowadzi.', { f: 'cormi', s: 18, a: 'middle', fill: '#d9c08e' }) +
     T(MC, 879, 'Kliknij, aby otworzyć księgę.', { f: 'cormi', s: 16, a: 'middle', fill: '#bdb6a9' }));
@@ -124,7 +129,7 @@ function mapFocus(id) {
   // concept labels on pills, placed along each edge where they collide with nothing
   const boxes = [];
   for (const k in EL) { const [x, y] = EL[k]; boxes.push([x - 52, y - 52, x + 52, y + 52], [x - 86, y + 50, x + 86, y + (NAME_LINES[k].length > 1 ? 100 : 80)]); }
-  const hit = (b) => boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  const hit = (b) => b[0] < 12 || b[2] > MW - 12 || boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
   const pointOn = (a, b, ty, t) => routeOf(a, b, ty).pt(t);
   for (const [a, b, ty, lab] of mine) {
     const Tt = RTYPES[ty], w = lab.length * 8.2 + 24; let best = null;
@@ -136,10 +141,10 @@ function mapFocus(id) {
     s += `<rect x="${(mx - w / 2).toFixed(1)}" y="${(my - 13).toFixed(1)}" width="${w.toFixed(1)}" height="26" rx="13" fill="#0b0c0e" stroke="${Tt[2]}" stroke-width="1.2"/>` + T(mx, my + 5, lab, { f: 'cormi', s: 17, a: 'middle', fill: Tt[2] });
   }
   // neighbours and the focused medallion
-  for (const n of nb) { const [x, y] = EL[n]; s += medallion(n, x, y, 36, false, false); NAME_LINES[n].forEach((l, i) => { s += T(x, y + 64 + i * 19, l, { f: 'cinzel', s: n === 'filozofia' || n === 'lingwistyka' ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); }
+  for (const n of nb) { const [x, y] = EL[n]; s += medallion(n, x, y, 36, false, false); NAME_LINES[n].forEach((l, i) => { s += T(x, y + 64 + i * 19, l, { f: 'cinzel', s: PILLAR.has(n) ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); }
   s += `<circle cx="${fx}" cy="${fy}" r="48" fill="none" stroke="${P.accent}" stroke-width="2"><animate attributeName="r" values="46;70" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.8s" repeatCount="indefinite"/></circle>`;
   s += `<g filter="url(#g)">${medallion(id, fx, fy, 44, true, false)}</g>`;
-  const nl = NAME_LINES[id], fsz = id === 'filozofia' || id === 'lingwistyka' ? 13 : 15;
+  const nl = NAME_LINES[id], fsz = PILLAR.has(id) ? 13 : 15;
   s += `<rect x="${fx - 92}" y="${fy + 49}" width="184" height="${nl.length * 19 + 8}" fill="#0b0c0e" fill-opacity=".9"/>`;
   nl.forEach((l, i) => { s += T(fx, fy + 64 + i * 19, l, { f: 'cinzel', s: fsz, a: 'middle', fill: P.accent, ls: 1 }); });
   // caption: name, then what it rests on and what it leads to
@@ -166,7 +171,7 @@ function mapFocusLean() {
     s += `<circle r="4" fill="#ffd2c4" filter="url(#g)"><animateMotion dur="2.6s" begin="${(-i * 0.26).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></circle>`; });
   DISC.forEach(d => { const [x, y] = EL[d.id];
     s += medallion(d.id, x, y, 36, false, false);
-    NAME_LINES[d.id].forEach((l, j) => { s += T(x, y + 64 + j * 19, l, { f: 'cinzel', s: d.id === 'filozofia' || d.id === 'lingwistyka' ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); });
+    NAME_LINES[d.id].forEach((l, j) => { s += T(x, y + 64 + j * 19, l, { f: 'cinzel', s: PILLAR.has(d.id) ? 13 : 15, a: 'middle', fill: '#ece6da', ls: 1 }); }); });
   // the keystone, glowing, with expanding squares
   for (let k = 0; k < 3; k++) s += `<rect x="${kx - 28}" y="${ky - 28}" width="56" height="56" fill="none" stroke="${R}" stroke-width="2" style="transform-box:fill-box;transform-origin:center"><animateTransform attributeName="transform" type="scale" values="1;2.4" dur="2.4s" begin="${k * 0.8}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="${k * 0.8}s" repeatCount="indefinite"/></rect>`;
   s += `<g filter="url(#g)"><rect x="${kx - 30}" y="${ky - 30}" width="60" height="60" fill="#0b0c0e" stroke="${R}" stroke-width="2.4"/><path d="M${kx - 10} ${ky - 15}V${ky + 15}M${kx - 10} ${ky}H${kx + 14}" stroke="${R}" stroke-width="3.4" fill="none"/></g>`;
@@ -181,21 +186,31 @@ function mapFocusLean() {
   return s + capBand(cap) + '</svg>';
 }
 
-/* phone map with the cornerstone added at the bottom */
+/* phone map: the books stacked, five rows, the cornerstone at the bottom */
+const MOB_W = 600, MOB_H = 1520;
+const MOB_ROWS = [['LIBER III · USUS', ['fin', 'econ', 'ml'], 150], ['LIBER II · MUTATIO ET CASUS', ['prob', 'dyn'], 420], ['LIBER I · FUNDAMENTA', ['analiza', 'algebra', 'informatyka'], 690],
+  ['LIBER IV · PHILOSOPHIA NATURALIS', ['filozofia', 'fizyka'], 960], ['LIBER V · HOMO LOQUENS', ['lingwistyka', 'czlowiek'], 1230]];
+const MOB_KEY = 1380;
+function mobPos() { const pos = {}; MOB_ROWS.forEach(([lab, ids, y]) => ids.forEach((id, i) => { pos[id] = [MOB_W / 2 + (i - (ids.length - 1) / 2) * 190, y]; })); return pos; }
 function mapMobileV2() {
-  let s = mapMobile().replace('viewBox="0 0 600 1120"', 'viewBox="0 0 600 1200"').replace(/<\/svg>$/, '');
-  s += `<rect x="272" y="1104" width="56" height="56" fill="#0b0c0e" stroke="#c4452f" stroke-width="1.6"/><path d="M291 1118V1148M291 1133H314" stroke="#c4452f" stroke-width="3" fill="none"/>`;
-  s += T(300, 1184, 'formalizacja · Lean 4', { f: 'mono', s: 14, a: 'middle', fill: '#c4452f' });
+  const pos = mobPos(); let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MOB_W} ${MOB_H}">`;
+  s += T(300, 52, 'MAPA ZALEŻNOŚCI', { f: 'cinzel', s: 26, a: 'middle', ls: 4 });
+  for (const [a, b, ty] of EDGES) { if (ty === 'epi' || ty === 'meth' || PILLAR.has(a)) continue; const Tt = RTYPES[ty]; const [x1, y1] = pos[a], [x2, y2] = pos[b]; s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${Tt[2]}" stroke-width="2" stroke-opacity=".5" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''}/>`; }
+  MOB_ROWS.forEach(([lab, ids, y]) => { s += `<line x1="40" y1="${y - 92}" x2="560" y2="${y - 92}" stroke="#b89b5e" stroke-opacity=".4"/>` + `<rect x="${300 - lab.length * 6.2}" y="${y - 88}" width="${lab.length * 12.4}" height="26" fill="#0b0c0e"/>` + T(300, y - 70, lab, { f: 'cinzel', s: 15, a: 'middle', fill: '#8f887c', ls: 2 }); });
+  const ML = { ...NAME_LINES, lingwistyka: ['LINGWISTYKA', 'I MODELE JĘZYK.'] };
+  for (const d of DISC) { const [x, y] = pos[d.id]; s += medallion(d.id, x, y, 42, false, false); const w = Math.max(...ML[d.id].map(l => l.length)) * 9.4 + 12; s += `<rect x="${(x - w / 2).toFixed(1)}" y="${y + 56}" width="${w.toFixed(1)}" height="${ML[d.id].length * 18 + 8}" fill="#0b0c0e" fill-opacity=".9"/>`; ML[d.id].forEach((l, i) => { s += T(x, y + 70 + i * 18, l, { f: 'cinzel', s: 13, a: 'middle', ls: .5 }); }); }
+  s += `<rect x="272" y="${MOB_KEY}" width="56" height="56" fill="#0b0c0e" stroke="#c4452f" stroke-width="1.6"/><path d="M291 ${MOB_KEY + 14}V${MOB_KEY + 44}M291 ${MOB_KEY + 29}H314" stroke="#c4452f" stroke-width="3" fill="none"/>`;
+  s += T(300, MOB_KEY + 82, 'formalizacja · Lean 4', { f: 'mono', s: 14, a: 'middle', fill: '#c4452f' });
   return s + '</svg>';
 }
 
 /* node boxes as percentages of the map, for the CSS hit areas */
 function mapNodeBoxes() {
   const o = {}; for (const id in EL) { const [x, y] = EL[id]; o[id] = { left: +((x - 88) / MW * 100).toFixed(2), top: +((y - 46) / MH * 100).toFixed(2), w: +(176 / MW * 100).toFixed(2), h: +(150 / MH * 100).toFixed(2) }; }
-  // phone map 600 × 1120
-  const rows = [[['fin', 'econ', 'ml'], 150], [['prob', 'dyn'], 420], [['analiza', 'algebra', 'informatyka'], 690], [['filozofia', 'lingwistyka'], 960]]; const m = {};
-  rows.forEach(([ids, y]) => ids.forEach((id, i) => { const x = 300 + (i - (ids.length - 1) / 2) * 190; m[id] = { left: +((x - 90) / 600 * 100).toFixed(2), top: +((y - 48) / 1200 * 100).toFixed(2), w: +(180 / 600 * 100).toFixed(2), h: +(150 / 1200 * 100).toFixed(2) }; }));
+  // phone map (MOB_W × MOB_H)
+  const m = {}, pos = mobPos();
+  for (const id in pos) { const [x, y] = pos[id]; m[id] = { left: +((x - 90) / MOB_W * 100).toFixed(2), top: +((y - 48) / MOB_H * 100).toFixed(2), w: +(180 / MOB_W * 100).toFixed(2), h: +(150 / MOB_H * 100).toFixed(2) }; }
   o.lean = { left: +((MC - 125) / MW * 100).toFixed(2), top: +(734 / MH * 100).toFixed(2), w: +(250 / MW * 100).toFixed(2), h: +(90 / MH * 100).toFixed(2) };
-  m.lean = { left: +((300 - 110) / 600 * 100).toFixed(2), top: +(1096 / 1200 * 100).toFixed(2), w: +(220 / 600 * 100).toFixed(2), h: +(100 / 1200 * 100).toFixed(2) };
+  m.lean = { left: +((300 - 110) / MOB_W * 100).toFixed(2), top: +((MOB_KEY - 8) / MOB_H * 100).toFixed(2), w: +(220 / MOB_W * 100).toFixed(2), h: +(110 / MOB_H * 100).toFixed(2) };
   return { desktop: o, phone: m };
 }
