@@ -149,7 +149,7 @@
       position: relative;
       max-width: none !important;
       margin: 0 !important;
-      padding: 0 0 0 26px !important;
+      padding: 0 0 0 18px !important;
       text-align: left !important;
       font: italic 500 clamp(18px, 1.6vw, 21px)/1.42 var(--l2-tekst) !important;
       color: var(--l2-ink2) !important;
@@ -162,12 +162,14 @@
       content: "\201E";
       content: "\201E" / "";
       position: absolute;
-      inset: -4px auto auto 0;
+      inset: 0 auto auto 0;
       width: auto;
       height: auto;
       transform: none;
       background: none;
-      font: normal 600 34px/1 var(--l2-tekst);
+      font: inherit;                      /* ten sam rozmiar co tekst i znak zamykający */
+      font-style: normal;
+      font-weight: 600;
       color: var(--l2-mosiadz);
     }
     & :is(p, h2, h3, h4)::after {
@@ -184,7 +186,9 @@
       background: none !important;
       border: 0 !important;
       animation: none !important;
-      font: normal 600 1em/1 var(--l2-tekst) !important;
+      font: inherit !important;
+      font-style: normal !important;
+      font-weight: 600 !important;
       color: var(--l2-mosiadz) !important;
     }
     /* drugi i dalsze akapity: podpis autora */
