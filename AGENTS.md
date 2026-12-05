@@ -262,32 +262,35 @@ proposal”). Every discipline page has the same four zones in the same order; a
 discipline changes their contents, never their order or navigation.
 
 1. **Running head** — the Kubio page title (hero `h1`) shrunk to a strip:
-   “Codex Illuminatus · Notatki · Liber III · Usus · ” + the real title. The hero
+   “Notatki · Liber III · Usus · ” + the real title (owner: no “Codex Illuminatus” there). The hero
    keeps the page's one `h1` for screen readers.
 2. **Incipit** — a framed spread drawn on `.wp-block-post-content` (a CSS grid):
-   `::before` = *verso* (`l2/<id>/verso-anim.svg`: a new, computed frontispiece +
-   “Fig.” caption + formula), `::after` = *recto* (`l2/<id>/recto.svg`: § line,
+   `::before` = *verso* (`l2/<id>/verso-anim.svg`, 640 × 600: a new, computed
+   frontispiece + “Fig.” caption 22 px + formula 17 px — owner asked for readable
+   sizes; labels inside the drawing are enlarged ×1.3), `::after` = *recto* (`l2/<id>/recto.svg`: § line,
    framed initial, title, epithet, ◆ rule — all outlined text). The owner's Text
    block (its own section, before the catalogue) becomes the *lemma*: 1st
-   paragraph = quotation with a rubric „, 2nd = attribution. No Text block → still complete.
+   paragraph = quotation between brass „ and ” marks, 2nd = attribution. No Text block → still complete.
 3. **Tabula rerum** — the Buttons block; one button = one subject card
-   (590 × ≥162 px, 2 columns; ≥ 13 subjects → 3 columns automatically). Card: drop
-   cap = `::first-letter` of the real label, sigil from the discipline's family
+   (590 × ≥162 px, 2 columns with gutters — every card a separate object, never one
+   sheet cut into cells; ≥ 13 subjects → 3 columns automatically). Card: plain
+   title (no ornamental initial — only the chapter title has one), sigil from the discipline's family
    (`l2/<id>/sigils.svg`, a strip; variant by `:nth-child(Nn+k)` — by position, not
    by name, because names cluster on initial letters), rubric in the foot,
    “Otwórz →”. Hover/focus: animated twin `sigils-anim.svg`.
 4. **Explicit** — “◆ Explicit Liber … ◆” + “Opiera się na … / Prowadzi do …” from
    `config/relations.json` (owner decision: keep it).
 
-Owner decisions: no numbering, no progress, no implied order; rubrics kept
-(link fragments `#kurs`, `#kurs-uw` → “Kurs · Uniwersytet Warszawski”,
-`#kurs-sgh` → “Kurs · Warsaw School of Economics” — English on purpose,
-`#projekt`, `#seminarium`, `#zbior`; list in `config/disciplines.json → rubryki`);
+Owner decisions: no numbering, no progress, no implied order; course labels
+only (link fragments `#kurs-uw` → “Kurs · Uniwersytet Warszawski”, `#kurs-sgh`
+→ “Kurs · Warsaw School of Economics” — English on purpose; no project/seminar
+labels; list in `config/disciplines.json → rubryki`);
 the optional “← Spis ksiąg” button is kept (its own section, one button linking
 to `/notatki/`; CSS lifts it into the running head).
 
 Per discipline (`config/disciplines.json → poziom2`): `slug` (page address),
-`tryb` = catalogue mode `folia` | `arkusz` | `nurt` | `rejestr`, `obramowanie`
+`tryb` = catalogue mode `folia` | `nurt` | `rejestr` (the former `arkusz`
+sheet was dropped: the owner wants separate cards), `obramowanie`
 (card border style), `ornament` (`epsilon`, `obrys`, `tasma`, `kratka`, `mieta`
 or null), `podpis` + `wzor` (frontispiece caption and formula). Optional
 per-subject sigils: `config/subjects.json`. Scope: canonical link ending in

@@ -74,7 +74,7 @@ L2_GROUP = ('.wp-block-post-content .wp-block-kubio-buttongroup__spacing'
 L2_PATH = '.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a:not([href$="/notatki/" i])'
 L2_BACK_PATH = f'.wp-block-kubio-button__outer > {L2_BACK}'
 L2_ITEM = "{{L2_GROUP}} > .wp-block-kubio-button__outer"
-L2_MODES = ("folia", "arkusz", "nurt", "rejestr")
+L2_MODES = ("folia", "nurt", "rejestr")
 
 SOURCES = [
     "css/codex/tokens.css",
@@ -189,7 +189,7 @@ def l2_block(d, discs, rels, books, base, inline):
         f"  --l2-ig: {mix_hex(t, k['barwa1'], .35)};",
         f"  --l2-veil: {t}c4;",
         f"  --l2-num: {css_str(d['numer'])};",
-        f"  --l2-rh: {css_str('Codex Illuminatus · Notatki · ' + book[0] + ' · ' + book[1] + ' ·  ')};",
+        f"  --l2-rh: {css_str('Notatki · ' + book[0] + ' · ' + book[1] + ' ·  ')};",
         f"  --l2-exp: {css_str('◆  Explicit ' + d['epitet'] + '  ◆')};",
         f"  --l2-rel: {css_str(l2_relations(d, discs, rels))};",
         f"  --l2-verso: {url(f['verso'])};",

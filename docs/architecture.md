@@ -68,9 +68,9 @@ file list: `AGENTS.md` §10. In short:
   draw verso and recto, the quotation section is placed in the lemma cell, the
   catalogue section spans below, a one-button “Spis ksiąg” section is lifted
   into the running head.
-* **Cards:** drop cap from `::first-letter` of the label, sigil strip chosen by
-  `:nth-child`, rubric from a link fragment (`#kurs-sgh` …), four modes per
-  discipline (`folia`, `arkusz`, `nurt`, `rejestr`), dense 3-column mode from 13.
+* **Cards:** separate cards with gutters, plain title, sigil strip chosen by
+  `:nth-child`, course label from a link fragment (`#kurs-uw`, `#kurs-sgh`),
+  three modes per discipline (`folia`, `nurt`, `rejestr`), dense 3-column mode from 13.
 * **Images:** `tools/assets/chapters.py` → `assets/notatki/l2/<id>/`.
 
 ## Level III (Phase III — later)

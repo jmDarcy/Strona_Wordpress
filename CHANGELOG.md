@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.1 — 2026-12-05 · Level II after the first look
+
+* Running head without “Codex Illuminatus”: “Notatki · Liber … · …”.
+* Frontispiece caption and formula much larger (22 px / 17 px in a 640 × 600
+  image), labels inside the drawings ×1.3; the incipit is 600 px tall.
+* Quotation between brass „ and ” (no red, closing mark added).
+* Subject cards: no ornamental initial (only the chapter title keeps one).
+* Course labels only: `#kurs-uw`, `#kurs-sgh` (project/seminar labels removed).
+* Every card is a separate object: the sheet mode (`arkusz`) is gone;
+  Finanse, Informatyka and Probabilistyka now use separate cards with gutters.
+
 ## v4 — 2026-12-05 · Level II: Capitulum
 
 * Twelve discipline pages share one grammar: running head (the Kubio page title

@@ -80,8 +80,8 @@
 
   /* ---------- treść strony: siatka rozdziału ---------- */
   & .wp-block-post-content {
-    --l2-h1: 300px;                     /* wiersz głowy rozdziału */
-    --l2-h2: 220px;                     /* wiersz cytatu */
+    --l2-h1: 310px;                     /* wiersz głowy rozdziału */
+    --l2-h2: 290px;                     /* wiersz cytatu */
     --l2-hi: calc(var(--l2-h1) + var(--l2-h2));
     position: relative;
     box-sizing: border-box;
@@ -168,9 +168,25 @@
       transform: none;
       background: none;
       font: normal 600 34px/1 var(--l2-tekst);
-      color: var(--l2-rubryka);
+      color: var(--l2-mosiadz);
     }
-    & :is(p, h2, h3, h4)::after { content: none !important; }
+    & :is(p, h2, h3, h4)::after {
+      content: "\201D" !important;
+      content: "\201D" / "" !important;
+      position: static !important;
+      display: inline !important;
+      inset: auto !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 0 0 1px !important;
+      opacity: 1 !important;
+      transform: none !important;
+      background: none !important;
+      border: 0 !important;
+      animation: none !important;
+      font: normal 600 1em/1 var(--l2-tekst) !important;
+      color: var(--l2-mosiadz) !important;
+    }
     /* drugi i dalsze akapity: podpis autora */
     & .wp-block-kubio-column__align > :is(p, h2, h3, h4) ~ :is(p, h2, h3, h4) {
       margin-top: 10px !important;
@@ -178,7 +194,7 @@
       letter-spacing: .08em !important;
       text-transform: uppercase !important;
       color: var(--l2-szary) !important;
-      &::before { content: none !important; }
+      &::before, &::after { content: none !important; }
     }
   }
 
@@ -357,7 +373,7 @@
       opacity: 1;
       background-image: var(--l2-siga);
     }
-    /* rubryka w stopce: § i rodzaj wpisu (#kurs, #kurs-uw, #projekt…) */
+    /* rubryka w stopce: § i rodzaj wpisu (#kurs-uw, #kurs-sgh) */
     &::after {
       content: var(--l2-rub);
       content: var(--l2-rub) / "";
@@ -386,7 +402,7 @@
       text-transform: uppercase;
       color: var(--l2-szary);
     }
-    &:has(> a[href*="#" i])::after { color: #d97a6a; }
+    &:has(> a[href*="#kurs" i])::after { color: #d97a6a; }
 
     & > a.wp-block-kubio-button__link {
       &, &:hover {
@@ -444,7 +460,6 @@
         background: var(--l2-orn), linear-gradient(var(--l2-cgh), var(--l2-cgh)) !important;
         box-shadow: var(--l2-osh), 0 12px 34px #00000066 !important;
         &::after { letter-spacing: .3em !important; }
-        & .wp-block-kubio-button__text::first-letter { box-shadow: 0 0 18px color-mix(in srgb, var(--l2-a) 45%, transparent); }
       }
       &:focus-visible { outline: 2px solid var(--l2-a) !important; outline-offset: 3px !important; }
     }
@@ -463,17 +478,6 @@
       text-shadow: none !important;
       color: var(--l2-ink) !important;
       &::before, &::after { content: none !important; }
-      /* inicjał tematu = pierwsza litera jego własnej nazwy */
-      &::first-letter {
-        float: left;
-        margin: 0 13px 2px 0;
-        padding: 9px 11px 8px;
-        border: 1px solid #b89b5ecc;
-        background: var(--l2-ig);
-        font: 400 29px/.95 var(--l2-inicjal);
-        color: var(--l2-a);
-        transition: box-shadow .4s ease;
-      }
     }
     & .wp-block-kubio-button__recommendationPageIframe { display: none !important; }
   }
@@ -486,7 +490,6 @@
       & > a.wp-block-kubio-button__link { min-height: 148px; padding: 18px 84px 48px 18px !important; }
       & > a.wp-block-kubio-button__link::after { content: "\2192" !important; content: "\2192" / "" !important; }
       & .wp-block-kubio-button__text { font-size: 15.5px !important; }
-      & .wp-block-kubio-button__text::first-letter { font-size: 23px; padding: 7px 9px 6px; margin-right: 10px; }
       &::before { width: 64px; height: 64px; margin-top: -44px; right: 12px; }
       &::after { left: 18px; max-width: calc(100% - 64px); }
     }
@@ -507,7 +510,7 @@
       background: none !important;
       &::before {
         margin: 0;
-        aspect-ratio: 640 / 520;
+        aspect-ratio: 640 / 600;
         padding: 12px 12px 8px;
         border: 1px solid var(--l2-mosiadz);
         border-bottom: 0;
@@ -548,7 +551,6 @@
         &::after { content: "\2192" !important; content: "\2192" / "" !important; }
       }
       & .wp-block-kubio-button__text { font-size: 15.5px !important; }
-      & .wp-block-kubio-button__text::first-letter { font-size: 24px; padding: 7px 9px 6px; margin-right: 11px; }
       &::before { width: 60px; height: 60px; margin-top: -44px; right: 14px; }
       &::after { left: 18px; max-width: calc(100% - 64px); }
     }
@@ -581,12 +583,6 @@
   white-space: pre;
   font: 11px/1 var(--l2-tytul);
   color: #b89b5e8c;
-}
-
-/* arkusz: bez odstępów, wspólne linie, jedna oprawa (kupony, taśma, tabela) */
-{{L2_MODE_ARKUSZ}} {{BODY}} {
-  & {{L2_GROUP}} { gap: 0 !important; border: 2px solid #b89b5e80; }
-  & {{L2_ITEM}} > a.wp-block-kubio-button__link { &, &:hover { border-color: #b89b5e59 !important; } }
 }
 
 /* nurt: co drugi kafel przesunięty o pół wysokości — kolumny dryfują jak przepływ */

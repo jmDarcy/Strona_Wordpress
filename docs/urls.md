@@ -105,23 +105,19 @@ rest (running head, chapter opening, cards, closing line).
    `https://jakubmikolajczak.pl/notatki/`. CSS moves it into the strip at the
    top of the page, on the right.
 
-### Labels on a subject (rubrics)
+### Course labels
 
-Add one of these to the **end of the subject's link**; it prints a small label
-in the card's foot and does nothing else (there is no such anchor on the page):
+For notes from a university course, add one of these to the **end of the
+subject's link**; it prints the university in the card's foot and does nothing
+else (there is no such anchor on the page). Other subjects need nothing.
 
 | Fragment | Label on the card |
 |---|---|
-| `#kurs` | Kurs |
 | `#kurs-uw` | Kurs · Uniwersytet Warszawski |
 | `#kurs-sgh` | Kurs · Warsaw School of Economics |
-| `#projekt` | Projekt |
-| `#seminarium` | Seminarium |
-| `#zbior` | Zbiór |
 
 Example: `https://jakubmikolajczak.pl/notatki/ekonomia-i-ekonometria/ekonometria-bayesowska/#kurs-sgh`.
-Another university or kind = one line in `config/disciplines.json → rubryki`
-and a rebuild.
+Another university = one line in `config/disciplines.json → rubryki` and a rebuild.
 
 ### Subject pages (Level III, later)
 

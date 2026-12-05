@@ -2,7 +2,7 @@
 """Codex Illuminatus · poziom II (system Capitulum) — generator obrazów rozdziałów.
 
 Dla każdej dyscypliny pisze do assets/notatki/l2/<id>/:
-  verso.svg, verso-anim.svg   frontispis 640×520 (rysunek 640×440 + podpis „Fig.” i formuła)
+  verso.svg, verso-anim.svg   frontispis 640×600 (rysunek 640×440 + podpis „Fig.” i formuła)
   recto.svg                   głowa rozdziału 560×300 (§, inicjał, tytuł, epitet, romb)
   sigils.svg                  pasek sigli tematów, N × (100×100) (spoczynek)
   sigils-anim.svg             ten sam pasek z animacją (najechanie / fokus)
@@ -45,7 +45,7 @@ def tokens(s):
     """Słowa do łamania; jednoliterowe spójniki (i, a, w, z…) nie zostają na końcu wiersza."""
     out, carry = [], ""
     for w in s.split():
-        if len(w) == 1 and w.isalpha():
+        if len(w) == 1:                      # „i”, „a”, „w”, „<”… nie zostają na końcu wiersza
             carry = (carry + " " + w).strip(); continue
         out.append((carry + " " + w).strip() if carry else w); carry = ""
     if carry: out.append(carry)
@@ -122,6 +122,9 @@ def sigil_anim(i, k, p):
 
 # ------------------------------------------------------------------ verso: frontispis + podpis
 
+VH = 600          # wysokość obrazu verso: rysunek 640×440 + podpis i formuła
+
+
 def verso(d, p, animated):
     i = d["id"]; po = d["poziom2"]
     fr = M.frontispiece(i, p)
@@ -132,15 +135,42 @@ def verso(d, p, animated):
                             'keyTimes="0;.333;.667" dur="12s" calcMode="discrete" repeatCount="indefinite"/>')
         else:
             fr = draw_anim(fr)
+    # etykiety w rysunku: drobne (≤ 13 px) × 1,3, średnie (14–16 px) × 1,15 — czytelne po zmniejszeniu
+    def grow(m):
+        v = float(m.group(1))
+        return f'font-size="{v * 1.3:.1f}"' if v <= 13 else (f'font-size="{v * 1.15:.1f}"' if v <= 16 else m.group(0))
+    fr = re.sub(r'font-size="([\d.]+)"', grow, fr)
     ink2 = mix(p["tusz"], p["tlo"], .18)
-    cap = wrap(po["podpis"], "CormorantGaramond-MediumItalic.ttf", 16, 590)
+    # podpis i formuła pod rysunkiem: duże (22 px / 17 px w obrazie 640 px), do 3 + 2 wierszy
+    for cs in (22, 21, 20):
+        lh = round(cs * 1.25)
+        cap = wrap(po["podpis"], "CormorantGaramond-MediumItalic.ttf", cs, 630)
+        if width(cap[0], "CormorantGaramond-MediumItalic.ttf", cs) > 630 - 58:   # 1. wiersz zaczyna się za „FIG.”
+            cap = wrap(po["podpis"], "CormorantGaramond-MediumItalic.ttf", cs, 572)
+        parts = [x for x in re.split(r"(?<=;)\s+|\s{3,}", po["wzor"]) if x]
+        fx, cur = [], ""
+        for x in parts:
+            t = (cur + "   " + x) if cur else x
+            if cur and width(t, "IBMPlexMono-Regular.ttf", 17) > 636:
+                fx.append(cur); cur = x
+            else:
+                cur = t
+        fx.append(cur)
+        y_end = 474 + len(cap) * lh + 6 + len(fx) * 23
+        if len(cap) <= 3 and y_end <= VH - 4: break
     body = (f'<rect x=".5" y=".5" width="639" height="439" fill="{p["tlo"]}" stroke="{BRASS}" stroke-opacity=".35"/>'
             f'<svg x="0" y="0" width="640" height="440" viewBox="0 0 640 440" overflow="hidden">{fr}</svg>'
-            + M.text(0, 466, "FIG.", 11, p["akcent"], "start", "cinzel6", ls=2.4))
-    for n, line in enumerate(cap[:2]):
-        body += M.text(44 if n == 0 else 0, 466 + n * 20, line, 16, ink2, "start", "cormi5")
-    body += M.text(0, 466 + min(len(cap), 2) * 20 + 10, po["wzor"], 12.5, p["akcent"], "start", "mono")
-    return svg(640, 520, body)
+            + M.text(0, 474, "FIG.", 14, p["akcent"], "start", "cinzel6", ls=2.8))
+    y = 474
+    for n, line in enumerate(cap):
+        body += M.text(58 if n == 0 else 0, y, line, cs, ink2, "start", "cormi5")
+        y += lh
+    y += 6
+    for line in fx:
+        body += M.text(0, y, line, 17, p["akcent"], "start", "mono")
+        y += 23
+    assert y - 23 <= VH - 4, (i, y)
+    return svg(640, VH, body)
 
 # ------------------------------------------------------------------ recto: głowa rozdziału
 

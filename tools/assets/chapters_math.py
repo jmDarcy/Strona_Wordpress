@@ -56,7 +56,7 @@ def fr_analiza(p):
         out.append(f'<path d="M40 {F(Y(yy))} H600" stroke="{p["barwa1"]}" stroke-width="{1 if yy == 0 else .6}" opacity=".7"/>')
     g = 2 / math.pi * 1.851937052  # (2/pi) Si(pi) = 1.178979744
     out.append(f'<path d="M40 {F(Y(g))} H600" stroke="{p["akcent"]}" stroke-width=".6" stroke-dasharray="2 4" opacity=".8"/>')
-    out.append(text(604, Y(g) + 4, "1,179", 11, p["akcent"], family=MONO))
+    out.append(text(598, Y(g) - 7, "1,179", 11, p["akcent"], "end", MONO))
     # square wave (limit)
     sq = []
     for k in range(-2, 2):

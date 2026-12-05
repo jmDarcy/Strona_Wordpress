@@ -209,7 +209,7 @@
       },
       "poziom2": {
         "slug": "informatyka-i-logika",
-        "tryb": "arkusz",
+        "tryb": "folia",
         "obramowanie": "solid",
         "ornament": "tasma",
         "podpis": "Kontrapozycja w dedukcji naturalnej i ten sam dowód jako term Lean 4 (Curry–Howard).",
@@ -283,7 +283,7 @@
       },
       "poziom2": {
         "slug": "probabilistyka-i-statystyka",
-        "tryb": "arkusz",
+        "tryb": "folia",
         "obramowanie": "dotted",
         "ornament": null,
         "podpis": "Centralne twierdzenie graniczne: gęstości standaryzowanych sum n zmiennych U(0,1) (Irwin–Hall) zbiegają do φ.",
@@ -433,7 +433,7 @@
       },
       "poziom2": {
         "slug": "matematyka-finansowa-i-aktuarialna",
-        "tryb": "arkusz",
+        "tryb": "folia",
         "obramowanie": "dashed",
         "ornament": null,
         "podpis": "Prawo Gompertza–Makehama: funkcja przeżycia l(x), rozkład zgonów d(x) i log₁₀ μ(x); e₀ ≈ 74,9 lat.",
@@ -945,14 +945,10 @@
       "fokus": "map/focus/lean.svg"
     }
   },
-  "_opis_poziom2": "Poziom II (strony dyscyplin, system Capitulum): slug = ostatni człon adresu strony; CSS rozpoznaje stronę po linku kanonicznym kończącym się na /<slug>/. tryb: folia | arkusz | nurt | rejestr. obramowanie: styl ramki kafla. ornament: dodatkowy ozdobnik kafla (epsilon, obrys, tasma, kratka, mieta) albo null. podpis i wzor: podpis frontispisu (Fig.) i jego formuła. pliki.sigle: pasek wariantów sigla (100×100 każdy), wybierany przez CSS według pozycji przycisku.",
+  "_opis_poziom2": "Poziom II (strony dyscyplin, system Capitulum): slug = ostatni człon adresu strony; CSS rozpoznaje stronę po linku kanonicznym kończącym się na /<slug>/. tryb: folia (osobne kafle z odstępami) | nurt (jak folia, co drugi kafel przesunięty) | rejestr (wiersze indeksu). obramowanie: styl ramki kafla. ornament: dodatkowy ozdobnik kafla (epsilon, obrys, tasma, kratka, mieta) albo null. podpis i wzor: podpis frontispisu (Fig.) i jego formuła. pliki.sigle: pasek wariantów sigla (100×100 każdy), wybierany przez CSS według pozycji przycisku.",
   "rubryki": {
-    "_opis": "Etykiety tematów: fragment na końcu linku przycisku (np. …/ekonometria-bayesowska/#kurs-sgh) dopisuje rubrykę w stopce kafla. Fragment niczego innego nie robi.",
-    "#kurs": "Kurs",
+    "_opis": "Etykiety kursów: fragment na końcu linku przycisku (np. …/ekonometria-bayesowska/#kurs-sgh) dopisuje nazwę uczelni w stopce kafla. Fragment niczego innego nie robi. Inne tematy (bez fragmentu) mają w stopce § dyscypliny.",
     "#kurs-uw": "Kurs · Uniwersytet Warszawski",
-    "#kurs-sgh": "Kurs · Warsaw School of Economics",
-    "#projekt": "Projekt",
-    "#seminarium": "Seminarium",
-    "#zbior": "Zbiór"
+    "#kurs-sgh": "Kurs · Warsaw School of Economics"
   }
 }
