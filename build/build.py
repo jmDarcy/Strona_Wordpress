@@ -63,6 +63,7 @@ SOURCES = [
     "css/pages/notes-index.css",
     "css/codex/plate.css",
     "css/pages/map.css",
+    "css/pages/notes-colophon.css",
 ]
 
 

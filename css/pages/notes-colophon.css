@@ -1,0 +1,75 @@
+/* ===================================================================
+   KOLOFON — nota autorska pod płytami strony /notatki/.
+   W Kubio to zwykły blok Tekst w sekcji bezpośrednio pod sekcją z płytami.
+   CSS rozpoznaje go po położeniu: pierwsza sekcja za tą, w której są płyty,
+   o ile sama nie zawiera linków do notatek.
+   Wygląd: kolofon rękopisu — nagłówek EXPLICIT, rubrykowany inicjał,
+   tekst kursywą, winietka i podpis na końcu.
+   =================================================================== */
+
+{{SCOPE}} {{BODY}} .wp-block-kubio-section__outer:has({{GROUP_PATH}}) + .wp-block-kubio-section__outer:not(:has(a[href*="/notatki/" i])) .wp-block-kubio-column__inner:has(p.wp-block-kubio-text__text) {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 780px;
+  display: block !important;          /* Kubio robi z kolumny flex-wiersz */
+  margin: 24px auto 56px !important;
+  padding: 34px 48px 30px !important;
+  border-top: 3px double #b89b5e;
+  border-bottom: 3px double #b89b5e;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201, 162, 74, .07), transparent 70%);
+  text-align: center;
+}
+/* nagłówek: EXPLICIT · NOTA AUTORA, z rombami po bokach */
+{{SCOPE}} {{BODY}} .wp-block-kubio-section__outer:has({{GROUP_PATH}}) + .wp-block-kubio-section__outer:not(:has(a[href*="/notatki/" i])) .wp-block-kubio-column__inner:has(p.wp-block-kubio-text__text)::before {
+  content: "◆  EXPLICIT · NOTA AUTORA  ◆";
+  content: "◆  EXPLICIT · NOTA AUTORA  ◆" / "Nota autora";
+  display: block;
+  margin: 0 0 18px;
+  font: 600 13px/1 var(--cx-font-tytul, "Cinzel", serif);
+  letter-spacing: .28em;
+  color: #c9a24a;
+  white-space: pre;
+}
+{{SCOPE}} {{BODY}} .wp-block-kubio-section__outer:has({{GROUP_PATH}}) + .wp-block-kubio-section__outer:not(:has(a[href*="/notatki/" i])) p.wp-block-kubio-text__text {
+  margin: 0 !important;
+  font: italic 500 20px/1.6 var(--cx-font-tekst, "Cormorant Garamond", Georgia, serif) !important;
+  color: #d8cdb8 !important;
+  text-align: center !important;
+  text-wrap: pretty;
+  hyphens: manual;
+}
+{{SCOPE}} {{BODY}} .wp-block-kubio-section__outer:has({{GROUP_PATH}}) + .wp-block-kubio-section__outer:not(:has(a[href*="/notatki/" i])) p.wp-block-kubio-text__text :is(strong, b, em, i) {
+  font: inherit !important;
+  color: inherit !important;
+}
+{{SCOPE}} {{BODY}} .wp-block-kubio-section__outer:has({{GROUP_PATH}}) + .wp-block-kubio-section__outer:not(:has(a[href*="/notatki/" i])) p.wp-block-kubio-text__text a {
+  color: #c9a24a !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(201, 162, 74, .45);
+}
+/* rubrykowany inicjał: pierwsza litera w czerwieni rubryki, kapitałą */
+{{SCOPE}} {{BODY}} .wp-block-kubio-section__outer:has({{GROUP_PATH}}) + .wp-block-kubio-section__outer:not(:has(a[href*="/notatki/" i])) p.wp-block-kubio-text__text::first-letter {
+  font: 600 30px/1 var(--cx-font-tytul, "Cinzel", serif);
+  font-style: normal;
+  color: #c4452f;
+}
+/* winietka i podpis */
+{{SCOPE}} {{BODY}} .wp-block-kubio-section__outer:has({{GROUP_PATH}}) + .wp-block-kubio-section__outer:not(:has(a[href*="/notatki/" i])) p.wp-block-kubio-text__text::after {
+  content: "◆\A Jakub Mikolajczak · MMXXVI";
+  content: "◆\A Jakub Mikolajczak · MMXXVI" / "";
+  display: block;
+  margin-top: 16px;
+  white-space: pre;
+  font: 400 13px/1.9 var(--cx-font-kod, "IBM Plex Mono", monospace);
+  font-style: normal;
+  letter-spacing: .14em;
+  color: #8f887c;
+}
+@media (max-width: 640px) {
+  {{SCOPE}} {{BODY}} .wp-block-kubio-section__outer:has({{GROUP_PATH}}) + .wp-block-kubio-section__outer:not(:has(a[href*="/notatki/" i])) .wp-block-kubio-column__inner:has(p.wp-block-kubio-text__text) {
+    padding: 26px 18px 22px !important;
+  }
+  {{SCOPE}} {{BODY}} .wp-block-kubio-section__outer:has({{GROUP_PATH}}) + .wp-block-kubio-section__outer:not(:has(a[href*="/notatki/" i])) p.wp-block-kubio-text__text {
+    font-size: 18px !important;
+  }
+}

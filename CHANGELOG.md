@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.1 — 2026-12-05 · author's note as a colophon
+
+* The note under the plates is styled as a manuscript colophon: “EXPLICIT ·
+  NOTA AUTORA” heading, double brass rules, a rubricated first letter,
+  centred italic text and a signed ending (`css/pages/notes-colophon.css`).
+
 ## v3 — 2026-12-05 · two pillar buckets
 
 * **§ IV.2 Fizyka i nauki przyrodnicze** (*Liber naturae*): a ripple tank behind
