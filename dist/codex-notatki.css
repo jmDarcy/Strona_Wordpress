@@ -1007,8 +1007,8 @@ html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonic
       &::before { content: none !important; }
       /* „Otwórz →” z linią stopki */
       &::after {
-        content: "Otwórz  \2192";
-        content: "Otwórz  \2192" / "";
+        content: "Otwórz  \2192" !important;
+        content: "Otwórz  \2192" / "" !important;
         position: absolute !important;
         inset: auto 22px 16px 22px !important;
         display: block !important;
