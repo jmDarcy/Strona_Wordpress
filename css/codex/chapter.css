@@ -123,6 +123,7 @@
   /* sekcje Kubio w siatce: bez własnych odstępów i szerokości */
   & .wp-block-post-content > .wp-block-kubio-section__outer {
     grid-column: 1 / -1;
+    display: block !important;          /* Kubio: d-flex — a wtedy dzieci kurczą się do treści */
     min-width: 0;
     margin: 0 !important;
     padding: 0 !important;
