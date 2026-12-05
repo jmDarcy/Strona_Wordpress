@@ -88,6 +88,47 @@ subcategory: after creating `/notatki/analiza/`, you can set its parent to
 *Analiza* (address becomes `/notatki/analiza/analiza-rzeczywista-i-zespolona/`)
 and add a button to it on the Analiza page.
 
+## Building a discipline page (Level II · Capitulum, v4)
+
+Each discipline page needs only these blocks, in this order. The CSS does the
+rest (running head, chapter opening, cards, closing line).
+
+1. **Section 1 (optional): the quotation.** One column, one Text block with two
+   paragraphs: the quotation (italic or not, as you like) and the author/source.
+   Leave the section out and the page is still complete.
+2. **Section 2: the subjects.** One column, one Buttons block. One button per
+   subject: label = the subject's name, link =
+   `https://jakubmikolajczak.pl/notatki/<discipline>/<subject>/`.
+   Order, number and names are free; nothing is numbered.
+3. **Section 3 (optional): “Spis ksiąg”.** Its own section with one Buttons
+   block and one button, label `Spis ksiąg`, link
+   `https://jakubmikolajczak.pl/notatki/`. CSS moves it into the strip at the
+   top of the page, on the right.
+
+### Labels on a subject (rubrics)
+
+Add one of these to the **end of the subject's link**; it prints a small label
+in the card's foot and does nothing else (there is no such anchor on the page):
+
+| Fragment | Label on the card |
+|---|---|
+| `#kurs` | Kurs |
+| `#kurs-uw` | Kurs · Uniwersytet Warszawski |
+| `#kurs-sgh` | Kurs · Warsaw School of Economics |
+| `#projekt` | Projekt |
+| `#seminarium` | Seminarium |
+| `#zbior` | Zbiór |
+
+Example: `https://jakubmikolajczak.pl/notatki/ekonomia-i-ekonometria/ekonometria-bayesowska/#kurs-sgh`.
+Another university or kind = one line in `config/disciplines.json → rubryki`
+and a rebuild.
+
+### Subject pages (Level III, later)
+
+Create each with *Parent = its discipline page*, so its address becomes
+`/notatki/<discipline>/<subject>/`. Until it exists the card's link leads to a
+“not found” page; the card itself looks the same either way.
+
 ## Rules for future links
 
 * lower case, hyphens, no spaces, no Polish letters, trailing slash;

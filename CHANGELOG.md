@@ -1,5 +1,22 @@
 # Changelog
 
+## v4 — 2026-12-05 · Level II: Capitulum
+
+* Twelve discipline pages share one grammar: running head (the Kubio page title
+  shrunk to a strip, with “← Spis ksiąg”), **incipit** (verso: a new computed
+  frontispiece with “Fig.” caption and formula; recto: §, illuminated initial,
+  title, epithet; the page's quotation as a rubricated lemma), **tabula rerum**
+  (one button = one subject card with the label's own initial, a sigil from the
+  discipline's family, an optional rubric) and **explicit** (what the discipline
+  rests on and leads to, from `config/relations.json`).
+* Rubrics by link fragment: `#kurs`, `#kurs-uw` (Kurs · Uniwersytet Warszawski),
+  `#kurs-sgh` (Kurs · Warsaw School of Economics), `#projekt`, `#seminarium`, `#zbior`.
+* Catalogue modes per discipline: folia, arkusz (sheet), nurt (offset columns),
+  rejestr (index rows); 13+ subjects switch to three columns.
+* New: `css/codex/chapter.css` (CSS nesting), `tools/assets/chapters.py` +
+  `chapters_math.py`, `assets/notatki/l2/`, `config → poziom2`, `rubryki`,
+  `config/subjects.json`, `preview/chapter.html`.
+
 ## v3.1 — 2026-12-05 · author's note as a colophon
 
 * The note under the plates is styled as a manuscript colophon: “EXPLICIT ·

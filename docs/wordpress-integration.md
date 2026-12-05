@@ -20,6 +20,20 @@ The “fixed version” is either a **tag** (`notatki-v1`) or a **commit hash**.
 never changes, so the CDN can cache it forever and later commits cannot break
 the live page. (Since v2 the build uses the commit hash, so no tag is needed.)
 
+## Updating to v4 (Level II discipline pages · Capitulum)
+
+1. Replace the `CODEX-NOTATKI` block in the global CSS with the new
+   `dist/codex-notatki.css`, exactly as below in “Replace the CSS block”. The
+   index page `/notatki/` does not change.
+2. Build the discipline pages as described in `docs/urls.md` → “Building a
+   discipline page”. A page is styled as soon as its address ends in its
+   discipline's slug (`/notatki/analiza/`, also an old top-level `/analiza/`).
+3. Check one page in a private window: desktop and phone, hover over a few
+   cards, press Tab to move through them.
+
+The new CSS uses CSS nesting (all current browsers since 2023). A very old
+browser simply shows the plain Kubio buttons.
+
 ## Updating to v2 (interactive map, smaller and livelier plates)
 
 ### 1. Replace the CSS block

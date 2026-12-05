@@ -1,6 +1,6 @@
 /* Convert <text data-f=…> in SVG files to <path> outlines so the files need no fonts. */
 const fs = require('fs'), path = require('path'), ot = require('opentype.js');
-const F = { corm: 'CormorantGaramond[wght].ttf', cormi: 'CormorantGaramond-Italic[wght].ttf', cinzel: 'Cinzel[wght].ttf', deco: 'CinzelDecorative-Regular.ttf', mono: 'IBMPlexMono-Regular.ttf', fell: 'IMFeENit28P.ttf', chakra: 'ChakraPetch-SemiBold.ttf', uncial: 'UncialAntiqua-Regular.ttf', dmono: 'DejaVuSansMono.ttf', dsans: 'DejaVuSans.ttf' };
+const F = { corm: 'CormorantGaramond[wght].ttf', cormi: 'CormorantGaramond-Italic[wght].ttf', cinzel: 'Cinzel[wght].ttf', cinzel6: 'Cinzel-SemiBold.ttf', cormi5: 'CormorantGaramond-MediumItalic.ttf', deco: 'CinzelDecorative-Regular.ttf', mono: 'IBMPlexMono-Regular.ttf', fell: 'IMFeENit28P.ttf', chakra: 'ChakraPetch-SemiBold.ttf', uncial: 'UncialAntiqua-Regular.ttf', dmono: 'DejaVuSansMono.ttf', dsans: 'DejaVuSans.ttf' };
 const FALLBACK = ['dmono', 'dsans']; // per-glyph fallback for maths symbols
 const fonts = {}; for (const k in F) fonts[k] = ot.loadSync(path.join(__dirname, '..', 'fonts', F[k]));
 const missing = new Set();

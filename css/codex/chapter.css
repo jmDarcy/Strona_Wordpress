@@ -1,0 +1,630 @@
+/* ===================================================================
+   POZIOM II · CAPITULUM — strony dyscyplin (/notatki/<dyscyplina>/)
+   Gramatyka wspólna dla dwunastu rozdziałów:
+     nagłówek bieżący (tytuł strony Kubio, zmniejszony do paska)
+     → INCIPIT (verso: frontispis · recto: głowa rozdziału + cytat)
+     → TABULA RERUM (blok Przyciski: jeden przycisk = jeden temat)
+     → EXPLICIT (powiązania z config/relations.json).
+   Strona rozpoznawana po linku kanonicznym kończącym się na /<slug>/
+   ({{L2}}), więc strony III poziomu (/notatki/<dyscyplina>/<temat>/) i
+   strona /notatki/ są poza zasięgiem. Tokeny każdej dyscypliny dopisuje
+   build/build.py z config/disciplines.json (klucz poziom2).
+   Treść w Kubio: (opcjonalnie) sekcja z blokiem Tekst — 1. akapit cytat,
+   2. akapit autor; sekcja z blokiem Przyciski; (opcjonalnie) osobna
+   sekcja z jednym przyciskiem do /notatki/ = „← Spis ksiąg”.
+   Reguły są zagnieżdżone (CSS Nesting) pod jednym zakresem: bez tego każda
+   powtarzałaby długą listę dwunastu stron i plik byłby kilka razy większy.
+   =================================================================== */
+
+{{L2}} {
+  --l2-mosiadz: #b89b5e;
+  --l2-mosiadz-j: #d9c08e;
+  --l2-szary: #8f887c;
+  --l2-rubryka: #c4452f;
+  --l2-tytul: "Cinzel", Georgia, serif;
+  --l2-tekst: "Cormorant Garamond", Georgia, serif;
+  --l2-kod: "IBM Plex Mono", Consolas, monospace;
+  --l2-inicjal: "Codex Inicjal", "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --l2-tf: var(--l2-tytul);
+  --l2-bs: solid;
+  --l2-orn: linear-gradient(transparent, transparent);
+  --l2-osh: 0 0 0 transparent;
+  --l2-sig: none;
+  --l2-siga: none;
+  --l2-n: 1;
+  --l2-sx: 0%;
+  --l2-rub: var(--l2-num);
+  --l2-pat-size: 480px 480px;
+}
+
+{{L2}} {{BODY}} {
+
+  /* ---------- tło strony: wzór dyscypliny na półprzezroczystym gruncie ---------- */
+  & .wp-site-blocks {
+    background: var(--l2-pat) center top / var(--l2-pat-size) repeat,
+                linear-gradient(var(--l2-veil), var(--l2-veil)) !important;
+  }
+
+  /* ---------- nagłówek bieżący: tytuł strony z „hero” Kubio jako wąski pasek ---------- */
+  & .wp-block-kubio-hero__outer {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 26px 0 0 !important;
+    background: none !important;
+  }
+  & .wp-block-kubio-hero__inner,
+  & .wp-block-kubio-hero__inner :is(.wp-block-kubio-row__inner, .wp-block-kubio-column__inner) {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  & h1.wp-block-kubio-page-title__container {
+    box-sizing: border-box;
+    width: min(1200px, calc(100vw - 32px)) !important;
+    max-width: none !important;
+    margin: 0 0 0 calc(50% - min(600px, 50vw - 16px)) !important;
+    padding: 0 200px 14px 0 !important;
+    border-bottom: 3px double var(--l2-mosiadz);
+    text-align: left !important;
+    font: 600 12.5px/1.6 var(--l2-tytul) !important;
+    letter-spacing: .24em !important;
+    text-transform: uppercase !important;
+    color: var(--l2-a) !important;
+    text-shadow: none !important;
+    animation: none !important;
+  }
+  & h1.wp-block-kubio-page-title__container::before {
+    content: var(--l2-rh);
+    content: var(--l2-rh) / "";
+    color: var(--l2-szary);
+  }
+
+  /* ---------- treść strony: siatka rozdziału ---------- */
+  & .wp-block-post-content {
+    --l2-h1: 300px;                     /* wiersz głowy rozdziału */
+    --l2-h2: 220px;                     /* wiersz cytatu */
+    --l2-hi: calc(var(--l2-h1) + var(--l2-h2));
+    position: relative;
+    box-sizing: border-box;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+    grid-template-rows: var(--l2-h1) var(--l2-h2) auto;
+    grid-template-areas: "verso rhead" "verso lemma" "list list";
+    width: min(1200px, calc(100vw - 32px));
+    max-width: none !important;
+    margin: 30px auto 0 !important;
+    padding: 0 !important;
+    /* rama incipitu: podwójna linia mosiężna i grzbiet, tylko na wysokości incipitu */
+    background:
+      linear-gradient(var(--l2-mosiadz), var(--l2-mosiadz)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--l2-mosiadz), var(--l2-mosiadz)) 0 calc(var(--l2-hi) - 1px) / 100% 1px no-repeat,
+      linear-gradient(var(--l2-mosiadz), var(--l2-mosiadz)) 0 0 / 1px var(--l2-hi) no-repeat,
+      linear-gradient(var(--l2-mosiadz), var(--l2-mosiadz)) 100% 0 / 1px var(--l2-hi) no-repeat,
+      linear-gradient(#b89b5e66, #b89b5e66) 10px 10px / calc(100% - 20px) 1px no-repeat,
+      linear-gradient(#b89b5e66, #b89b5e66) 10px calc(var(--l2-hi) - 11px) / calc(100% - 20px) 1px no-repeat,
+      linear-gradient(#b89b5e66, #b89b5e66) 10px 10px / 1px calc(var(--l2-hi) - 20px) no-repeat,
+      linear-gradient(#b89b5e66, #b89b5e66) calc(100% - 10px) 10px / 1px calc(var(--l2-hi) - 20px) no-repeat,
+      linear-gradient(var(--l2-mosiadz), var(--l2-mosiadz)) 53.27% 24px / 1px calc(var(--l2-hi) - 48px) no-repeat,
+      linear-gradient(var(--l2-tlo), var(--l2-tlo)) 0 0 / 100% var(--l2-hi) no-repeat !important;
+    box-shadow: none !important;
+  }
+  & .wp-block-post-content::before {     /* verso: frontispis z podpisem */
+    content: "";
+    grid-area: verso;
+    margin: 24px 22px 22px 26px;
+    background: var(--l2-verso-a) center / contain no-repeat;
+  }
+  & .wp-block-post-content::after {      /* recto: §, inicjał, tytuł, epitet */
+    content: "";
+    grid-area: rhead;
+    margin: 40px 40px 0 38px;
+    background: var(--l2-recto) left top / contain no-repeat;
+  }
+
+  /* sekcje Kubio w siatce: bez własnych odstępów i szerokości */
+  & .wp-block-post-content > .wp-block-kubio-section__outer {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  & .wp-block-post-content > .wp-block-kubio-section__outer :is(.wp-block-kubio-section__inner, .wp-block-kubio-row__container, .wp-block-kubio-row__inner, .wp-block-kubio-column__container, .wp-block-kubio-column__inner, .wp-block-kubio-column__align) {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: none !important;
+  }
+
+  /* ---------- lemma: cytat z bloku Tekst (sekcja przed katalogiem) ---------- */
+  & .wp-block-post-content > .wp-block-kubio-section__outer:not(:has(.wp-block-kubio-buttongroup)):has(~ .wp-block-kubio-section__outer {{L2_PATH}}) {
+    grid-area: lemma;
+    align-self: start;
+    padding: 2px 40px 0 38px !important;
+    overflow: hidden;
+
+    & :is(p, h2, h3, h4) {
+      position: relative;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 0 0 26px !important;
+      text-align: left !important;
+      font: italic 500 clamp(18px, 1.6vw, 21px)/1.42 var(--l2-tekst) !important;
+      color: var(--l2-ink2) !important;
+      text-shadow: none !important;
+      text-wrap: pretty;
+      animation: none !important;
+    }
+    & :is(p, h2, h3, h4) :is(em, i) { font: inherit !important; color: inherit !important; }
+    & :is(p, h2, h3, h4)::before {
+      content: "\201E";
+      content: "\201E" / "";
+      position: absolute;
+      inset: -4px auto auto 0;
+      width: auto;
+      height: auto;
+      transform: none;
+      background: none;
+      font: normal 600 34px/1 var(--l2-tekst);
+      color: var(--l2-rubryka);
+    }
+    & :is(p, h2, h3, h4)::after { content: none !important; }
+    /* drugi i dalsze akapity: podpis autora */
+    & .wp-block-kubio-column__align > :is(p, h2, h3, h4) ~ :is(p, h2, h3, h4) {
+      margin-top: 10px !important;
+      font: 500 11.5px/1.5 var(--l2-kod) !important;
+      letter-spacing: .08em !important;
+      text-transform: uppercase !important;
+      color: var(--l2-szary) !important;
+      &::before { content: none !important; }
+    }
+  }
+
+  /* ---------- „← Spis ksiąg”: osobna sekcja z jednym przyciskiem do /notatki/ ---------- */
+  & .wp-block-post-content > .wp-block-kubio-section__outer:has({{L2_BACK_PATH}}):not(:has({{L2_PATH}})) {
+    position: absolute !important;
+    top: -76px;
+    right: 0;
+    width: auto !important;
+  }
+  & .wp-block-kubio-buttongroup__spacing:has(> {{L2_BACK_PATH}}) {
+    display: flex !important;
+    justify-content: flex-end;
+    margin: 0 !important;
+  }
+  & {{L2_BACK_PATH}} {
+    &, &:hover {
+      container-type: normal !important;
+      display: inline-flex !important;
+      align-items: center;
+      gap: 9px;
+      box-sizing: border-box !important;
+      width: auto !important;
+      height: auto !important;
+      min-height: 36px;
+      padding: 9px 14px 8px !important;
+      border: 1px solid #b89b5e8c !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--l2-mosiadz-j) !important;
+      text-decoration: none !important;
+      transform: none !important;
+    }
+    &::before {
+      content: "\2190";
+      content: "\2190" / "";
+      position: static !important;
+      display: inline !important;
+      inset: auto !important;
+      width: auto !important;
+      height: auto !important;
+      opacity: 1 !important;
+      transform: none !important;
+      background: none !important;
+      border: 0 !important;
+      clip-path: none !important;
+      filter: none !important;
+      -webkit-mask: none !important;
+      mask: none !important;
+      font: 600 12px/1 var(--l2-tytul) !important;
+      color: inherit !important;
+    }
+    &::after { content: none !important; }
+    & .wp-block-kubio-button__text {
+      font: 600 12px/1 var(--l2-tytul) !important;
+      letter-spacing: .2em !important;
+      text-transform: uppercase !important;
+      color: inherit !important;
+    }
+    &:is(:hover, :focus-visible) { border-color: var(--l2-a) !important; color: var(--l2-a) !important; }
+    &:focus-visible { outline: 2px solid var(--l2-a) !important; outline-offset: 3px; }
+  }
+  & .wp-block-kubio-button__outer:has(> a[href$="/notatki/" i]) {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    counter-increment: none !important;
+    &::before, &::after { content: none !important; }
+  }
+
+  /* ---------- TABULA RERUM ---------- */
+  & .wp-block-post-content > .wp-block-kubio-section__outer:has({{L2_PATH}}) {
+    grid-area: list;
+    padding-top: 58px !important;
+  }
+  & .wp-block-kubio-buttongroup__outer:has(> {{L2_PATH}}) {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    &::before {
+      content: "TABULA RERUM";
+      content: "TABULA RERUM" / "";
+      display: block;
+      margin: 0 0 26px;
+      padding: 10px 0;
+      text-align: center;
+      font: 600 13px/1 var(--l2-tytul);
+      letter-spacing: .3em;
+      color: var(--l2-a);
+      background:
+        linear-gradient(90deg, #b89b5e99 calc(50% - 110px), transparent calc(50% - 110px) calc(50% + 110px), #b89b5e99 calc(50% + 110px)) 0 13px / 100% 1px no-repeat,
+        linear-gradient(90deg, #b89b5e99 calc(50% - 110px), transparent calc(50% - 110px) calc(50% + 110px), #b89b5e99 calc(50% + 110px)) 0 18px / 100% 1px no-repeat;
+    }
+  }
+  & {{L2_GROUP}} {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0;
+    &::before { content: none !important; }
+    &::after { content: none; }
+  }
+
+  /* explicit: nagłówek i powiązania pod tablicą */
+  & .wp-block-kubio-column__align:has(> .wp-block-kubio-buttongroup__outer > {{L2_PATH}})::after {
+    content: var(--l2-exp);
+    content: var(--l2-exp) / "";
+    display: block !important;
+    max-width: 820px;
+    margin: 64px auto 0;
+    padding: 26px 24px 0;
+    border-top: 3px double var(--l2-mosiadz);
+    text-align: center;
+    font: 600 12.5px/1 var(--l2-tytul);
+    letter-spacing: .3em;
+    color: var(--l2-a);
+  }
+  & .wp-block-kubio-column__inner:has(> .wp-block-kubio-column__align > .wp-block-kubio-buttongroup__outer > {{L2_PATH}})::after {
+    content: var(--l2-rel);
+    content: var(--l2-rel) / "";
+    display: block !important;
+    max-width: 820px;
+    margin: 0 auto 72px;
+    padding: 16px 24px 24px;
+    border-bottom: 3px double var(--l2-mosiadz);
+    white-space: pre-line;
+    text-align: center;
+    font: italic 500 18px/1.55 var(--l2-tekst);
+    color: var(--l2-ink2);
+  }
+
+  /* ---------- kafel tematu (≈ ½ płyty I poziomu) ---------- */
+  & {{L2_ITEM}} {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    counter-increment: none !important;
+    filter: none !important;
+    animation: none !important;
+
+    /* sigil: rodzina dyscypliny, wariant z cyklu :nth-child */
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 50% 18px auto auto;
+      width: 96px;
+      height: 96px;
+      margin: -58px 0 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      opacity: .6;
+      transform: none;
+      filter: none;
+      clip-path: none;
+      -webkit-mask: none;
+      mask: none;
+      animation: none;
+      pointer-events: none;
+      background: var(--l2-sig) var(--l2-sx, 0%) 0 / calc(var(--l2-n, 1) * 100%) 100% no-repeat;
+      transition: opacity .4s ease;
+    }
+    &:is(:hover, :focus-within)::before {
+      opacity: 1;
+      background-image: var(--l2-siga);
+    }
+    /* rubryka w stopce: § i rodzaj wpisu (#kurs, #kurs-uw, #projekt…) */
+    &::after {
+      content: var(--l2-rub);
+      content: var(--l2-rub) / "";
+      position: absolute;
+      z-index: 2;
+      inset: auto auto 16px 22px;
+      max-width: calc(100% - 150px);
+      width: auto;
+      height: auto;
+      border: 0;
+      box-shadow: none;
+      opacity: 1;
+      transform: none;
+      filter: none;
+      background: none;
+      animation: none;
+      clip-path: none;
+      -webkit-mask: none;
+      mask: none;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font: 500 11px/1.2 var(--l2-kod);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--l2-szary);
+    }
+    &:has(> a[href*="#" i])::after { color: #d97a6a; }
+
+    & > a.wp-block-kubio-button__link {
+      &, &:hover {
+        container-type: normal !important;
+        position: relative;
+        box-sizing: border-box !important;
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 162px;
+        padding: 22px 132px 54px 22px !important;
+        border: 1px var(--l2-bs) #b89b5e8c !important;
+        border-radius: 0 !important;
+        outline: none;
+        background: var(--l2-orn), linear-gradient(var(--l2-cg), var(--l2-cg)) !important;
+        box-shadow: var(--l2-osh) !important;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        filter: none !important;
+        text-align: left !important;
+        text-decoration: none !important;
+        color: var(--l2-ink) !important;
+        transform: none !important;
+        transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
+      }
+      &::before { content: none !important; }
+      /* „Otwórz →” z linią stopki */
+      &::after {
+        content: "Otwórz  \2192";
+        content: "Otwórz  \2192" / "";
+        position: absolute !important;
+        inset: auto 22px 16px 22px !important;
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 10px 0 0 !important;
+        border: 0 !important;
+        border-top: 1px solid #b89b5e38 !important;
+        border-radius: 0 !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        background: none !important;
+        box-shadow: none !important;
+        animation: none !important;
+        text-align: right;
+        font: 600 11px/1.2 var(--l2-tytul) !important;
+        letter-spacing: .2em !important;
+        text-transform: uppercase;
+        color: var(--l2-a) !important;
+        transition: letter-spacing .3s ease;
+      }
+      &:is(:hover, :focus-visible) {
+        border-color: var(--l2-a) !important;
+        background: var(--l2-orn), linear-gradient(var(--l2-cgh), var(--l2-cgh)) !important;
+        box-shadow: var(--l2-osh), 0 12px 34px #00000066 !important;
+        &::after { letter-spacing: .3em !important; }
+        & .wp-block-kubio-button__text::first-letter { box-shadow: 0 0 18px color-mix(in srgb, var(--l2-a) 45%, transparent); }
+      }
+      &:focus-visible { outline: 2px solid var(--l2-a) !important; outline-offset: 3px !important; }
+    }
+
+    /* tytuł = etykieta przycisku */
+    & .wp-block-kubio-button__text {
+      display: block !important;
+      position: static !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      font: 600 18px/1.28 var(--l2-tf) !important;
+      letter-spacing: .03em !important;
+      text-transform: uppercase !important;
+      text-align: left !important;
+      text-wrap: balance;
+      text-shadow: none !important;
+      color: var(--l2-ink) !important;
+      &::before, &::after { content: none !important; }
+      /* inicjał tematu = pierwsza litera jego własnej nazwy */
+      &::first-letter {
+        float: left;
+        margin: 0 13px 2px 0;
+        padding: 9px 11px 8px;
+        border: 1px solid #b89b5ecc;
+        background: var(--l2-ig);
+        font: 400 29px/.95 var(--l2-inicjal);
+        color: var(--l2-a);
+        transition: box-shadow .4s ease;
+      }
+    }
+    & .wp-block-kubio-button__recommendationPageIframe { display: none !important; }
+  }
+
+  /* gęsto: od 13 tematów trzy kolumny i mniejsze kafle */
+  & {{L2_GROUP}}:has(> .wp-block-kubio-button__outer:nth-child(13)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px !important;
+    & > .wp-block-kubio-button__outer {
+      & > a.wp-block-kubio-button__link { min-height: 148px; padding: 18px 84px 48px 18px !important; }
+      & > a.wp-block-kubio-button__link::after { content: "\2192" !important; content: "\2192" / "" !important; }
+      & .wp-block-kubio-button__text { font-size: 15.5px !important; }
+      & .wp-block-kubio-button__text::first-letter { font-size: 23px; padding: 7px 9px 6px; margin-right: 10px; }
+      &::before { width: 64px; height: 64px; margin-top: -44px; right: 12px; }
+      &::after { left: 18px; max-width: calc(100% - 64px); }
+    }
+  }
+
+  /* ---------- telefon i wąskie okna ---------- */
+  @media (max-width: 760px) {
+    & h1.wp-block-kubio-page-title__container {
+      padding-right: 0 !important;
+      font-size: 10.5px !important;
+      letter-spacing: .18em !important;
+    }
+    & .wp-block-post-content {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas: "back" "verso" "rhead" "lemma" "list";
+      margin-top: 16px !important;
+      background: none !important;
+      &::before {
+        margin: 0;
+        aspect-ratio: 640 / 520;
+        padding: 12px 12px 8px;
+        border: 1px solid var(--l2-mosiadz);
+        border-bottom: 0;
+        background: var(--l2-verso-a) center / contain no-repeat content-box, var(--l2-tlo);
+      }
+      &::after {
+        margin: 0;
+        aspect-ratio: 560 / 300;
+        padding: 18px 20px 4px;
+        border: 1px solid var(--l2-mosiadz);
+        border-width: 0 1px 1px;
+        background: var(--l2-recto) left top / contain no-repeat content-box, var(--l2-tlo);
+      }
+    }
+    & .wp-block-post-content > .wp-block-kubio-section__outer:not(:has(.wp-block-kubio-buttongroup)):has(~ .wp-block-kubio-section__outer {{L2_PATH}}) {
+      margin-top: -1px !important;
+      padding: 6px 20px 22px !important;
+      border: 1px solid var(--l2-mosiadz);
+      border-top: 0;
+      background: var(--l2-tlo);
+    }
+    & .wp-block-post-content > .wp-block-kubio-section__outer:has({{L2_BACK_PATH}}):not(:has({{L2_PATH}})) {
+      position: static !important;
+      grid-area: back;
+      margin: 0 0 12px !important;
+    }
+    & .wp-block-post-content > .wp-block-kubio-section__outer:has({{L2_PATH}}) { padding-top: 36px !important; }
+    & {{L2_GROUP}}, & {{L2_GROUP}}:has(> .wp-block-kubio-button__outer:nth-child(13)) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px !important;
+      padding-bottom: 0 !important;
+      &::after { display: none !important; }
+    }
+    & {{L2_ITEM}} {
+      transform: none !important;
+      & > a.wp-block-kubio-button__link {
+        &, &:hover { min-height: 128px; padding: 18px 84px 50px 18px !important; }
+        &::after { content: "\2192" !important; content: "\2192" / "" !important; }
+      }
+      & .wp-block-kubio-button__text { font-size: 15.5px !important; }
+      & .wp-block-kubio-button__text::first-letter { font-size: 24px; padding: 7px 9px 6px; margin-right: 11px; }
+      &::before { width: 60px; height: 60px; margin-top: -44px; right: 14px; }
+      &::after { left: 18px; max-width: calc(100% - 64px); }
+    }
+    & .wp-block-kubio-column__inner:has(> .wp-block-kubio-column__align > .wp-block-kubio-buttongroup__outer > {{L2_PATH}})::after { font-size: 16px; }
+  }
+
+  /* ---------- ruch: tylko na najechanie/fokus; na dotyku tylko frontispis ---------- */
+  @media (hover: none) {
+    & {{L2_ITEM}}::before { background-image: var(--l2-sig) !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .wp-block-post-content::before { background-image: var(--l2-verso) !important; }
+    & {{L2_ITEM}}::before { background-image: var(--l2-sig) !important; transition: none !important; }
+    & {{L2_ITEM}} > a.wp-block-kubio-button__link,
+    & {{L2_ITEM}} > a.wp-block-kubio-button__link::after { transition: none !important; }
+  }
+}
+
+/* ---------- tryby katalogu (inny zakres: tylko dyscypliny w danym trybie) ---------- */
+
+/* folia: puste pole przy nieparzystej liczbie tematów (do 12) */
+{{L2_MODE_FOLIA}} {{BODY}} {{L2_GROUP}}:has(> .wp-block-kubio-button__outer:last-child:nth-child(odd)):not(:has(> .wp-block-kubio-button__outer:nth-child(13)))::after {
+  content: "\25C6   \25C6   \25C6";
+  content: "\25C6   \25C6   \25C6" / "";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  border: 1px dashed #b89b5e47;
+  white-space: pre;
+  font: 11px/1 var(--l2-tytul);
+  color: #b89b5e8c;
+}
+
+/* arkusz: bez odstępów, wspólne linie, jedna oprawa (kupony, taśma, tabela) */
+{{L2_MODE_ARKUSZ}} {{BODY}} {
+  & {{L2_GROUP}} { gap: 0 !important; border: 2px solid #b89b5e80; }
+  & {{L2_ITEM}} > a.wp-block-kubio-button__link { &, &:hover { border-color: #b89b5e59 !important; } }
+}
+
+/* nurt: co drugi kafel przesunięty o pół wysokości — kolumny dryfują jak przepływ */
+@media (min-width: 761px) {
+  {{L2_MODE_NURT}} {{BODY}} {
+    & {{L2_GROUP}}:not(:has(> .wp-block-kubio-button__outer:nth-child(13))) { padding-bottom: 96px !important; }
+    & {{L2_GROUP}}:not(:has(> .wp-block-kubio-button__outer:nth-child(13))) > .wp-block-kubio-button__outer:nth-child(even) { transform: translateY(50%) !important; }
+  }
+}
+
+/* rejestr: wiersze indeksu bez ram (teksty: filozofia, lingwistyka) */
+{{L2_MODE_REJESTR}} {{BODY}} {
+  & {{L2_GROUP}} { gap: 0 28px !important; }
+  & {{L2_ITEM}} {
+    & > a.wp-block-kubio-button__link {
+      &, &:hover {
+        min-height: 112px;
+        padding: 22px 84px 30px 0 !important;
+        border: 0 !important;
+        border-bottom: 1px solid #b89b5e4d !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      &:is(:hover, :focus-visible) { background: linear-gradient(90deg, transparent, var(--l2-cgh)) !important; box-shadow: none !important; }
+      &::after {
+        content: "\2192" !important;
+        content: "\2192" / "" !important;
+        inset: auto 0 12px auto !important;
+        padding: 0 !important;
+        border: 0 !important;
+      }
+    }
+    &::before { width: 56px; height: 56px; margin-top: -28px; right: 10px; }
+    &::after { left: 0; bottom: 10px; }
+  }
+  @media (max-width: 760px) {
+    & {{L2_GROUP}} { gap: 0 !important; }
+    & {{L2_ITEM}} > a.wp-block-kubio-button__link { &, &:hover { min-height: 84px; padding: 16px 56px 30px 0 !important; } }
+    & {{L2_ITEM}}::before { width: 44px; height: 44px; margin-top: -26px; right: 4px; }
+    & {{L2_ITEM}}::after { left: 0; }
+  }
+}

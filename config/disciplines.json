@@ -57,6 +57,22 @@
         "inicjal": "initial/analiza.svg",
         "pierscien": "ring/analiza.svg",
         "mapa_fokus": "map/focus/analiza.svg"
+      },
+      "poziom2": {
+        "slug": "analiza",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "epsilon",
+        "podpis": "Sumy częściowe szeregu Fouriera fali prostokątnej; nadwyżka Gibbsa dąży do (2/π)·Si(π) ≈ 1,179.",
+        "wzor": "S_N(x) = (4/π) · Σ sin(kx)/k,  k = 1, 3, …, N",
+        "pliki": {
+          "verso": "l2/analiza/verso.svg",
+          "verso_ruch": "l2/analiza/verso-anim.svg",
+          "recto": "l2/analiza/recto.svg",
+          "wzor_tla": "l2/analiza/pattern.svg",
+          "sigle": "l2/analiza/sigils.svg",
+          "sigle_ruch": "l2/analiza/sigils-anim.svg"
+        }
       }
     },
     {
@@ -115,6 +131,22 @@
         "inicjal": "initial/algebra.svg",
         "pierscien": "ring/algebra.svg",
         "mapa_fokus": "map/focus/algebra.svg"
+      },
+      "poziom2": {
+        "slug": "algebra-i-geometria",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "obrys",
+        "podpis": "Płaszczyzna Fano PG(2,2): punkty to niezerowe wektory 𝔽₂³, proste to trójki {u, v, u+v}.",
+        "wzor": "|Aut PG(2,2)| = |GL(3, 2)| = 168",
+        "pliki": {
+          "verso": "l2/algebra/verso.svg",
+          "verso_ruch": "l2/algebra/verso-anim.svg",
+          "recto": "l2/algebra/recto.svg",
+          "wzor_tla": "l2/algebra/pattern.svg",
+          "sigle": "l2/algebra/sigils.svg",
+          "sigle_ruch": "l2/algebra/sigils-anim.svg"
+        }
       }
     },
     {
@@ -174,6 +206,22 @@
         "inicjal": "initial/informatyka.svg",
         "pierscien": "ring/informatyka.svg",
         "mapa_fokus": "map/focus/informatyka.svg"
+      },
+      "poziom2": {
+        "slug": "informatyka-i-logika",
+        "tryb": "arkusz",
+        "obramowanie": "solid",
+        "ornament": "tasma",
+        "podpis": "Kontrapozycja w dedukcji naturalnej i ten sam dowód jako term Lean 4 (Curry–Howard).",
+        "wzor": "¬B ≡ (B → False)",
+        "pliki": {
+          "verso": "l2/informatyka/verso.svg",
+          "verso_ruch": "l2/informatyka/verso-anim.svg",
+          "recto": "l2/informatyka/recto.svg",
+          "wzor_tla": "l2/informatyka/pattern.svg",
+          "sigle": "l2/informatyka/sigils.svg",
+          "sigle_ruch": "l2/informatyka/sigils-anim.svg"
+        }
       }
     },
     {
@@ -232,6 +280,22 @@
         "inicjal": "initial/prob.svg",
         "pierscien": "ring/prob.svg",
         "mapa_fokus": "map/focus/prob.svg"
+      },
+      "poziom2": {
+        "slug": "probabilistyka-i-statystyka",
+        "tryb": "arkusz",
+        "obramowanie": "dotted",
+        "ornament": null,
+        "podpis": "Centralne twierdzenie graniczne: gęstości standaryzowanych sum n zmiennych U(0,1) (Irwin–Hall) zbiegają do φ.",
+        "wzor": "(Sₙ − n/2) / √(n/12)  ⇒  N(0, 1)",
+        "pliki": {
+          "verso": "l2/prob/verso.svg",
+          "verso_ruch": "l2/prob/verso-anim.svg",
+          "recto": "l2/prob/recto.svg",
+          "wzor_tla": "l2/prob/pattern.svg",
+          "sigle": "l2/prob/sigils.svg",
+          "sigle_ruch": "l2/prob/sigils-anim.svg"
+        }
       }
     },
     {
@@ -291,6 +355,22 @@
         "inicjal": "initial/dyn.svg",
         "pierscien": "ring/dyn.svg",
         "mapa_fokus": "map/focus/dyn.svg"
+      },
+      "poziom2": {
+        "slug": "rownania-rozniczkowe-i-uklady-dynamiczne",
+        "tryb": "nurt",
+        "obramowanie": "solid",
+        "ornament": null,
+        "podpis": "Atraktor Lorenza w rzucie na płaszczyznę (x, z); punkty równowagi C₊ i C₋ są niestabilne.",
+        "wzor": "ẋ = σ(y − x),  ẏ = x(ρ − z) − y,  ż = xy − βz;   σ = 10, ρ = 28, β = 8/3",
+        "pliki": {
+          "verso": "l2/dyn/verso.svg",
+          "verso_ruch": "l2/dyn/verso-anim.svg",
+          "recto": "l2/dyn/recto.svg",
+          "wzor_tla": "l2/dyn/pattern.svg",
+          "sigle": "l2/dyn/sigils.svg",
+          "sigle_ruch": "l2/dyn/sigils-anim.svg"
+        }
       }
     },
     {
@@ -350,6 +430,22 @@
         "inicjal": "initial/fin.svg",
         "pierscien": "ring/fin.svg",
         "mapa_fokus": "map/focus/fin.svg"
+      },
+      "poziom2": {
+        "slug": "matematyka-finansowa-i-aktuarialna",
+        "tryb": "arkusz",
+        "obramowanie": "dashed",
+        "ornament": null,
+        "podpis": "Prawo Gompertza–Makehama: funkcja przeżycia l(x), rozkład zgonów d(x) i log₁₀ μ(x); e₀ ≈ 74,9 lat.",
+        "wzor": "μ(x) = A + B·cˣ;   A = 0,0002,  B = 3·10⁻⁵,  c = 1,105",
+        "pliki": {
+          "verso": "l2/fin/verso.svg",
+          "verso_ruch": "l2/fin/verso-anim.svg",
+          "recto": "l2/fin/recto.svg",
+          "wzor_tla": "l2/fin/pattern.svg",
+          "sigle": "l2/fin/sigils.svg",
+          "sigle_ruch": "l2/fin/sigils-anim.svg"
+        }
       }
     },
     {
@@ -408,6 +504,22 @@
         "inicjal": "initial/econ.svg",
         "pierscien": "ring/econ.svg",
         "mapa_fokus": "map/focus/econ.svg"
+      },
+      "poziom2": {
+        "slug": "ekonomia-i-ekonometria",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "kratka",
+        "podpis": "Model pajęczyny: podaż odpowiada na cenę z poprzedniego okresu; d/b < 1, więc ceny zbiegają do E*.",
+        "wzor": "pₜ = (a − c − d·pₜ₋₁) / b;   a = 10, b = 1, c = 1, d = 0,8",
+        "pliki": {
+          "verso": "l2/econ/verso.svg",
+          "verso_ruch": "l2/econ/verso-anim.svg",
+          "recto": "l2/econ/recto.svg",
+          "wzor_tla": "l2/econ/pattern.svg",
+          "sigle": "l2/econ/sigils.svg",
+          "sigle_ruch": "l2/econ/sigils-anim.svg"
+        }
       }
     },
     {
@@ -467,6 +579,22 @@
         "inicjal": "initial/ml.svg",
         "pierscien": "ring/ml.svg",
         "mapa_fokus": "map/focus/ml.svg"
+      },
+      "poziom2": {
+        "slug": "machine-learning-i-data-science",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "mieta",
+        "podpis": "Spadek gradientowy (η = 0,18) i metoda ciężkiej kuli (η = 0,05, β = 0,8) na źle uwarunkowanej formie kwadratowej.",
+        "wzor": "f(θ) = ½(θ₁² + 10·θ₂²),   θ ← θ − η∇f(θ)",
+        "pliki": {
+          "verso": "l2/ml/verso.svg",
+          "verso_ruch": "l2/ml/verso-anim.svg",
+          "recto": "l2/ml/recto.svg",
+          "wzor_tla": "l2/ml/pattern.svg",
+          "sigle": "l2/ml/sigils.svg",
+          "sigle_ruch": "l2/ml/sigils-anim.svg"
+        }
       }
     },
     {
@@ -525,6 +653,22 @@
         "inicjal": "initial/filozofia.svg",
         "pierscien": "ring/filozofia.svg",
         "mapa_fokus": "map/focus/filozofia.svg"
+      },
+      "poziom2": {
+        "slug": "filozofia",
+        "tryb": "rejestr",
+        "obramowanie": "solid",
+        "ornament": null,
+        "podpis": "Kwadrat logiczny zdań kategorycznych: przeciwieństwo, podprzeciwieństwo, sprzeczność i podporządkowanie.",
+        "wzor": "A ⇒ I,  E ⇒ O;   A ⊻ O,  E ⊻ I",
+        "pliki": {
+          "verso": "l2/filozofia/verso.svg",
+          "verso_ruch": "l2/filozofia/verso-anim.svg",
+          "recto": "l2/filozofia/recto.svg",
+          "wzor_tla": "l2/filozofia/pattern.svg",
+          "sigle": "l2/filozofia/sigils.svg",
+          "sigle_ruch": "l2/filozofia/sigils-anim.svg"
+        }
       }
     },
     {
@@ -583,6 +727,22 @@
         "inicjal": "initial/fizyka.svg",
         "pierscien": "ring/fizyka.svg",
         "mapa_fokus": "map/focus/fizyka.svg"
+      },
+      "poziom2": {
+        "slug": "fizyka-i-nauki-przyrodnicze",
+        "tryb": "nurt",
+        "obramowanie": "solid",
+        "ornament": null,
+        "podpis": "II prawo Keplera: promień wodzący zakreśla równe pola w równych odstępach czasu (e = 0,6; dwanaście odstępów).",
+        "wzor": "M = E − e·sin E,   dA/dt = const",
+        "pliki": {
+          "verso": "l2/fizyka/verso.svg",
+          "verso_ruch": "l2/fizyka/verso-anim.svg",
+          "recto": "l2/fizyka/recto.svg",
+          "wzor_tla": "l2/fizyka/pattern.svg",
+          "sigle": "l2/fizyka/sigils.svg",
+          "sigle_ruch": "l2/fizyka/sigils-anim.svg"
+        }
       }
     },
     {
@@ -641,6 +801,22 @@
         "inicjal": "initial/lingwistyka.svg",
         "pierscien": "ring/lingwistyka.svg",
         "mapa_fokus": "map/focus/lingwistyka.svg"
+      },
+      "poziom2": {
+        "slug": "lingwistyka-i-modele-jezykowe",
+        "tryb": "rejestr",
+        "obramowanie": "solid",
+        "ornament": null,
+        "podpis": "Drzewo składnikowe zdania w gramatyce bezkontekstowej.",
+        "wzor": "S → NP VP,   VP → V NP,   NP → A N | N",
+        "pliki": {
+          "verso": "l2/lingwistyka/verso.svg",
+          "verso_ruch": "l2/lingwistyka/verso-anim.svg",
+          "recto": "l2/lingwistyka/recto.svg",
+          "wzor_tla": "l2/lingwistyka/pattern.svg",
+          "sigle": "l2/lingwistyka/sigils.svg",
+          "sigle_ruch": "l2/lingwistyka/sigils-anim.svg"
+        }
       }
     },
     {
@@ -699,6 +875,22 @@
         "inicjal": "initial/czlowiek.svg",
         "pierscien": "ring/czlowiek.svg",
         "mapa_fokus": "map/focus/czlowiek.svg"
+      },
+      "poziom2": {
+        "slug": "nauki-o-czlowieku",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": null,
+        "podpis": "Model krzywej zapominania i powtórek rozłożonych w czasie: powtórka przy R = 0,6, po każdej S rośnie 2,5 raza.",
+        "wzor": "R(t) = exp(−(t − tₖ)/Sₖ),   Sₖ₊₁ = 2,5·Sₖ",
+        "pliki": {
+          "verso": "l2/czlowiek/verso.svg",
+          "verso_ruch": "l2/czlowiek/verso-anim.svg",
+          "recto": "l2/czlowiek/recto.svg",
+          "wzor_tla": "l2/czlowiek/pattern.svg",
+          "sigle": "l2/czlowiek/sigils.svg",
+          "sigle_ruch": "l2/czlowiek/sigils-anim.svg"
+        }
       }
     }
   ],
@@ -752,5 +944,15 @@
       ],
       "fokus": "map/focus/lean.svg"
     }
+  },
+  "_opis_poziom2": "Poziom II (strony dyscyplin, system Capitulum): slug = ostatni człon adresu strony; CSS rozpoznaje stronę po linku kanonicznym kończącym się na /<slug>/. tryb: folia | arkusz | nurt | rejestr. obramowanie: styl ramki kafla. ornament: dodatkowy ozdobnik kafla (epsilon, obrys, tasma, kratka, mieta) albo null. podpis i wzor: podpis frontispisu (Fig.) i jego formuła. pliki.sigle: pasek wariantów sigla (100×100 każdy), wybierany przez CSS według pozycji przycisku.",
+  "rubryki": {
+    "_opis": "Etykiety tematów: fragment na końcu linku przycisku (np. …/ekonometria-bayesowska/#kurs-sgh) dopisuje rubrykę w stopce kafla. Fragment niczego innego nie robi.",
+    "#kurs": "Kurs",
+    "#kurs-uw": "Kurs · Uniwersytet Warszawski",
+    "#kurs-sgh": "Kurs · Warsaw School of Economics",
+    "#projekt": "Projekt",
+    "#seminarium": "Seminarium",
+    "#zbior": "Zbiór"
   }
 }

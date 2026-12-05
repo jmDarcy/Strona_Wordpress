@@ -30,5 +30,23 @@ Files:
 * `fonts/` — the fonts used (SIL Open Font License; DejaVu fonts under the
   Bitstream Vera / DejaVu licence — used only for maths symbols).
 
+## Level II images (`chapters.py`)
+
+```bash
+pip install numpy pillow    # once
+cd tools/assets && npm install && cd ../..
+python3 tools/assets/chapters.py    # writes assets/notatki/l2/<id>/, then outlines text
+```
+
+* `chapters_math.py` — the mathematics: twelve frontispieces, twelve sigil
+  families, twelve page patterns. Everything computed, nothing hand-drawn.
+* `chapters.py` — lays them out: `verso.svg` / `verso-anim.svg` (frontispiece +
+  caption + formula, caption and formula from `config → poziom2`), `recto.svg`
+  (§, initial, title, epithet), `sigils.svg` / `sigils-anim.svg` (one strip per
+  discipline), `pattern.svg` (page background tile, already faint).
+* `fonts/Cinzel-SemiBold.ttf` and `fonts/CormorantGaramond-MediumItalic.ttf` are
+  static instances of the variable fonts (fontTools `instancer`), used for the
+  chapter heads so outlined titles match the live Cinzel 600 / Cormorant 500.
+
 After regenerating: commit and push, then run
 `python3 build/build.py --ref <commit-hash-or-tag>` and re-paste the CSS.

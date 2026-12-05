@@ -21,7 +21,7 @@ break the styling as long as its address stays the same.
 | Level | Scope selector | Matches |
 |---|---|---|
 | I | `[href$="/notatki/" i]` | only the index |
-| II | `[href$="/notatki/analiza/" i]` | only the Analiza page |
+| II | `[href$="/analiza/" i]` | only the Analiza page (at `/notatki/analiza/` or still at `/analiza/`) |
 | III | `[href*="/notatki/analiza/" i]:not([href$="/notatki/analiza/" i])` | every page under Analiza |
 
 ## Level I (done in Phase I)
@@ -54,37 +54,24 @@ break the styling as long as its address stays the same.
   plates as before — nothing breaks in between.
 * Phones get the vertical map (`map/mobile.svg`); nodes are plain links there.
 
-## Level II (Phase II — plan, not built yet)
+## Level II (Phase II — built: Capitulum)
 
-Goal: adding a subcategory = **create a page, add a button, set its link**.
+Every discipline page = running head · incipit (verso frontispiece + recto head
++ lemma) · tabula rerum (Buttons block) · explicit. Details, decisions and the
+file list: `AGENTS.md` §10. In short:
 
-Plan:
-
-1. **One reference page first.** Build `/notatki/analiza/` by hand in Kubio:
-   a heading, a short introduction (text block), and one Buttons block with one
-   button per subcategory. Nothing else.
-2. **One generic stylesheet** (`css/pages/discipline.css`) styles *any* Level II
-   page:
-   * the page header becomes a smaller version of the discipline's plate
-     (same illustration, frame, initial and colours);
-   * every button in the Buttons block becomes a subcategory card (title from
-     the label, a small ornament, a running number);
-   * cards sit in a responsive grid (3 / 2 / 1 columns).
-3. **Tokens are inherited, not repeated.** A small block per discipline,
-   generated from the same `config/disciplines.json`, sets the `--p-…` tokens on
-   `html` when the canonical address is that discipline's page:
-
-   ```css
-   html:has(link[rel="canonical"][href*="/notatki/analiza/" i]) { --p-tlo: …; --p-akcent: …; --p-ilustracja: url(…); }
-   ```
-
-   Both Level II and Level III pages of Analiza therefore get Analiza's palette
-   automatically. A new discipline only needs a config entry.
-4. **Optional per-subcategory art** later: an icon keyed by a link fragment
-   (`[href*="/analiza-zespolona"]`), declared in a `subcategories` list in the
-   config. Without it, a subcategory card uses the discipline's generic
-   ornament — still correct, never broken.
-5. Once the reference page looks right, the other nine are pure content work.
+* **Scope:** canonical link ending in `/<slug>/` (`config → poziom2.slug`).
+  Unlike the earlier plan this is *not* `/notatki/<slug>/`, so a page that still
+  lives at the top level (as several do in Dec 2026) is styled too; Level III
+  pages end in their own slug and stay out.
+* **Layout:** `.wp-block-post-content` becomes a grid; its `::before`/`::after`
+  draw verso and recto, the quotation section is placed in the lemma cell, the
+  catalogue section spans below, a one-button “Spis ksiąg” section is lifted
+  into the running head.
+* **Cards:** drop cap from `::first-letter` of the label, sigil strip chosen by
+  `:nth-child`, rubric from a link fragment (`#kurs-sgh` …), four modes per
+  discipline (`folia`, `arkusz`, `nurt`, `rejestr`), dense 3-column mode from 13.
+* **Images:** `tools/assets/chapters.py` → `assets/notatki/l2/<id>/`.
 
 ## Level III (Phase III — later)
 
@@ -108,6 +95,9 @@ dist/codex-notatki.css    the file you paste into WordPress
 assets/notatki/…          images and font served by jsDelivr
 tools/assets/…            generator for those images (headless Chrome + Node)
 preview/notatki.html      offline copy of the page for testing
+css/codex/chapter.css     Level II (Capitulum)
+tools/assets/chapters.py  Level II images (frontispieces, chapter heads, sigils, patterns)
+preview/chapter.html      offline Level II page
 ```
 
 ## Why the CSS looks the way it does
