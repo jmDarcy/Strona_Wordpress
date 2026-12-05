@@ -573,13 +573,67 @@ def sg_dyn(k, p):
     return paths(lines, p["barwa2"], 1, .95, "sg-flow") + f'<circle cx="50" cy="50" r="2.6" fill="{p["barwa4"]}"/>'
 
 
+BRASS_L = "#d9c08e"
+
+
 def sg_fin(k, p):
-    R, r, d = [(5, 3, 5), (7, 4, 6), (9, 5, 7), (8, 3, 6), (11, 7, 9), (10, 3, 8)][k]
-    t = np.linspace(0, 2 * np.pi * r / math.gcd(R, r), 520)
-    x = (R - r) * np.cos(t) + d * np.cos((R - r) / r * t)
-    y = (R - r) * np.sin(t) - d * np.sin((R - r) / r * t)
-    L = fit([list(zip(x, y))], 6)
-    return f'<g class="sg-rot" style="--rot:{360/ (R//math.gcd(R,r)) :.4f}deg">' + paths(L, p["akcent"], .55, .95) + '</g>'
+    """Instrumenty aktuariusza: każdy wariant to inny dział (wycena, pochodne, ryzyko, rezerwy, życie, stopy)."""
+    a, ink = p["akcent"], p["tusz"]
+    if k == 0:   # obligacja: cena (−) w 0, kupony c w 1…7, kupon + nominał w 8
+        o = [f'<path d="M8 60 H92" stroke="{ink}" stroke-width="1" opacity=".7"/>']
+        for t in range(1, 9):
+            x = 8 + t * 10; h = 10 if t < 8 else 40
+            o.append(f'<path class="sg-draw" d="M{x} 60 V{60 - h} M{x - 3} {63 - h} L{x} {60 - h} L{x + 3} {63 - h}" fill="none" stroke="{a}" stroke-width="1.4"/>')
+        o.append(f'<path class="sg-draw" d="M8 60 V88 M5 85 L8 88 L11 85" fill="none" stroke="{BRASS_L}" stroke-width="1.4"/>')
+        return "".join(o)
+    if k == 1:   # drzewo dwumianowe Coxa–Rossa–Rubinsteina, 4 kroki (węzły się łączą)
+        P = lambda i, j: (12 + i * 19, 50 + (2 * j - i) * 9)
+        o = []
+        for i in range(4):
+            for j in range(i + 1):
+                for jj in (j, j + 1):
+                    (x1, y1), (x2, y2) = P(i, j), P(i + 1, jj)
+                    o.append(f'<path d="M{x1} {y1} L{x2} {y2}" stroke="{p["barwa2"]}" stroke-width="1"/>')
+        n = 0
+        for i in range(5):
+            for j in range(i + 1):
+                x, y = P(i, j)
+                o.append(f'<circle class="sg-node" style="animation-delay:{n * .08:.2f}s" cx="{x}" cy="{y}" r="2.6" fill="{a}"/>'); n += 1
+        return "".join(o)
+    if k == 2:   # Cramér–Lundberg: U(t) = u + c·t − S(t); Poisson λ = .8, szkody Exp(średnia 7), c = 6
+        rnd = random.Random(21); t, u, c = 0.0, 22.0, 6.0; pts = [(0, u)]
+        while True:
+            dt = rnd.expovariate(.8)
+            if t + dt >= 10: pts.append((10, u + c * (10 - t))); break
+            t += dt; u += c * dt; pts.append((t, u)); u -= rnd.expovariate(1 / 7); pts.append((t, u))
+        X = lambda t: 8 + t * 8.4; Y = lambda v: 80 - v * 1.0
+        return (f'<path d="M8 {Y(0):.1f} H92" stroke="{BRASS_L}" stroke-width="1" stroke-dasharray="3 3"/>'
+                f'<path d="M8 10 V88" stroke="{ink}" stroke-width=".7" opacity=".6"/>'
+                f'<path class="sg-draw" d="{poly([(X(a_), Y(b_)) for a_, b_ in pts])}" fill="none" stroke="{a}" stroke-width="1.4"/>')
+    if k == 3:   # trójkąt szkód (rok zdarzenia × rok rozwoju) i przekątna kalendarzowa
+        o = [f'<g class="sg-ca">']
+        for r in range(6):
+            for c in range(6 - r):
+                o.append(f'<rect x="{10 + c * 13.5:.1f}" y="{10 + r * 13.5:.1f}" width="12" height="12" fill="{p["barwa1b"]}" opacity="{.95 - .12 * c:.2f}"/>')
+        o.append('</g>')
+        o.append(f'<path d="M10 91 L91 10" stroke="{BRASS_L}" stroke-width="1" stroke-dasharray="2 3"/>')
+        return "".join(o)
+    if k == 4:   # l(x) i d(x) w prawie Gompertza–Makehama
+        x = np.linspace(0, 110, 120); A, B, c = 2e-4, 3e-5, 1.105
+        S = np.exp(-A * x - B / math.log(c) * (c ** x - 1)); d = (A + B * c ** x) * S; d = d / d.max()
+        X = lambda v: 8 + v / 110 * 84; Y = lambda v: 88 - v * 76
+        return (f'<path d="{poly([(X(8), Y(0))] + [(X(a_), Y(v * .8)) for a_, v in zip(x, d)] + [(X(110), Y(0))], True)}" fill="{p["barwa1"]}" opacity=".9"/>'
+                f'<path class="sg-draw" d="{poly([(X(a_), Y(v)) for a_, v in zip(x, S)])}" fill="none" stroke="{a}" stroke-width="1.6"/>'
+                f'<path d="M8 88 H92" stroke="{ink}" stroke-width=".7" opacity=".6"/>')
+    # k == 5: krzywa dochodowości Nelsona–Siegla (β0 = 3,5%, β1 = −2,5%, β2 = 7%, τ = 1,5)
+    b0, b1, b2, tau = .035, -.025, .07, 1.5
+    f = lambda m: b0 + b1 * (1 - math.exp(-m / tau)) / (m / tau) + b2 * ((1 - math.exp(-m / tau)) / (m / tau) - math.exp(-m / tau))
+    ms = np.linspace(.1, 30, 120); X = lambda m: 8 + m / 30 * 84; Y = lambda y: 88 - (y - .005) / .05 * 76
+    o = [f'<path d="M8 88 H92 M8 88 V10" stroke="{ink}" stroke-width=".7" opacity=".6"/>',
+         f'<path d="{poly([(X(m), Y(f(m))) for m in ms])}" fill="none" stroke="{a}" stroke-width="1.6"/>']
+    for n, m in enumerate((.25, 1, 2, 3, 5, 7, 10, 20, 30)):
+        o.append(f'<circle class="sg-node" style="animation-delay:{n * .12:.2f}s" cx="{X(m):.1f}" cy="{Y(f(m)):.1f}" r="2.2" fill="{BRASS_L}"/>')
+    return "".join(o)
 
 
 def br_game(A, B):
@@ -730,7 +784,7 @@ SIGIL_NAMES = {
     "informatyka": ["reguła 30", "reguła 90", "reguła 110", "reguła 150", "reguła 54", "reguła 126"],
     "prob": ["N(0,1)", "Exp(1)", "Beta(2,5)", "Gamma(3,1)", "Poisson(3)", "Laplace(0,1)"],
     "dyn": ["węzeł stabilny", "siodło", "ognisko stabilne", "środek", "ognisko niestabilne", "węzeł zdegenerowany"],
-    "fin": ["hipotrochoida 5:3", "7:4", "9:5", "8:3", "11:7", "10:3"],
+    "fin": ["obligacja: kupony + wykup", "drzewo dwumianowe CRR", "proces nadwyżki Craméra–Lundberga", "trójkąt szkód", "l(x) i d(x), Gompertz–Makeham", "krzywa dochodowości Nelsona–Siegla"],
     "econ": [g[0] for g in GAMES],
     "ml": ["sigmoida", "tanh", "ReLU", "GELU", "softplus", "leaky ReLU"],
     "filozofia": ["kwadrat logiczny", "Barbara (Euler)", "diagram Venna", "drzewo Porfiriusza", "figura Llulla K₉", "dychotomia Ramusa"],

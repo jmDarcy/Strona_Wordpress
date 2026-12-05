@@ -25,7 +25,7 @@ formalisation (⊢) as the cornerstone.
 | § I.3 | Informatyka i logika | Informatyka i logika | I | *Liber calculi* | `#101113` / `#e0624a` | 116 KB | 0 KB |
 | § II.1 | Probabilistyka i statystyka | Probabilistyka | P | *Liber fortunae* | `#0d0e1a` / `#cfd4dc` | 47 KB | 2 KB |
 | § II.2 | Równania różniczkowe i układy dynamiczne | Układy dynamiczne | R | *Liber fluxionum* | `#0a1218` / `#e3d7b8` | 59 KB | 3 KB |
-| § III.1 | Matematyka finansowa i aktuarialna | Finanse i aktuariat | M | *Liber fati et pretii* | `#120d0b` / `#c9a24a` | 40 KB | 19 KB |
+| § III.1 | Matematyka finansowa i aktuarialna | Finanse i aktuariat | M | *Liber fati et pretii* | `#100b18` / `#c9a9f0` | 40 KB | 19 KB |
 | § III.2 | Ekonomia i ekonometria | Ekonomia | E | *Liber aequilibrii* | `#12100c` / `#d39a3a` | 29 KB | 5 KB |
 | § III.3 | Machine Learning i Data Science | ML i Data Science | M | *Liber repraesentationis* | `#0b0d10` / `#4fe3a0` | 24 KB | 23 KB |
 | § IV.1 | Filozofia | Filozofia | F | *Liber quaestionum* | `#140b0e` / `#c8a45a` | 32 KB | 38 KB |

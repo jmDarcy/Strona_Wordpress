@@ -389,37 +389,37 @@
         "matematyka-finansowa"
       ],
       "kolory": {
-        "tlo": "#120d0b",
-        "tusz": "#efe6cf",
-        "akcent": "#c9a24a",
-        "akcent2": "#c9a24a",
-        "barwa1": "#6b1f2a",
-        "barwa1b": "#8e2c3a",
-        "barwa2": "#7a5230",
-        "barwa3": "#c9a24a",
-        "barwa4": "#8e2c3a",
+        "tlo": "#100b18",
+        "tusz": "#eee6f5",
+        "akcent": "#c9a9f0",
+        "akcent2": "#c9a9f0",
+        "barwa1": "#3f2b66",
+        "barwa1b": "#6d4fb0",
+        "barwa2": "#9b86d0",
+        "barwa3": "#c9a9f0",
+        "barwa4": "#7d5bc4",
         "rama": "#b89b5e"
       },
       "paleta": [
         {
-          "nazwa": "Ledger black",
-          "hex": "#120d0b"
+          "nazwa": "Chancery night",
+          "hex": "#100b18"
         },
         {
-          "nazwa": "Oxblood",
-          "hex": "#6b1f2a"
+          "nazwa": "Royal purple",
+          "hex": "#3f2b66"
         },
         {
-          "nazwa": "Sepia",
-          "hex": "#7a5230"
+          "nazwa": "Seal violet",
+          "hex": "#6d4fb0"
         },
         {
-          "nazwa": "Intaglio gold",
-          "hex": "#c9a24a"
+          "nazwa": "Lavender ink",
+          "hex": "#c9a9f0"
         },
         {
-          "nazwa": "Bottle green",
-          "hex": "#2f5d4a"
+          "nazwa": "Old brass",
+          "hex": "#d9c08e"
         }
       ],
       "font_tytulu": null,

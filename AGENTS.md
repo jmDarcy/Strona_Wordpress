@@ -55,7 +55,7 @@ Each level is styled by **canonical URL** (WordPress prints
 | | I.3 | `informatyka` | Informatyka i logika | Liber calculi | I | `#101113` / `#e0624a` |
 | **Liber II · Mutatio et casus** | II.1 | `prob` | Probabilistyka i statystyka | Liber fortunae | P | `#0d0e1a` / `#cfd4dc` |
 | | II.2 | `dyn` | Równania różniczkowe i układy dynamiczne (map: *Układy dynamiczne*) | Liber fluxionum | R | `#0a1218` / `#e3d7b8` |
-| **Liber III · Usus** | III.1 | `fin` | Matematyka finansowa i aktuarialna | Liber fati et pretii | M | `#120d0b` / `#c9a24a` |
+| **Liber III · Usus** | III.1 | `fin` | Matematyka finansowa i aktuarialna | Liber fati et pretii | M | `#100b18` / `#c9a9f0` |
 | | III.2 | `econ` | Ekonomia i ekonometria | Liber aequilibrii | E | `#12100c` / `#d39a3a` |
 | | III.3 | `ml` | Machine Learning i Data Science | Liber repraesentationis | M | `#0b0d10` / `#4fe3a0` |
 | **Liber IV · Philosophia naturalis** (left pillar) | IV.1 | `filozofia` | Filozofia | Liber quaestionum | F | `#140b0e` / `#c8a45a` |
@@ -305,7 +305,8 @@ Maths standard as on Level I: every frontispiece and sigil is computed
 (Fourier/Gibbs, Fano plane, natural deduction + Lean term, Irwin–Hall CLT,
 Lorenz RK4, Gompertz–Makeham, cobweb, GD vs heavy ball, square of opposition,
 Kepler's equation, CFG tree, forgetting curve; conformal maps, star polygons,
-ECA rules, densities, linear phase portraits, hypotrochoids, 2×2 best responses,
+ECA rules, densities, linear phase portraits, actuarial instruments (bond cash flows, CRR tree,
+Cramér–Lundberg surplus, run-off triangle, l(x)/d(x), Nelson–Siegel), 2×2 best responses,
 activations, logic diagrams, Lissajous, Catalan bracketings, small graphs).
 
 Level III (notes pages): reading typography in the discipline's palette; later.

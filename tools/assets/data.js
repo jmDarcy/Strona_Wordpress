@@ -93,8 +93,8 @@ const DISC = [
   subs: ['matematyka finansowa', 'instrumenty pochodne', 'ubezpieczenia na życie', 'ubezpieczenia majątkowe', 'teoria ryzyka i wypłacalność'],
   persp: ['def', 'proof', 'comp', 'emp'], strong: ['comp', 'emp'],
   alt: 'a Lexis diagram of cohorts thinning under improving mortality, guilloche rosettes and a discounted cash-flow ladder',
-  pal: { ground: '#120d0b', c1: '#6b1f2a', c1b: '#8e2c3a', c2: '#7a5230', c3: '#c9a24a', c4: '#8e2c3a', accent: '#c9a24a', accent2: '#c9a24a', ink: '#efe6cf', frame: '#b89b5e' },
-  sw: [['Ledger black', '#120d0b'], ['Oxblood', '#6b1f2a'], ['Sepia', '#7a5230'], ['Intaglio gold', '#c9a24a'], ['Bottle green', '#2f5d4a']],
+  pal: { ground: '#100b18', c1: '#3f2b66', c1b: '#6d4fb0', c2: '#9b86d0', c3: '#c9a9f0', c4: '#7d5bc4', accent: '#c9a9f0', accent2: '#c9a9f0', ink: '#eee6f5', frame: '#b89b5e' },
+  sw: [['Chancery night', '#100b18'], ['Royal purple', '#3f2b66'], ['Seal violet', '#6d4fb0'], ['Lavender ink', '#c9a9f0'], ['Old brass', '#d9c08e']],
   spec: {
     concept: '<b>Liber fati et pretii: the book of fate and price.</b> A banknote-engraved plate in which a life table becomes a landscape.',
     insp: 'Security printing (guilloché, microtext, intaglio) and Dutch ledgers; Edmond Halley’s 1693 life table, built from the burial records of Breslau, today’s Wrocław.',

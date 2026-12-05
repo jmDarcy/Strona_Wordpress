@@ -1,5 +1,17 @@
 # Changelog
 
+## v4.2 — 2026-12-05 · § III.1 in violet
+
+* Matematyka finansowa i aktuarialna gets its own palette, *Purpura
+  kancelaryjna*: lavender ink `#c9a9f0` on chancery night `#100b18` (royal
+  purple, seal violet, old brass). Its gold-on-brown was nearly the same as
+  Ekonomia's. Applied on both levels: plate art, frame, ring, initial, hover,
+  map medallion and relations, and the chapter page.
+* New subject graphics for the finance chapter (instead of guilloché
+  rosettes): bond cash flows, CRR binomial tree, a Cramér–Lundberg surplus
+  path, a run-off triangle, l(x) with d(x) (Gompertz–Makeham), a
+  Nelson–Siegel yield curve.
+
 ## v4.1 — 2026-12-05 · Level II after the first look
 
 * Running head without “Codex Illuminatus”: “Notatki · Liber … · …”.
