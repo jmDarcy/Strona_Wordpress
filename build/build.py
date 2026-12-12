@@ -243,6 +243,7 @@ def l3_block(d):
         f"  --l3-ink: {k['tusz']};",
         f"  --l3-ink2: {mix_hex(k['tusz'], t, .2)};",
         f"  --l3-rh: {css_str('Notatki · ' + d['nazwa'])};",
+        f"  --l3-exp: {css_str('◆   Explicit · ' + d['nazwa'] + '   ◆')};",
         "}",
     ])
 
