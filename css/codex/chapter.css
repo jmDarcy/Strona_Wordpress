@@ -1,12 +1,12 @@
 /* ===================================================================
-   POZIOM II · CAPITULUM — strony dyscyplin (/notatki/<dyscyplina>/)
+   POZIOM II · CAPITULUM — strony dyscyplin (/notatki/‹dyscyplina›/)
    Gramatyka wspólna dla dwunastu rozdziałów:
      nagłówek bieżący (tytuł strony Kubio, zmniejszony do paska)
      → INCIPIT (verso: frontispis · recto: głowa rozdziału + cytat)
      → TABULA RERUM (blok Przyciski: jeden przycisk = jeden temat)
      → EXPLICIT (powiązania z config/relations.json).
-   Strona rozpoznawana po linku kanonicznym kończącym się na /<slug>/
-   ({{L2}}), więc strony III poziomu (/notatki/<dyscyplina>/<temat>/) i
+   Strona rozpoznawana po linku kanonicznym kończącym się na /‹slug›/
+   ({{L2}}), więc strony III poziomu (/notatki/‹dyscyplina›/‹temat›/) i
    strona /notatki/ są poza zasięgiem. Tokeny każdej dyscypliny dopisuje
    build/build.py z config/disciplines.json (klucz poziom2).
    Treść w Kubio: (opcjonalnie) sekcja z blokiem Tekst — 1. akapit cytat,

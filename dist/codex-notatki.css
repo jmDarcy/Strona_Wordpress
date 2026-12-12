@@ -592,14 +592,14 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
 }
 
 /* ===================================================================
-   POZIOM II · CAPITULUM — strony dyscyplin (/notatki/<dyscyplina>/)
+   POZIOM II · CAPITULUM — strony dyscyplin (/notatki/‹dyscyplina›/)
    Gramatyka wspólna dla dwunastu rozdziałów:
      nagłówek bieżący (tytuł strony Kubio, zmniejszony do paska)
      → INCIPIT (verso: frontispis · recto: głowa rozdziału + cytat)
      → TABULA RERUM (blok Przyciski: jeden przycisk = jeden temat)
      → EXPLICIT (powiązania z config/relations.json).
-   Strona rozpoznawana po linku kanonicznym kończącym się na /<slug>/
-   (html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i]))), więc strony III poziomu (/notatki/<dyscyplina>/<temat>/) i
+   Strona rozpoznawana po linku kanonicznym kończącym się na /‹slug›/
+   (html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i]))), więc strony III poziomu (/notatki/‹dyscyplina›/‹temat›/) i
    strona /notatki/ są poza zasięgiem. Tokeny każdej dyscypliny dopisuje
    build/build.py z config/disciplines.json (klucz poziom2).
    Treść w Kubio: (opcjonalnie) sekcja z blokiem Tekst — 1. akapit cytat,

@@ -364,6 +364,10 @@ def build(base, inline, tag):
     left = re.findall(r"\{\{[A-Z_]+\}\}", css)
     if left:
         sys.exit(f"Nieuzupełnione znaczniki: {sorted(set(left))}")
+    # Kubio/WordPress odrzuca CSS, w którym coś wygląda na znacznik HTML („<słowo”)
+    tag = re.search(r"<\s*/?\s*[A-Za-z!]", css)
+    if tag:
+        sys.exit(f"Znak „<” wygląda na znacznik HTML (Kubio odrzuci plik): {css[tag.start():tag.start()+60]!r}")
     if css.count("{") != css.count("}"):
         sys.exit("Niezrównoważone nawiasy klamrowe — sprawdź źródła CSS.")
     return css
