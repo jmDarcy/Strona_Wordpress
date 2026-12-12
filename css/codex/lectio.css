@@ -93,12 +93,12 @@
   }
 
   /* ---------- kolumna z pudełkami: cała szerokość wiersza ---------- */
-  & .wp-block-kubio-column:has(> .wp-block-kubio-column__inner > {{L3_ALIGN}}) {
+  & .wp-block-kubio-column:has(> .wp-block-kubio-column__inner > .wp-block-kubio-column__align {{L3_MARK}}) {
     flex: 0 0 100% !important;
     width: 100% !important;
     max-width: 100% !important;
   }
-  & .wp-block-kubio-column__inner:has(> {{L3_ALIGN}}) {
+  & .wp-block-kubio-column__inner:has(> .wp-block-kubio-column__align {{L3_MARK}}) {
     padding: 0 16px !important;
     min-height: 0 !important;
   }

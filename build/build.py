@@ -79,10 +79,11 @@ L2_MODES = ("folia", "nurt", "rejestr")
 # ---- POZIOM III (Lectiones): strony końcowe -------------------------------
 # Rozpoznawane po treści, nie po adresie: kolumna, w której po linii (divider)
 # stoi blok Tekst. Takiego układu nie ma na stronach I i II poziomu.
-L3_ALIGN = ('.wp-block-kubio-column__align'
-            ':has(> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text)')
+# (:has() nie może stać wewnątrz innego :has(), stąd ścieżka bez zagnieżdżeń)
+L3_MARK = "> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text"
+L3_ALIGN = f".wp-block-kubio-column__align:has({L3_MARK})"
 L3_COL = f".wp-block-post-content {L3_ALIGN}"
-L3 = f"html:has({L3_COL})"
+L3 = f"html:has(.wp-block-post-content .wp-block-kubio-column__align {L3_MARK})"
 
 
 def l3_scope(slug: str) -> str:
@@ -349,7 +350,7 @@ def build(base, inline, tag):
     for m in L2_MODES:
         sel = [l2_scope(d["poziom2"]["slug"])[len("html"):] for d in discs if d.get("poziom2", {}).get("tryb") == m]
         css = css.replace("{{L2_MODE_" + m.upper() + "}}", "html:is(" + ", ".join(sel) + ")" if sel else "html:is(.brak-trybu)")
-    css = css.replace("{{L3_ALIGN}}", L3_ALIGN).replace("{{L3_COL}}", L3_COL).replace("{{L3}}", L3)
+    css = css.replace("{{L3_MARK}}", L3_MARK).replace("{{L3_ALIGN}}", L3_ALIGN).replace("{{L3_COL}}", L3_COL).replace("{{L3}}", L3)
     css = css.replace("{{L2_ITEM}}", L2_ITEM).replace("{{L2_GROUP}}", L2_GROUP)
     css = css.replace("{{L2_BACK_PATH}}", L2_BACK_PATH).replace("{{L2_PATH}}", L2_PATH)
     css = css.replace("{{SCOPE}}", SCOPE).replace("{{BODY}}", BODY).replace("{{GROUP_PATH}}", GROUP_PATH).replace("{{GROUP}}", GROUP)
