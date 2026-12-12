@@ -76,6 +76,19 @@ L2_BACK_PATH = f'.wp-block-kubio-button__outer > {L2_BACK}'
 L2_ITEM = "{{L2_GROUP}} > .wp-block-kubio-button__outer"
 L2_MODES = ("folia", "nurt", "rejestr")
 
+# ---- POZIOM III (Lectiones): strony końcowe -------------------------------
+# Rozpoznawane po treści, nie po adresie: kolumna, w której po linii (divider)
+# stoi blok Tekst. Takiego układu nie ma na stronach I i II poziomu.
+L3_ALIGN = ('.wp-block-kubio-column__align'
+            ':has(> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text)')
+L3_COL = f".wp-block-post-content {L3_ALIGN}"
+L3 = f"html:has({L3_COL})"
+
+
+def l3_scope(slug: str) -> str:
+    """Strona pod rozdziałem: adres zawiera /<slug>/, ale się na nim nie kończy."""
+    return f'html:has(link[rel="canonical"][href*="/{slug}/" i]:not([href$="/{slug}/" i]))'
+
 SOURCES = [
     "css/codex/tokens.css",
     "css/pages/notes-index.css",
@@ -83,6 +96,7 @@ SOURCES = [
     "css/pages/map.css",
     "css/pages/notes-colophon.css",
     "css/codex/chapter.css",
+    "css/codex/lectio.css",
 ]
 
 
@@ -218,6 +232,20 @@ def l2_block(d, discs, rels, books, base, inline):
     return "\n".join(lines)
 
 
+def l3_block(d):
+    k, t = d["kolory"], d["kolory"]["tlo"]
+    return "\n".join([
+        f"{l3_scope(d['poziom2']['slug'])} {{",
+        f"  --l3-tlo: {t};",
+        f"  --l3-karta: {mix_hex(t, '#ffffff', .035)};",
+        f"  --l3-a: {k['akcent']};",
+        f"  --l3-ink: {k['tusz']};",
+        f"  --l3-ink2: {mix_hex(k['tusz'], t, .2)};",
+        f"  --l3-rh: {css_str('Notatki · ' + d['nazwa'])};",
+        "}",
+    ])
+
+
 def l2_common(cfg, subj, base, inline):
     out = ["/* ===== poziom II: rubryki tematów (config/disciplines.json → rubryki) ===== */",
            "{{L2}} {{BODY}} {{L2_GROUP}} {"]
@@ -302,6 +330,10 @@ def build(base, inline, tag):
         if d.get("poziom2"):
             parts.append(l2_block(d, discs, rels, books, base, inline))
     parts.append(l2_common(cfg, subj, base, inline))
+    parts.append("/* ===== poziom III: barwy z rozdziału nadrzędnego ===== */")
+    for d in discs:
+        if d.get("poziom2"):
+            parts.append(l3_block(d))
     parts.append("/* CODEX-NOTATKI:END */\n")
 
     css = "\n\n".join(parts)
@@ -317,6 +349,7 @@ def build(base, inline, tag):
     for m in L2_MODES:
         sel = [l2_scope(d["poziom2"]["slug"])[len("html"):] for d in discs if d.get("poziom2", {}).get("tryb") == m]
         css = css.replace("{{L2_MODE_" + m.upper() + "}}", "html:is(" + ", ".join(sel) + ")" if sel else "html:is(.brak-trybu)")
+    css = css.replace("{{L3_ALIGN}}", L3_ALIGN).replace("{{L3_COL}}", L3_COL).replace("{{L3}}", L3)
     css = css.replace("{{L2_ITEM}}", L2_ITEM).replace("{{L2_GROUP}}", L2_GROUP)
     css = css.replace("{{L2_BACK_PATH}}", L2_BACK_PATH).replace("{{L2_PATH}}", L2_PATH)
     css = css.replace("{{SCOPE}}", SCOPE).replace("{{BODY}}", BODY).replace("{{GROUP_PATH}}", GROUP_PATH).replace("{{GROUP}}", GROUP)

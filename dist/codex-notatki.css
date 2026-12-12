@@ -1,7 +1,7 @@
 /* =====================================================================
    CODEX ILLUMINATUS · strona Notatki — plik wygenerowany, nie edytuj.
    Źródło: github.com/jmDarcy/Strona_Wordpress · wersja zasobów: 1135de7870ca98b560f10e91ee695af8d49cc495
-   Zbudowano: 2026-12-05 przez build/build.py
+   Zbudowano: 2026-12-12 przez build/build.py
    Wklej W CAŁOŚCI na KOŃCU globalnego CSS (Kubio → Ogólne ustawienia → CSS).
    Usunięcie tego bloku przywraca poprzedni wygląd strony.
    ===================================================================== */
@@ -1223,6 +1223,338 @@ html:is(:has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canon
   }
 }
 
+/* ===================================================================
+   POZIOM III · LECTIONES — strony końcowe (kurs, temat, zbiór materiałów)
+   Właściciel buduje stronę w JEDNEJ kolumnie Kubio, tak jak dotąd:
+     Linia (divider)  → początek pudełka
+     Tekst            → tytuł pudełka (pierwszy blok Tekst po linii)
+     Linki            → materiały; rodzaj z końcówki adresu:
+                        #wyklad · #lista · #lista-rozw · #test · #test-rozw,
+                        ankiweb.net → Anki, github.io → eksploracja,
+                        inny .pdf → „Folium · PDF”;
+                        sam znacznik (#test-rozw) lub pusty adres → „wkrótce”
+     kolejny Tekst    → glossa (ciekawostka) na dole pudełka
+     Linia            → koniec pudełka i początek następnego.
+   CSS rysuje ramę na całej kolumnie, a każda linia wycina w niej pas tła
+   strony: z jednej kolumny powstają osobne pudełka, bez przestawiania bloków.
+   Strona rozpoznawana po TREŚCI (html:has(.wp-block-post-content .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text)): linia, po której stoi blok Tekst),
+   barwy z rozdziału nadrzędnego po adresie (tokeny z build/build.py).
+   =================================================================== */
+
+/* domyślne barwy: :where() = zerowa specyficzność, więc barwy rozdziału wygrywają */
+:where(html:has(.wp-block-post-content .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text))) {
+  --l3-tlo: #0e0f12;
+  --l3-karta: #15171b;
+  --l3-a: #d9c08e;
+  --l3-ink: #ece6da;
+  --l3-ink2: #c4bfb4;
+  --l3-mos: #b89b5e;
+  --l3-mos-j: #d9c08e;
+  --l3-szary: #8f887c;
+  --l3-rub: #e07a5f;
+  --l3-rh: "Notatki";
+  --l3-pad: 26px;
+  --l3-tytul: "Cinzel", Georgia, serif;
+  --l3-tekst: "Cormorant Garamond", Georgia, serif;
+  --l3-g-wyklad: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M10 5c-2-1.5-5-1.8-7-1v12c2-.8 5-.5 7 1 2-1.5 5-1.8 7-1V4c-2-.8-5-.5-7 1zM10 5v12'/%3E%3C/svg%3E");
+  --l3-g-lista: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M17 3C11 4 7 9 5 16M17 3c-1 5-4 9-10 10M5 16l-2 2'/%3E%3C/svg%3E");
+  --l3-g-test: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.3'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Ccircle cx='10' cy='10' r='4.6' stroke-dasharray='1.4 1.4'/%3E%3Cpath d='M8 10l1.5 1.5L12.5 8.3'/%3E%3C/svg%3E");
+  --l3-g-klucz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.3'%3E%3Ccircle cx='6.5' cy='10' r='3.5'/%3E%3Cpath d='M10 10h7.5M14.5 10v3M17.5 10v2'/%3E%3C/svg%3E");
+  --l3-g-anki: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.3'%3E%3Crect x='3' y='6' width='10' height='11' rx='1'/%3E%3Cpath d='M6.5 6V3.5h10.5V14H13'/%3E%3C/svg%3E");
+  --l3-g-machina: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.3'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Cpath d='M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3M5.2 5.2l9.6 9.6'/%3E%3C/svg%3E");
+  --l3-g-folium: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M5 2.5h7l3.5 3.5v11.5H5zM12 2.5V6h3.5M7.5 10h5M7.5 13h5'/%3E%3C/svg%3E");
+}
+
+html:has(.wp-block-post-content .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text)) body:not(#_):not(#_) {
+
+  /* ---------- tło strony w barwie rozdziału ---------- */
+  & .wp-site-blocks { background: var(--l3-tlo) !important; }
+  & .wp-block-post-content :is(.wp-block-kubio-section__outer, .wp-block-kubio-column__inner) {
+    background: transparent !important;
+  }
+  & .wp-block-post-content .wp-block-kubio-section__outer > .background-wrapper { display: none !important; }
+
+  /* ---------- tytuł strony (hero Kubio): napis Cinzel + belka nad nim ---------- */
+  & .wp-block-kubio-hero__outer {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 64px 0 8px !important;
+    background: none !important;
+  }
+  & .wp-block-kubio-hero__outer > .background-wrapper { display: none !important; }
+  & .wp-block-kubio-hero__inner,
+  & .wp-block-kubio-hero__inner :is(.wp-block-kubio-row__inner, .wp-block-kubio-column__inner) {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  & h1.wp-block-kubio-page-title__container {
+    max-width: 1040px !important;
+    margin: 0 auto !important;
+    padding: 0 16px !important;
+    text-align: center !important;
+    font: 600 clamp(32px, 4.2vw, 54px)/1.1 var(--l3-tytul) !important;
+    letter-spacing: .05em !important;
+    text-transform: none !important;
+    color: var(--l3-ink) !important;
+    text-shadow: none !important;
+    animation: none !important;
+  }
+  & h1.wp-block-kubio-page-title__container::before {
+    content: var(--l3-rh);
+    content: var(--l3-rh) / "";
+    display: block;
+    margin-bottom: 18px;
+    font: 600 12px/1.5 var(--l3-tytul);
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--l3-a);
+  }
+  & h1.wp-block-kubio-page-title__container::after {
+    content: "";
+    display: block;
+    width: 140px;
+    margin: 26px auto 0;
+    border-top: 3px double var(--l3-mos);
+  }
+
+  /* ---------- kolumna z pudełkami: cała szerokość wiersza ---------- */
+  & .wp-block-kubio-column:has(> .wp-block-kubio-column__inner > .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text)) {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  & .wp-block-kubio-column__inner:has(> .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text)) {
+    padding: 0 16px !important;
+    min-height: 0 !important;
+  }
+
+  /* ---------- rama: kolumna jako jeden arkusz, linie tną go na pudełka ---------- */
+  & .wp-block-post-content .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text) {
+    counter-reset: l3-box;
+    box-sizing: border-box;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+    width: 100%;
+    max-width: 1040px;
+    margin: 40px auto 80px !important;
+    padding: 0 var(--l3-pad) 22px !important;
+    background: var(--l3-karta);
+    border: 1px solid var(--l3-mos);
+    outline: 1px solid color-mix(in srgb, var(--l3-mos) 22%, transparent);
+    outline-offset: -6px;
+    text-align: left;
+
+    & > * { margin: 0 !important; min-width: 0; }
+
+    /* linia = cięcie: pas tła strony z mosiężnymi krawędziami pudełek */
+    & > .wp-block-kubio-divider__outer {
+      grid-column: 1 / -1;
+      position: relative;
+      z-index: 1;
+      height: 30px;
+      margin: 16px calc(-1 * var(--l3-pad) - 1px) 0 !important;
+      padding: 0 !important;
+      background: var(--l3-tlo);
+      border-block: 1px solid var(--l3-mos);
+      & * { display: none !important; }
+    }
+    & > .wp-block-kubio-divider__outer:first-child,
+    & > .wp-block-kubio-divider__outer:last-child,
+    & > .wp-block-kubio-divider__outer + .wp-block-kubio-divider__outer { display: none !important; }
+
+    /* tytuł pudełka: pierwszy Tekst po linii (lub pierwszy blok kolumny) */
+    & > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-text__text, .wp-block-kubio-text__text:first-child) {
+      counter-increment: l3-box;
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      align-items: center;
+      margin: 22px 0 8px !important;
+      font: 600 24px/1.15 var(--l3-tekst) !important;
+      font-style: normal !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      text-align: left !important;
+      color: var(--l3-ink) !important;
+    }
+    & > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-text__text, .wp-block-kubio-text__text:first-child)::before {
+      content: counter(l3-box, upper-roman);
+      grid-row: 1 / span 2;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 16px;
+      padding: 4px 0;
+      border-right: 1px solid color-mix(in srgb, var(--l3-mos) 70%, transparent);
+      font: 600 26px/1 var(--l3-tytul);
+      color: var(--l3-a);
+    }
+    & > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-text__text, .wp-block-kubio-text__text:first-child):has(+ .wp-block-kubio-linkgroup__outer a[href*="#wyklad" i]) {
+      grid-template-rows: auto auto;
+    }
+    & > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-text__text, .wp-block-kubio-text__text:first-child):has(+ .wp-block-kubio-linkgroup__outer a[href*="#wyklad" i])::after {
+      content: "Lectio";
+      grid-row: 1;
+      grid-column: 2;
+      margin-bottom: 4px;
+      font: 600 9.5px/1.2 var(--l3-tytul);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--l3-mos);
+    }
+    & > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-text__text, .wp-block-kubio-text__text:first-child):has(+ .wp-block-kubio-linkgroup__outer a[href*="#wyklad" i])::before { grid-row: 1 / span 2; }
+
+    /* glossa: każdy dalszy Tekst w pudełku */
+    & > .wp-block-kubio-text__text:not(:first-child):not(.wp-block-kubio-divider__outer + *) {
+      grid-column: 1 / -1;
+      margin-top: 8px !important;
+      padding-top: 12px !important;
+      border-top: 1px dotted color-mix(in srgb, var(--l3-mos) 70%, transparent);
+      font: italic 400 17px/1.4 var(--l3-tekst) !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      text-align: left !important;
+      color: var(--l3-ink2) !important;
+    }
+    & > .wp-block-kubio-text__text:not(:first-child):not(.wp-block-kubio-divider__outer + *)::before {
+      content: "¶ Glossa";
+      display: block;
+      margin-bottom: 6px;
+      font: normal 600 9.5px/1.2 var(--l3-tytul);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--l3-rub);
+    }
+
+    /* ---------- materiały ---------- */
+    & > .wp-block-kubio-linkgroup__outer {
+      grid-column: auto;
+      padding: 0 !important;
+      & .wp-block-kubio-linkgroup__spacing { display: block !important; padding: 0 !important; margin: 0 !important; }
+      & .wp-block-kubio-link__outer { display: block !important; width: 100% !important; margin: 0 !important; }
+    }
+    & > .wp-block-kubio-linkgroup__outer:has(a[href*="#wyklad" i]) { grid-column: 1 / -1; }
+    & > .wp-block-kubio-linkgroup__outer:has(a:is([href$="#lista" i], [href$="#test" i])) { grid-column: 1; }
+    & > .wp-block-kubio-linkgroup__outer:has(a[href$="-rozw" i]) { grid-column: 2; }
+
+    & .wp-block-kubio-link__link {
+      --l3-g: var(--l3-g-folium);
+      --l3-cap: "Materiał";
+      box-sizing: border-box;
+      display: flex !important;
+      align-items: center !important;
+      gap: 11px !important;
+      width: 100% !important;
+      height: 100%;
+      min-height: 48px;
+      padding: 7px 12px !important;
+      border: 1px solid color-mix(in srgb, var(--l3-a) 42%, transparent) !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--l3-ink) !important;
+      text-decoration: none !important;
+      text-align: left !important;
+      font: 500 17px/1.15 var(--l3-tekst) !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      transition: border-color .2s, background-color .2s;
+    }
+    & .wp-block-kubio-link__link::before {
+      content: "";
+      flex: none;
+      width: 20px;
+      height: 20px;
+      background: var(--l3-mos);
+      -webkit-mask: var(--l3-g) center / contain no-repeat;
+      mask: var(--l3-g) center / contain no-repeat;
+    }
+    & .wp-block-kubio-link__link::after { content: none !important; }
+    & .wp-block-kubio-link__icon { display: none !important; }
+    & .wp-block-kubio-link__text {
+      display: block !important;
+      min-width: 0;
+      padding: 0 !important;
+      background: none !important;
+      font: inherit !important;
+      color: inherit !important;
+    }
+    & .wp-block-kubio-link__text::before {
+      content: var(--l3-cap);
+      display: block;
+      margin-bottom: 3px;
+      font: 600 9.5px/1.2 var(--l3-tytul);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--l3-mos);
+    }
+
+    /* rodzaje (kolejność ma znaczenie: późniejsze reguły wygrywają) */
+    & .wp-block-kubio-link__link[href*=".pdf" i] { --l3-cap: "Folium · PDF"; }
+    & .wp-block-kubio-link__link[href*="ankiweb.net" i] { --l3-g: var(--l3-g-anki); --l3-cap: "Memoria · Anki"; }
+    & .wp-block-kubio-link__link[href*="github.io" i] { --l3-g: var(--l3-g-machina); --l3-cap: "Machina · eksploracja"; }
+    & .wp-block-kubio-link__link[href*="#wyklad" i] {
+      --l3-g: var(--l3-g-wyklad);
+      --l3-cap: "Lectio · notatki z wykładu";
+      min-height: 54px;
+      background: color-mix(in srgb, var(--l3-a) 8%, transparent) !important;
+      border-color: color-mix(in srgb, var(--l3-a) 65%, transparent) !important;
+    }
+    & .wp-block-kubio-link__link[href$="#lista" i] { --l3-g: var(--l3-g-lista); --l3-cap: "Exercitia · lista zadań"; }
+    & .wp-block-kubio-link__link[href$="#test" i] { --l3-g: var(--l3-g-test); --l3-cap: "Examen · test"; }
+    & .wp-block-kubio-link__link[href$="-rozw" i] {
+      --l3-g: var(--l3-g-klucz);
+      --l3-cap: "Clavis · rozwiązania";
+      border-style: dashed !important;
+      border-left-style: none !important;
+      color: color-mix(in srgb, var(--l3-ink) 85%, var(--l3-tlo)) !important;
+    }
+    /* sam znacznik, pusty adres albo brak adresu = „wkrótce” */
+    & .wp-block-kubio-link__link:is(:not([href]), [href=""], [href^="#"]) {
+      --l3-cap: "wkrótce";
+      border-style: dotted !important;
+      border-color: color-mix(in srgb, var(--l3-szary) 70%, transparent) !important;
+      background: transparent !important;
+      color: #9b958a !important;
+      cursor: default;
+      pointer-events: none;
+      &::before { background: var(--l3-szary); }
+      & .wp-block-kubio-link__text::before { color: var(--l3-szary); }
+    }
+    & .wp-block-kubio-link__link[href$="-rozw" i]:is([href^="#"]) { border-left-style: none !important; }
+
+    & .wp-block-kubio-link__link:not([href^="#"]):is(:hover, :focus-visible) {
+      border-color: var(--l3-a) !important;
+      background: color-mix(in srgb, var(--l3-a) 12%, transparent) !important;
+      color: #fff !important;
+    }
+    & .wp-block-kubio-link__link:focus-visible { outline: 2px solid var(--l3-a); outline-offset: 2px; }
+  }
+
+  /* ---------- telefon: jedna kolumna, klucze pod zadaniami ---------- */
+  @media (max-width: 700px) {
+    & .wp-block-post-content .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text) {
+      --l3-pad: 14px;
+      grid-template-columns: minmax(0, 1fr);
+      margin: 24px auto 56px !important;
+      & > .wp-block-kubio-linkgroup__outer { grid-column: 1 / -1 !important; }
+      & .wp-block-kubio-link__link[href$="-rozw" i] { border-left-style: dashed !important; margin-left: 18px; width: calc(100% - 18px) !important; }
+      & > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-text__text, .wp-block-kubio-text__text:first-child) {
+        grid-template-columns: 50px minmax(0, 1fr);
+        font-size: 21px !important;
+      }
+    }
+    & .wp-block-kubio-hero__outer { padding-top: 40px !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & .wp-block-post-content .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text) .wp-block-kubio-link__link { transition: none !important; }
+  }
+}
+
 /* ===== tokeny dyscyplin (z config/disciplines.json) ===== */
 
 /* § I.1 · Analiza */
@@ -1842,6 +2174,116 @@ html:has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i]) body:not(#_):not(
 html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i])) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
   & > .wp-block-kubio-button__outer:has(> a[href$="#kurs-uw" i]) { --l2-rub: "Kurs · Uniwersytet Warszawski"; }
   & > .wp-block-kubio-button__outer:has(> a[href$="#kurs-sgh" i]) { --l2-rub: "Kurs · Warsaw School of Economics"; }
+}
+
+/* ===== poziom III: barwy z rozdziału nadrzędnego ===== */
+
+html:has(link[rel="canonical"][href*="/analiza/" i]:not([href$="/analiza/" i])) {
+  --l3-tlo: #0c0f1a;
+  --l3-karta: #151722;
+  --l3-a: #d9b25f;
+  --l3-ink: #ece3cf;
+  --l3-ink2: #bfb9ab;
+  --l3-rh: "Notatki · Analiza";
+}
+
+html:has(link[rel="canonical"][href*="/algebra-i-geometria/" i]:not([href$="/algebra-i-geometria/" i])) {
+  --l3-tlo: #0b1412;
+  --l3-karta: #141c1a;
+  --l3-a: #d9b25f;
+  --l3-ink: #e9e2cf;
+  --l3-ink2: #bdb9a9;
+  --l3-rh: "Notatki · Algebra i geometria";
+}
+
+html:has(link[rel="canonical"][href*="/informatyka-i-logika/" i]:not([href$="/informatyka-i-logika/" i])) {
+  --l3-tlo: #101113;
+  --l3-karta: #18191b;
+  --l3-a: #e0624a;
+  --l3-ink: #e8e0cc;
+  --l3-ink2: #bdb7a7;
+  --l3-rh: "Notatki · Informatyka i logika";
+}
+
+html:has(link[rel="canonical"][href*="/probabilistyka-i-statystyka/" i]:not([href$="/probabilistyka-i-statystyka/" i])) {
+  --l3-tlo: #0d0e1a;
+  --l3-karta: #151622;
+  --l3-a: #cfd4dc;
+  --l3-ink: #e7e9ee;
+  --l3-ink2: #bbbdc4;
+  --l3-rh: "Notatki · Probabilistyka i statystyka";
+}
+
+html:has(link[rel="canonical"][href*="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]:not([href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i])) {
+  --l3-tlo: #0a1218;
+  --l3-karta: #131a20;
+  --l3-a: #e3d7b8;
+  --l3-ink: #e3d7b8;
+  --l3-ink2: #b8b098;
+  --l3-rh: "Notatki · Równania różniczkowe i układy dynamiczne";
+}
+
+html:has(link[rel="canonical"][href*="/matematyka-finansowa-i-aktuarialna/" i]:not([href$="/matematyka-finansowa-i-aktuarialna/" i])) {
+  --l3-tlo: #100b18;
+  --l3-karta: #181420;
+  --l3-a: #c9a9f0;
+  --l3-ink: #eee6f5;
+  --l3-ink2: #c2bac9;
+  --l3-rh: "Notatki · Matematyka finansowa i aktuarialna";
+}
+
+html:has(link[rel="canonical"][href*="/ekonomia-i-ekonometria/" i]:not([href$="/ekonomia-i-ekonometria/" i])) {
+  --l3-tlo: #12100c;
+  --l3-karta: #1a1815;
+  --l3-a: #d39a3a;
+  --l3-ink: #ece3cf;
+  --l3-ink2: #c0b9a8;
+  --l3-rh: "Notatki · Ekonomia i ekonometria";
+}
+
+html:has(link[rel="canonical"][href*="/machine-learning-i-data-science/" i]:not([href$="/machine-learning-i-data-science/" i])) {
+  --l3-tlo: #0b0d10;
+  --l3-karta: #141518;
+  --l3-a: #4fe3a0;
+  --l3-ink: #dfe9f1;
+  --l3-ink2: #b5bdc4;
+  --l3-rh: "Notatki · Machine Learning i Data Science";
+}
+
+html:has(link[rel="canonical"][href*="/filozofia/" i]:not([href$="/filozofia/" i])) {
+  --l3-tlo: #140b0e;
+  --l3-karta: #1c1416;
+  --l3-a: #c8a45a;
+  --l3-ink: #efe9df;
+  --l3-ink2: #c3bdb5;
+  --l3-rh: "Notatki · Filozofia";
+}
+
+html:has(link[rel="canonical"][href*="/fizyka-i-nauki-przyrodnicze/" i]:not([href$="/fizyka-i-nauki-przyrodnicze/" i])) {
+  --l3-tlo: #070d16;
+  --l3-karta: #10151e;
+  --l3-a: #8fd3ff;
+  --l3-ink: #e8f1f8;
+  --l3-ink2: #bbc3cb;
+  --l3-rh: "Notatki · Fizyka i nauki przyrodnicze";
+}
+
+html:has(link[rel="canonical"][href*="/lingwistyka-i-modele-jezykowe/" i]:not([href$="/lingwistyka-i-modele-jezykowe/" i])) {
+  --l3-tlo: #15120f;
+  --l3-karta: #1d1a17;
+  --l3-a: #e2a93b;
+  --l3-ink: #efe4cc;
+  --l3-ink2: #c3baa6;
+  --l3-rh: "Notatki · Lingwistyka i modele językowe";
+}
+
+html:has(link[rel="canonical"][href*="/nauki-o-czlowieku/" i]:not([href$="/nauki-o-czlowieku/" i])) {
+  --l3-tlo: #150e14;
+  --l3-karta: #1d161c;
+  --l3-a: #e8a0b8;
+  --l3-ink: #f3e9ec;
+  --l3-ink2: #c7bdc1;
+  --l3-rh: "Notatki · Nauki o człowieku";
 }
 
 /* CODEX-NOTATKI:END */
