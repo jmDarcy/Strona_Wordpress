@@ -75,7 +75,7 @@ clear its cache once.
    simply use the commit hash.
 3. `python3 build/build.py --ref <tag-or-hash>`.
 4. Check that an image opens, e.g.
-   `https://cdn.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@<ref>/assets/notatki/map/base.svg`.
+   `https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@<ref>/assets/notatki/map/base.svg`.
 5. Paste `dist/codex-notatki.css` at the very end of the global CSS.
 
 ## Updating later

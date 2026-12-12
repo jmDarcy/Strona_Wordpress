@@ -383,7 +383,7 @@ def main():
     ap.add_argument("--out", default="dist/codex-notatki.css")
     a = ap.parse_args()
 
-    base = a.assets or f"https://cdn.jsdelivr.net/gh/{REPO}@{a.tag}/assets/notatki/"
+    base = a.assets or f"https://fastly.jsdelivr.net/gh/{REPO}@{a.tag}/assets/notatki/"
     if not base.endswith("/"):
         base += "/"
     css = build(base, a.inline, a.tag)

@@ -148,8 +148,16 @@
       letter-spacing: 0 !important;
       text-transform: none !important;
       color: var(--l3-ink) !important;
-      &::before { content: "\201E" !important; font-style: normal !important; font-weight: 600 !important; color: var(--l3-mos) !important; }
-      &::after { content: "\201D" !important; font-style: normal !important; font-weight: 600 !important; color: var(--l3-mos) !important; }
+      &::before, &::after {
+        display: inline !important;
+        font: normal 600 1em/1 var(--l3-tekst) !important;
+        vertical-align: baseline !important;
+        color: var(--l3-mos) !important;
+        opacity: 1 !important;
+        z-index: auto !important;
+      }
+      &::before { content: "\201E" !important; margin-right: .08em; }
+      &::after { content: "\201D" !important; margin-left: .04em; }
     }
     /* autor */
     & > .wp-block-kubio-text__text:last-child:not(:first-child) {
