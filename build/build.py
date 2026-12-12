@@ -83,7 +83,10 @@ L2_MODES = ("folia", "nurt", "rejestr")
 L3_MARK = "> .wp-block-kubio-divider__outer + .wp-block-kubio-text__text"
 L3_ALIGN = f".wp-block-kubio-column__align:has({L3_MARK})"
 L3_COL = f".wp-block-post-content {L3_ALIGN}"
-L3 = f"html:has(.wp-block-post-content .wp-block-kubio-column__align {L3_MARK})"
+# Tylko strony pod /notatki/ (i nie sam spis /notatki/): ten sam układ bloków
+# (linia + Tekst) występuje też np. na stronach Research i Academic projects.
+L3_URL = 'link[rel="canonical"][href*="/notatki/" i]:not([href$="/notatki/" i])'
+L3 = f"html:has({L3_URL}):has(.wp-block-post-content .wp-block-kubio-column__align {L3_MARK})"
 
 
 def l3_scope(slug: str) -> str:

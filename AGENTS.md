@@ -326,8 +326,9 @@ The owner builds them in ONE Kubio column, as before; no HTML column (the old
   `#lista`/`#test` (left) + `#lista-rozw`/`#test-rozw` (right, joined “Clavis”),
   `ankiweb.net` → Memoria, `github.io` → Machina, other `.pdf` → “Folium · PDF”.
   Marker only (`#test-rozw`), empty or missing address → “wkrótce”. Icons off.
-* Scope by content (`{{L3}}`: a divider followed by a Text block in the post
-  content), colours by address: under `/<discipline-slug>/…` the page takes that
+* Scope by address AND content (`{{L3}}`: canonical under `/notatki/` — but not `/notatki/` itself —
+  and a divider followed by a Text block in the post content; Research and Academic projects
+  have the same block pattern and must stay untouched), colours by address: under `/<discipline-slug>/…` the page takes that
   chapter's ground/accent/ink (`l3_block` in `build/build.py`); defaults via `:where()`.
 * `:has()` cannot be nested in `:has()` — keep `{{L3_MARK}}` flat.
 * **Incipit** (the Kubio section above the boxes, no divider): roles by position —
