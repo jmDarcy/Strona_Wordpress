@@ -358,7 +358,7 @@
       },
       "poziom2": {
         "slug": "rownania-rozniczkowe-i-uklady-dynamiczne",
-        "tryb": "nurt",
+        "tryb": "folia",
         "obramowanie": "solid",
         "ornament": null,
         "podpis": "Atraktor Lorenza w rzucie na płaszczyznę (x, z); punkty równowagi C₊ i C₋ są niestabilne.",
@@ -730,7 +730,7 @@
       },
       "poziom2": {
         "slug": "fizyka-i-nauki-przyrodnicze",
-        "tryb": "nurt",
+        "tryb": "folia",
         "obramowanie": "solid",
         "ornament": null,
         "podpis": "II prawo Keplera: promień wodzący zakreśla równe pola w równych odstępach czasu (e = 0,6; dwanaście odstępów).",
