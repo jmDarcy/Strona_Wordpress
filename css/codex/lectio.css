@@ -213,7 +213,8 @@
     }
     & > .wp-block-kubio-linkgroup__outer:has(a[href*="#wyklad" i]) { grid-column: 1 / -1; }
     & > .wp-block-kubio-linkgroup__outer:has(a:is([href$="#lista" i], [href$="#test" i])) { grid-column: 1; }
-    & > .wp-block-kubio-linkgroup__outer:has(a[href$="-rozw" i]) { grid-column: 2; }
+    /* klucz dosuwa się do swojego zadania: para wygląda jak jedna listwa */
+    & > .wp-block-kubio-linkgroup__outer:has(a[href$="-rozw" i]) { grid-column: 2; margin-left: -8px !important; }
 
     & .wp-block-kubio-link__link {
       --l3-g: var(--l3-g-folium);
@@ -221,6 +222,7 @@
       box-sizing: border-box;
       display: flex !important;
       align-items: center !important;
+      justify-content: flex-start !important;
       gap: 11px !important;
       width: 100% !important;
       height: 100%;
@@ -251,6 +253,7 @@
     & .wp-block-kubio-link__icon { display: none !important; }
     & .wp-block-kubio-link__text {
       display: block !important;
+      text-align: left !important;
       min-width: 0;
       padding: 0 !important;
       background: none !important;
@@ -315,7 +318,7 @@
       --l3-pad: 14px;
       grid-template-columns: minmax(0, 1fr);
       margin: 24px auto 56px !important;
-      & > .wp-block-kubio-linkgroup__outer { grid-column: 1 / -1 !important; }
+      & > .wp-block-kubio-linkgroup__outer { grid-column: 1 / -1 !important; margin-left: 0 !important; }
       & .wp-block-kubio-link__link[href$="-rozw" i] { border-left-style: dashed !important; margin-left: 18px; width: calc(100% - 18px) !important; }
       & > :is(.wp-block-kubio-divider__outer + .wp-block-kubio-text__text, .wp-block-kubio-text__text:first-child) {
         grid-template-columns: 50px minmax(0, 1fr);
