@@ -1670,7 +1670,7 @@ html:has(.wp-block-post-content .wp-block-kubio-column__align > .wp-block-kubio-
       margin-top: 24px;
       background-image: var(--l3-legend-n);
     }
-    & .wp-block-kubio-column__inner:has(> .wp-block-kubio-column__align > .wp-block-kubio-divider__outer + .wp-block-kubio-text__text)::after { margin: -24px auto 56px; }
+    & .wp-block-kubio-column__inner:has(> .wp-block-kubio-column__align > .wp-block-kubio-divider__outer + .wp-block-kubio-text__text)::after { margin: -24px auto 56px; font-size: 10.5px; letter-spacing: .14em; }
   }
 
   @media (prefers-reduced-motion: reduce) {

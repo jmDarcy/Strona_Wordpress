@@ -330,6 +330,15 @@ The owner builds them in ONE Kubio column, as before; no HTML column (the old
   content), colours by address: under `/<discipline-slug>/…` the page takes that
   chapter's ground/accent/ink (`l3_block` in `build/build.py`); defaults via `:where()`.
 * `:has()` cannot be nested in `:has()` — keep `{{L3_MARK}}` flat.
+* **Incipit** (the Kubio section above the boxes, no divider): roles by position —
+  3 Text blocks = Latin line (then a ◆ rule) · quote (brass „ ”) · author; 2 = quote · author.
+  Overrides the legacy quote style. **Legend** = `assets/notatki/l3/legend*.svg`
+  (`tools/assets/legend.js`, outlined text) above the sheet; **explicit** below it:
+  “◆ Explicit · ‹discipline› ◆” (`--l3-exp`, from config). The page's own title is
+  not readable from CSS.
+* Assets are served from **fastly.jsdelivr.net** (cdn.jsdelivr.net failed outright on
+  the owner's network on 12 Dec 2026). Pages must be children of their discipline page
+  for the colours (`/notatki/‹discipline›/‹page›/`).
 
 ## 11. Don'ts
 
