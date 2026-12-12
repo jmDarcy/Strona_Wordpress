@@ -309,7 +309,27 @@ ECA rules, densities, linear phase portraits, actuarial instruments (bond cash f
 Cramér–Lundberg surplus, run-off triangle, l(x)/d(x), Nelson–Siegel), 2×2 best responses,
 activations, logic diagrams, Lissajous, Catalan bracketings, small graphs).
 
-Level III (notes pages): reading typography in the discipline's palette; later.
+## 10b. Level III — Lectiones (in test, Dec 2026)
+
+Final pages (a course, a topic, or a chronological collection of materials).
+The owner builds them in ONE Kubio column, as before; no HTML column (the old
+“Marginalia arcana” were dropped by the owner). CSS (`css/codex/lectio.css`):
+
+* **Divider = cut.** The column gets one brass frame; each divider paints a strip
+  of page ground across it, so the column reads as separate boxes. First/last/double
+  dividers are hidden. Never ask the owner for one Kubio column per box.
+* **First Text block after a divider = box title**, numbered I, II, … by a counter;
+  caption “Lectio” only when the next block is a `#wyklad` link.
+  **Any other Text block in the box = gloss** (“¶ Glossa”, italic) — not detected
+  by italics, which Kubio stores as a class, not `<em>`.
+* **Links: type from the end of the address** — `#wyklad` (full width),
+  `#lista`/`#test` (left) + `#lista-rozw`/`#test-rozw` (right, joined “Clavis”),
+  `ankiweb.net` → Memoria, `github.io` → Machina, other `.pdf` → “Folium · PDF”.
+  Marker only (`#test-rozw`), empty or missing address → “wkrótce”. Icons off.
+* Scope by content (`{{L3}}`: a divider followed by a Text block in the post
+  content), colours by address: under `/<discipline-slug>/…` the page takes that
+  chapter's ground/accent/ink (`l3_block` in `build/build.py`); defaults via `:where()`.
+* `:has()` cannot be nested in `:has()` — keep `{{L3_MARK}}` flat.
 
 ## 11. Don'ts
 

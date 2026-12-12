@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.0 (in test) — Level III · Lectiones
+
+* New `css/codex/lectio.css`: one Kubio column cut into framed boxes at each
+  divider; box titles numbered, glosses, material types from link fragments,
+  solutions joined to their task, “wkrótce” state, phone layout.
+* `build/build.py`: Level III scope and per-discipline colours for child pages.
+* Tested live (in a private browser tab only) on `/logika-matematyczna/`.
+
 ## v4.2 — 2026-12-05 · § III.1 in violet
 
 * Matematyka finansowa i aktuarialna gets its own palette, *Purpura
