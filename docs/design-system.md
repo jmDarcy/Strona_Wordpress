@@ -25,8 +25,9 @@ formalisation (⊢) as the cornerstone.
 | § I.3 | Informatyka i logika | Informatyka i logika | I | *Liber calculi* | `#101113` / `#e0624a` | 116 KB | 0 KB |
 | § II.1 | Probabilistyka i statystyka | Probabilistyka | P | *Liber fortunae* | `#0d0e1a` / `#cfd4dc` | 47 KB | 2 KB |
 | § II.2 | Równania różniczkowe i układy dynamiczne | Układy dynamiczne | R | *Liber fluxionum* | `#0a1218` / `#e3d7b8` | 59 KB | 3 KB |
+| § II.3 | Procesy i analiza stochastyczna | Procesy i analiza stochastyczna | P | *Liber motus incerti* | `#130812` / `#f25cc8` | 32 KB | 37 KB |
 | § III.1 | Matematyka finansowa i aktuarialna | Finanse i aktuariat | M | *Liber fati et pretii* | `#100b18` / `#c9a9f0` | 40 KB | 19 KB |
-| § III.2 | Ekonomia i ekonometria | Ekonomia | E | *Liber aequilibrii* | `#12100c` / `#d39a3a` | 29 KB | 5 KB |
+| § III.2 | Ekonomia i ekonometria | Ekonomia | E | *Liber aequilibrii* | `#0e120a` / `#cdd957` | 29 KB | 5 KB |
 | § III.3 | Machine Learning i Data Science | ML i Data Science | M | *Liber repraesentationis* | `#0b0d10` / `#4fe3a0` | 24 KB | 23 KB |
 | § IV.1 | Filozofia | Filozofia | F | *Liber quaestionum* | `#140b0e` / `#c8a45a` | 32 KB | 38 KB |
 | § IV.2 | Lingwistyka i modele językowe | Lingwistyka | L | *Liber sermonis* | `#15120f` / `#e2a93b` | 22 KB | 8 KB |
@@ -69,7 +70,7 @@ labels that appear when a discipline is hovered.
 | `comp` | Połączenie obliczeniowe | algorithms, numerics, machines | `#e0624a` | 1.5 4.5 |
 | `epi` | Połączenie epistemologiczne | what we know and how: philosophy looking at a field | `#b9a7d6` | solid |
 
-Only 19 curated relations are drawn (the old circular map had every
+Only the curated relations of `config/relations.json` are drawn (the old circular map had every
 pair); each carries the concept that links the two:
 
 | Relation | Type | Concept |
@@ -93,6 +94,14 @@ pair); each carries the concept that links the two:
 | lingwistyka → informatyka | comp | gramatyki formalne |
 | lingwistyka → ml | comp | modele językowe |
 | lingwistyka → prob | fund | teoria informacji |
+| prob → stoch | fund | martyngały |
+| dyn → stoch | fund | ODE → SDE |
+| analiza → stoch | fund | przestrzenie L² |
+| informatyka → stoch | comp | symulacje Monte Carlo |
+| stoch → fin | appl | wycena martyngałowa |
+| stoch → econ | appl | gry stochastyczne |
+| stoch → ml | appl | modele dyfuzyjne |
+| fizyka → stoch | fund | ruch Browna |
 
 The map is drawn at 1640 × 900 and shown up to 1600 px wide. Relations inside
 the bay are straight; the relations of the two side pillars (philosophy,

@@ -11,7 +11,7 @@ consistent is here.
 
 The notes are a **bound illuminated codex**. The index page `/notatki/` is its
 table of contents: an **interactive map** drawn as an architectural elevation
-(a building whose storeys are “books”), followed by **twelve illuminated plates**,
+(a building whose storeys are “books”), followed by **thirteen illuminated plates**,
 one per discipline, grouped under **book headings** (*Liber I … Liber V*), and
 closed by a **colophon** (the author's note). Every discipline has its own
 mathematically authentic illustration and its own hover animation; nothing is
@@ -38,7 +38,7 @@ Latin book titles, Polish content, real mathematics drawn precisely.
 ## 3. Information architecture
 
 ```
-Level I    /notatki/                              index: map + 12 plates + colophon   (built)
+Level I    /notatki/                              index: map + 13 plates + colophon   (built)
 Level II   /notatki/<discipline>/                 one discipline: Capitulum chapter       (built)
 Level III  /notatki/<discipline>/<subcategory>/   the notes themselves                   (later)
 ```
@@ -46,7 +46,7 @@ Level III  /notatki/<discipline>/<subcategory>/   the notes themselves          
 Each level is styled by **canonical URL** (WordPress prints
 `<link rel="canonical">` on every page), never by page ID.
 
-### The books and the twelve disciplines
+### The books and the thirteen disciplines
 
 | Book | § | id | Discipline (Polish) | Epithet | Initial | Ground / accent |
 |---|---|---|---|---|---|---|
@@ -55,8 +55,9 @@ Each level is styled by **canonical URL** (WordPress prints
 | | I.3 | `informatyka` | Informatyka i logika | Liber calculi | I | `#101113` / `#e0624a` |
 | **Liber II · Mutatio et casus** | II.1 | `prob` | Probabilistyka i statystyka | Liber fortunae | P | `#0d0e1a` / `#cfd4dc` |
 | | II.2 | `dyn` | Równania różniczkowe i układy dynamiczne (map: *Układy dynamiczne*) | Liber fluxionum | R | `#0a1218` / `#e3d7b8` |
+| | II.3 | `stoch` | Procesy i analiza stochastyczna | Liber motus incerti | P | `#130812` / `#f25cc8` |
 | **Liber III · Usus** | III.1 | `fin` | Matematyka finansowa i aktuarialna | Liber fati et pretii | M | `#100b18` / `#c9a9f0` |
-| | III.2 | `econ` | Ekonomia i ekonometria | Liber aequilibrii | E | `#12100c` / `#d39a3a` |
+| | III.2 | `econ` | Ekonomia i ekonometria | Liber aequilibrii | E | `#0e120a` / `#cdd957` |
 | | III.3 | `ml` | Machine Learning i Data Science | Liber repraesentationis | M | `#0b0d10` / `#4fe3a0` |
 | **Liber IV · Philosophia naturalis** (left pillar) | IV.1 | `filozofia` | Filozofia | Liber quaestionum | F | `#140b0e` / `#c8a45a` |
 | | IV.2 | `fizyka` | Fizyka i nauki przyrodnicze | Liber naturae | F | `#070d16` / `#8fd3ff` |
@@ -68,14 +69,16 @@ Full palettes (ground, ink, accent, c1…c4, swatch names) are in
 - one ground tint + one accent per discipline; brass frame is common to all;
 - accent text must reach ≥ 4.5 : 1 on its ground (that is why Informatyka's text
   accent is `#e0624a` while its artwork keeps rubric red `#c4452f`);
-- the twelve accents must stay distinguishable from each other.
+- the thirteen accents must stay distinguishable from each other.
 
 Map vocabulary: Fundamenta at the base, applications (Usus) at the top, the two
 pillars on the sides, the **cornerstone ⊢ “formalizacja”** at the foot, linked to
 `/notatki/informatyka-i-logika/lean4-proof-assistant/` (Lean 4 is a transversal
-layer, not a category).
+layer, not a category). `stoch` is the **hub**: the centre of the map, drawn larger
+with a second engraved ring, because stochastic analysis is the owner's main field.
 
-The owner decided the top-level set is **complete for now**. New topics go
+With `stoch` added (22 Dec 2026) the owner decided the top-level set is **complete**;
+Ekonomia i ekonometria stays one discipline. New topics go
 inside existing disciplines (game theory → Ekonomia, information theory →
 Informatyka i logika). Do not propose new top-level disciplines unless asked.
 
@@ -298,7 +301,7 @@ per-subject sigils: `config/subjects.json`. Scope: canonical link ending in
 pages end in their own slug). Generator: `tools/assets/chapters.py` +
 `chapters_math.py` (numpy, Pillow) → `assets/notatki/l2/`, then `outline.js`.
 CSS: `css/codex/chapter.css`, written with **CSS nesting** under one scope
-(otherwise every rule repeats the twelve-page `:is()` and the file triples).
+(otherwise every rule repeats the thirteen-page `:is()` and the file triples).
 Preview: `preview/chapter.html?d=<id>&n=<count>&q=0&back=0`.
 
 Maths standard as on Level I: every frontispiece and sigil is computed

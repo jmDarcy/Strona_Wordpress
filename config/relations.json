@@ -194,6 +194,54 @@
       "do": "czlowiek",
       "typ": "meth",
       "pojecie": "psycholingwistyka"
+    },
+    {
+      "od": "prob",
+      "do": "stoch",
+      "typ": "fund",
+      "pojecie": "martyngały"
+    },
+    {
+      "od": "dyn",
+      "do": "stoch",
+      "typ": "fund",
+      "pojecie": "ODE → SDE"
+    },
+    {
+      "od": "analiza",
+      "do": "stoch",
+      "typ": "fund",
+      "pojecie": "przestrzenie L²"
+    },
+    {
+      "od": "informatyka",
+      "do": "stoch",
+      "typ": "comp",
+      "pojecie": "symulacje Monte Carlo"
+    },
+    {
+      "od": "stoch",
+      "do": "fin",
+      "typ": "appl",
+      "pojecie": "wycena martyngałowa"
+    },
+    {
+      "od": "stoch",
+      "do": "econ",
+      "typ": "appl",
+      "pojecie": "gry stochastyczne"
+    },
+    {
+      "od": "stoch",
+      "do": "ml",
+      "typ": "appl",
+      "pojecie": "modele dyfuzyjne"
+    },
+    {
+      "od": "fizyka",
+      "do": "stoch",
+      "typ": "fund",
+      "pojecie": "ruch Browna"
     }
   ],
   "pojecia_wspolne": [

@@ -26,6 +26,7 @@ import base64
 import json
 import mimetypes
 import re
+from urllib.parse import quote
 import sys
 from datetime import date
 from pathlib import Path
@@ -169,8 +170,11 @@ L2_ORNAMENT = {
                 "linear-gradient(var(--l2-a), var(--l2-a)) calc(100% - 8px) calc(100% - 8px) / 1px 14px no-repeat", None),
     "obrys": (None, "inset 0 0 0 7px var(--l2-cg), inset 0 0 0 8px rgba(47, 179, 154, .35)"),
     "tasma": (None, "inset 6px 0 0 #c4452f"),
-    "kratka": ("linear-gradient(rgba(127, 147, 173, .09) 1px, transparent 1px) 0 0 / 12px 12px, "
-               "linear-gradient(90deg, rgba(127, 147, 173, .09) 1px, transparent 1px) 0 0 / 12px 12px", None),
+    "kratka": ("linear-gradient(rgba(168, 184, 110, .08) 1px, transparent 1px) 0 0 / 12px 12px, "
+               "linear-gradient(90deg, rgba(168, 184, 110, .08) 1px, transparent 1px) 0 0 / 12px 12px", None),
+    # filtracja: trzy zagnieżdżone narożniki, ℱ₀ ⊂ ℱₛ ⊂ ℱₜ
+    "filtracja": (", ".join(f"linear-gradient({c}, {c}) {k}px {k}px / {w}px {h}px no-repeat"
+                            for k, c in ((5, "#b89b5e"), (8, "#ff7a5c"), (11, "#f25cc8")) for w, h in ((19 - k, 1), (1, 19 - k))), None),
     "mieta": (None, "inset 0 0 0 1px rgba(79, 227, 160, .3)"),
 }
 
@@ -295,7 +299,7 @@ def map_blocks(discs, base, inline, cfg_map):
         d = {"match": m}
         foc = asset_url(base, f, inline)
         out.append(f"  {{{{BODY}}}} {{{{MAP}}}}:has(> .wp-block-kubio-button__outer:is(:hover, :focus-within){href_match(d['match'])[5:-1]}) "
-                   f"{{ background-image: url(\"{foc}\"), var(--cx-mapa-tlo); }}")
+                   f"{{ --cx-mapa-gora: url(\"{foc}\"); }}")
     out.append("}")
     return "\n".join(out)
 
@@ -348,6 +352,9 @@ def build(base, inline, tag):
     foci = [d["pliki"]["mapa_fokus"] for d in discs] + ([cfg["mapa"]["kamien"]["fokus"]] if cfg.get("mapa", {}).get("kamien") else [])
     preload = ", ".join(f'url("{asset_url(base, f, inline)}")' for f in foci) if not inline else "none"
     css = css.replace("{{MAP_PRELOAD}}", preload)
+    # iskry mapy (ok. 9 kB) idą wprost do CSS: bez osobnego pobierania
+    life = (ROOT / "assets" / "notatki" / "map" / "life.svg").read_text("utf-8")
+    css = css.replace("{{MAP_LIFE}}", 'url("data:image/svg+xml,' + quote(life, safe=" =:/,;()'-.") .replace("%22", "'") + '")')
     css = css.replace("{{MAP_PATH}}", MAP_PATH).replace("{{MAP}}", MAP)
     l2 = [l2_scope(d["poziom2"]["slug"]) for d in discs if d.get("poziom2")]
     css = css.replace("{{L2}}", "html:is(" + ", ".join(x[len("html"):] for x in l2) + ")")

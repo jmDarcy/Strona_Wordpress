@@ -111,8 +111,9 @@ const DISC = [
   subs: ['mikroekonomia i równowaga ogólna', 'teoria gier i decyzji', 'ekonomia matematyczna', 'ekonometria', 'makroekonomia'],
   persp: ['def', 'proof', 'lean', 'comp', 'emp'], strong: ['proof', 'lean', 'emp'],
   alt: 'an Edgeworth box with indifference curves, the contract curve and a budget line through the endowment',
-  pal: { ground: '#12100c', c1: '#d39a3a', c1b: '#d39a3a', c2: '#7f93ad', c3: '#ece3cf', c4: '#c0392b', accent: '#d39a3a', accent2: '#d39a3a', ink: '#ece3cf', frame: '#b89b5e' },
-  sw: [['Umber', '#12100c'], ['Ochre', '#d39a3a'], ['Slate', '#3c4a5c'], ['Ivory', '#ece3cf'], ['Crimson', '#c0392b']],
+  // v5: ochre → absinthe, because ochre sat almost on top of § V.1's saffron
+  pal: { ground: '#0e120a', c1: '#cdd957', c1b: '#93a03c', c2: '#7fb0a6', c3: '#eef0dc', c4: '#ec7b52', accent: '#cdd957', accent2: '#e6efa0', ink: '#eceedb', frame: '#b89b5e' },
+  sw: [['Bottle black', '#0e120a'], ['Absinthe', '#cdd957'], ['Verdigris grey', '#7fb0a6'], ['Ivory', '#eef0dc'], ['Copper', '#ec7b52']],
   spec: {
     concept: '<b>Liber aequilibrii: the book of equilibrium.</b> An Enlightenment engraving plate for theory, with a modern data graphic set into its margin for evidence.',
     insp: 'The plates of Diderot’s Encyclopédie; Quesnay’s Tableau économique (1758), whose zigzags are the first diagram of an economy.',
@@ -208,6 +209,16 @@ DISC.push(
     sub: 'Theoretical linguistics: X-bar trees. Syntax and semantics: lambda terms beside a parse. Formal grammars: a pushdown automaton. Mathematical linguistics: Zipf and Heaps laws from a real corpus. NLP: an attention matrix from a real model. Large language models: the transformer block as a cathedral elevation.' } }
 );
 
+/* v5 (Dec 2026): stochastic analysis gets a chapter of its own at the centre of the map */
+DISC.push(
+{ id: 'stoch', short: 'Analiza stochastyczna', n: '§ II.3', stratum: 'II', title: ['Procesy i analiza', 'stochastyczna'], initial: 'P', epithet: 'Liber motus incerti',
+  subs: ['procesy stochastyczne', 'martyngały i całka Itô', 'stochastyczne równania różniczkowe', 'sterowanie stochastyczne', 'gry stochastyczne'],
+  persp: ['def', 'proof', 'intu', 'lean', 'comp'], strong: ['proof', 'intu'],
+  alt: 'the transition density of a double-well diffusion splitting from one point into two filaments, with its quantiles and sample paths',
+  pal: { ground: '#130812', c1: '#a3237f', c1b: '#ff86d6', c2: '#ff7a5c', c3: '#ffc46b', c4: '#ff8d6b', accent: '#f25cc8', accent2: '#ffe0a8', ink: '#f8eaf0', frame: '#b89b5e' },
+  sw: [['Ember black', '#130812'], ['Magenta', '#f25cc8'], ['Ember', '#ff7a5c'], ['Incandescent gold', '#ffc46b'], ['White heat', '#fff3d6']],
+  spec: { concept: '<b>Liber motus incerti: the book of uncertain motion.</b> One stochastic differential equation seen three ways at once: as heat (its density), as engraving (its quantiles) and as single lives (its paths).' } }
+);
 /* v3 (Dec 2026): two "bucket" disciplines on the pillars — the natural world and the human being */
 DISC.push(
 { id: 'fizyka', short: 'Fizyka', n: '§ IV.2', stratum: 'IV', title: ['Fizyka', 'i nauki przyrodnicze'], initial: 'F', epithet: 'Liber naturae',
@@ -228,7 +239,7 @@ DISC.push(
 }
 );
 (() => {
-  const order = ['analiza', 'algebra', 'informatyka', 'prob', 'dyn', 'fin', 'econ', 'ml', 'filozofia', 'fizyka', 'lingwistyka', 'czlowiek'];
+  const order = ['analiza', 'algebra', 'informatyka', 'prob', 'dyn', 'stoch', 'fin', 'econ', 'ml', 'filozofia', 'fizyka', 'lingwistyka', 'czlowiek'];
   DISC.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const lg = DISC.find(d => d.id === 'lingwistyka'); lg.n = '§ V.1'; lg.stratum = 'V';
 })();

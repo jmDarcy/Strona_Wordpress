@@ -1,5 +1,14 @@
 # Links and pages — what to fix and what to create
 
+> **v5.1 (22 Dec 2026):** Procesy i analiza stochastyczna (§ II.3).
+>
+> 1. New page with the address `/notatki/procesy-i-analiza-stochastyczna/`.
+> 2. Plates block, right after Równania różniczkowe: link
+>    `https://jakubmikolajczak.pl/notatki/procesy-i-analiza-stochastyczna/`.
+> 3. Map block (any position): the same link ending in `#mapa`.
+>
+> The CSS recognises it by `analiza-stochastyczna` in the link.
+
 > **v3 (Dec 2026):** two more disciplines on the pillars. Add these buttons
 > (plates block: without `#mapa`; map block: with `#mapa`):
 >

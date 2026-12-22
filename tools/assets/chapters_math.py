@@ -442,11 +442,46 @@ def fr_czlowiek(p):
     return "".join(out), reviews
 
 
+def bm(n, T, seed):
+    """Ruch Browna na [0, T] w n krokach."""
+    r = np.random.default_rng(seed); return np.concatenate([[0], np.cumsum(r.normal(0, math.sqrt(T / n), n))])
+
+
+def fr_stoch(p):
+    """Zasada odbicia: ścieżka B, moment τ pierwszego dojścia do a, po τ także odbicie 2a − B."""
+    n, a = 620, .92
+    for seed in range(5000):                     # dojście mniej więcej w 40% czasu, potem wyraźne rozejście
+        w = bm(n, 1.0, seed); hit = np.argmax(w >= a) if (w >= a).any() else 0
+        if .36 * n < hit < .46 * n and w[-1] < a - 1.0 and w.min() > -.75 and (w[hit + 40:] < a).all(): break
+    X = lambda t: 70 + 500 * t; Y = lambda v: 292 - v * 96
+    t = np.linspace(0, 1, n + 1); out = []
+    for k in range(6): out.append(f'<path d="M{F(X(k/5))} 48 V392" stroke="{p["barwa1"]}" stroke-width=".6" opacity=".4"/>')
+    # obwiednia ±√t i ±2√t: tak szybko rozchodzi się niepewność
+    tt = np.linspace(0, 1, 90)
+    for c, o in ((1, .75), (2, .45)):
+        for sg in (1, -1):
+            pts = [(X(u), Y(sg * c * math.sqrt(u))) for u in tt]
+            out.append(f'<path d="{poly([q for q in pts if 44 <= q[1] <= 396])}" fill="none" stroke="{p["barwa1b"]}" stroke-width=".9" opacity="{o}" stroke-dasharray="2 4"/>')
+    out.append(f'<path d="M70 {F(Y(0))} H580" stroke="{p["tusz"]}" stroke-width=".9" opacity=".6"/>')
+    out.append(f'<path d="M70 {F(Y(a))} H580" stroke="{p["barwa3"]}" stroke-width="1.2"/>')
+    refl = 2 * a - w[hit:]
+    lo = [(X(u), Y(v)) for u, v in zip(t[hit:], w[hit:])]; hi = [(X(u), Y(v)) for u, v in zip(t[hit:], refl)]
+    out.append(f'<path d="{poly(hi + lo[::-1], True)}" fill="{p["barwa1"]}" opacity=".16"/>')
+    out.append(f'<path d="{poly(hi)}" fill="none" stroke="{p["barwa2"]}" stroke-width="1.3" stroke-dasharray="4 2.6" opacity=".95"/>')
+    out.append(f'<path class="fr-key" d="{poly([(X(u), Y(v)) for u, v in zip(t, w)])}" fill="none" stroke="{p["tusz"]}" stroke-width="1.5" stroke-linejoin="round"/>')
+    out.append(f'<path d="M{F(X(t[hit]))} {F(Y(a))} V{F(Y(0))}" stroke="{p["barwa3"]}" stroke-width="1" stroke-dasharray="3 4"/>')
+    out.append(f'<circle cx="{F(X(t[hit]))}" cy="{F(Y(a))}" r="5" fill="{p["barwa3"]}"/>')
+    out.append(text(58, Y(a) + 4, "a", 14, p["barwa3"], "end", MONO)); out.append(text(58, Y(0) + 4, "0", 13, p["tusz"], "end", MONO))
+    out.append(text(X(t[hit]), Y(0) + 20, "τ", 15, p["barwa3"], "middle", MONO)); out.append(text(588, Y(0) + 20, "t", 13, p["tusz"], "end", MONO))
+    out.append(text(578, Y(refl[-1]) + 4, "2a − B", 11, p["barwa2"], "start", MONO)); out.append(text(X(.8), Y(w[round(.8 * n)]) + 26, "B", 13, p["tusz"], "middle", MONO))
+    return "".join(out)
+
+
 FRONT = {}
 
 def frontispiece(i, p):
     f = {"analiza": fr_analiza, "algebra": fr_algebra, "informatyka": fr_informatyka, "prob": fr_prob,
-         "dyn": fr_dyn, "fin": fr_fin, "econ": fr_econ, "ml": fr_ml, "filozofia": fr_filozofia,
+         "dyn": fr_dyn, "stoch": fr_stoch, "fin": fr_fin, "econ": fr_econ, "ml": fr_ml, "filozofia": fr_filozofia,
          "fizyka": fr_fizyka, "lingwistyka": fr_lingwistyka, "czlowiek": fr_czlowiek}[i]
     r = f(p)
     return r[0] if isinstance(r, tuple) else r
@@ -571,6 +606,31 @@ def sg_dyn(k, p):
         if k == 3: P = [np.array([r * math.cos(t), -r * math.sin(t)]) for r in [x0[0]] for t in np.linspace(0, 2 * math.pi, 80)]
         lines.append([(50 + 42 * a, 50 - 42 * b) for a, b in P])
     return paths(lines, p["barwa2"], 1, .95, "sg-flow") + f'<circle cx="50" cy="50" r="2.6" fill="{p["barwa4"]}"/>'
+
+
+def sg_stoch(k, p):
+    """Sześć procesów, sześć charakterów: jeden szum, różne prawa."""
+    n = 150; r = np.random.default_rng([4, 9, 21, 5, 12, 31][k]); z = r.normal(0, 1, n); t = np.linspace(0, 1, n + 1)
+    w = np.concatenate([[0], np.cumsum(z) / math.sqrt(n)])
+    ax = lambda y: f'<path d="M8 {F(y)} H92" stroke="{p["tusz"]}" stroke-width=".7" opacity=".55"/>'
+    def draw(v, lines=()):
+        lo, hi = min(v.min(), *(lines or [v.min()])), max(v.max(), *(lines or [v.max()])); s = 70 / max(hi - lo, 1e-9); Y = lambda u: 85 - (u - lo) * s
+        return "".join(ax(Y(u)) for u in lines) + paths([[(10 + 80 * a, Y(b)) for a, b in zip(t, v)]], p["barwa1b"], 1.3, 1, "sg-draw")
+    if k == 0: return draw(w, (0,))                                                     # ruch Browna
+    if k == 1: return draw(w - t * w[-1], (0,)) + f'<circle cx="10" cy="{F(85 - (0 - (w - t * w[-1]).min()) * 70 / np.ptp(w - t * w[-1]))}" r="2.8" fill="{p["barwa3"]}"/><circle cx="90" cy="{F(85 - (0 - (w - t * w[-1]).min()) * 70 / np.ptp(w - t * w[-1]))}" r="2.8" fill="{p["barwa3"]}"/>'   # most
+    if k == 2:                                                                          # Ornstein–Uhlenbeck: powrót do średniej
+        v = [2.6]
+        for q in z: v.append(v[-1] * (1 - 7 / n) + q * math.sqrt(7 / n) * .62)
+        return draw(np.array(v), (0,))
+    if k == 3: return draw(np.exp(1.1 * w + .9 * t), (0,))                              # geometryczny ruch Browna
+    if k == 4:                                                                          # proces Poissona i jego kompensator λt
+        T = np.cumsum(r.exponential(1 / 7, 30)); T = T[T < 1]; m = len(T); Y = lambda j: 84 - j * 68 / m
+        pts = [(10, Y(0))]
+        for j, u in enumerate(T): pts += [(10 + 80 * u, Y(j)), (10 + 80 * u, Y(j + 1))]
+        return ax(84) + f'<path d="M10 84 L90 {F(Y(m))}" stroke="{p["barwa3"]}" stroke-width=".9" stroke-dasharray="3 3"/>' + paths([pts + [(90, Y(m))]], p["barwa2"], 1.6, 1, "sg-draw")
+    v = np.concatenate([[0], np.cumsum(r.normal(0, 1, n))]); u = np.concatenate([[0], np.cumsum(r.normal(0, 1, n))])     # ruch Browna na płaszczyźnie
+    L = fit([list(zip(u, v))], 12)
+    return paths(L, p["barwa1b"], 1.1, 1, "sg-draw") + "".join(f'<circle cx="{F(x)}" cy="{F(y)}" r="3" fill="{c}"/>' for (x, y), c in ((L[0][0], p["barwa3"]), (L[0][-1], p["barwa2"])))
 
 
 BRASS_L = "#d9c08e"
@@ -774,7 +834,7 @@ def sg_czlowiek(k, p):
 
 
 SIG = {"analiza": (sg_analiza, 6), "algebra": (sg_algebra, 6), "informatyka": (sg_informatyka, 6), "prob": (sg_prob, 6),
-       "dyn": (sg_dyn, 6), "fin": (sg_fin, 6), "econ": (sg_econ, 6), "ml": (sg_ml, 6), "filozofia": (sg_filozofia, 6),
+       "dyn": (sg_dyn, 6), "stoch": (sg_stoch, 6), "fin": (sg_fin, 6), "econ": (sg_econ, 6), "ml": (sg_ml, 6), "filozofia": (sg_filozofia, 6),
        "fizyka": (sg_fizyka, 6), "lingwistyka": (sg_lingwistyka, 5), "czlowiek": (sg_czlowiek, 6)}
 N_SIGILS = {k: v[1] for k, v in SIG.items()}
 
@@ -784,6 +844,7 @@ SIGIL_NAMES = {
     "informatyka": ["reguła 30", "reguła 90", "reguła 110", "reguła 150", "reguła 54", "reguła 126"],
     "prob": ["N(0,1)", "Exp(1)", "Beta(2,5)", "Gamma(3,1)", "Poisson(3)", "Laplace(0,1)"],
     "dyn": ["węzeł stabilny", "siodło", "ognisko stabilne", "środek", "ognisko niestabilne", "węzeł zdegenerowany"],
+    "stoch": ["ruch Browna", "most Browna", "Ornstein–Uhlenbeck", "geometryczny ruch Browna", "proces Poissona i kompensator", "płaski ruch Browna"],
     "fin": ["obligacja: kupony + wykup", "drzewo dwumianowe CRR", "proces nadwyżki Craméra–Lundberga", "trójkąt szkód", "l(x) i d(x), Gompertz–Makeham", "krzywa dochodowości Nelsona–Siegla"],
     "econ": [g[0] for g in GAMES],
     "ml": ["sigmoida", "tanh", "ReLU", "GELU", "softplus", "leaky ReLU"],
@@ -825,6 +886,11 @@ def pattern(i, p, W=1440, H=2400):
         for y0 in range(0, H, 46):
             pts = [(x, y0 + 14 * math.sin(x / 140 + y0 / 90)) for x in range(0, W + 40, 40)]
             o.append(f'<path d="{poly(pts)}" fill="none" stroke="{c}" stroke-width=".6"/>')
+    elif i == "stoch":                # mosty Browna: koniec = początek, więc kafel łączy się bez szwu
+        g = np.random.default_rng(3); n = 80
+        for y0 in range(20, H, 40):
+            w = np.concatenate([[0], np.cumsum(g.normal(0, 1, n))]); w = (w - np.linspace(0, 1, n + 1) * w[-1]) * 2.6
+            o.append(f'<path d="{poly([(W * a / n, y0 + b) for a, b in enumerate(w)])}" fill="none" stroke="{c}" stroke-width=".7"/>')
     elif i == "fin":
         for y0 in range(0, H, 30):
             pts = [(x, y0 + 9 * math.sin(x / 38) * math.sin(y0 / 130)) for x in range(0, W + 12, 12)]

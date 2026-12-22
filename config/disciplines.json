@@ -1,5 +1,5 @@
 {
-  "_opis": "Jedno źródło prawdy dla dziesięciu dyscyplin. build/build.py tworzy z niego tokeny CSS. match: fragmenty adresu, po których CSS rozpoznaje przycisk (bez rozróżniania wielkości liter) — pasują zarówno do obecnych, jak i docelowych adresów. poczatek_ksiegi: true = nad tą płytą stoi nagłówek księgi.",
+  "_opis": "Jedno źródło prawdy dla trzynastu dyscyplin. build/build.py tworzy z niego tokeny CSS. match: fragmenty adresu, po których CSS rozpoznaje przycisk (bez rozróżniania wielkości liter) — pasują zarówno do obecnych, jak i docelowych adresów. poczatek_ksiegi: true = nad tą płytą stoi nagłówek księgi.",
   "dyscypliny": [
     {
       "id": "analiza",
@@ -374,6 +374,80 @@
       }
     },
     {
+      "id": "stoch",
+      "nazwa": "Procesy i analiza stochastyczna",
+      "krotka": "Analiza stochastyczna",
+      "numer": "§ II.3",
+      "ksiega": "II",
+      "poczatek_ksiegi": false,
+      "inicjal": "P",
+      "epitet": "Liber motus incerti",
+      "adres_obecny": "https://jakubmikolajczak.pl/notatki/procesy-i-analiza-stochastyczna/",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/procesy-i-analiza-stochastyczna/",
+      "match": [
+        "analiza-stochastyczna"
+      ],
+      "kolory": {
+        "tlo": "#130812",
+        "tusz": "#f8eaf0",
+        "akcent": "#f25cc8",
+        "akcent2": "#ffe0a8",
+        "barwa1": "#a3237f",
+        "barwa1b": "#ff86d6",
+        "barwa2": "#ff7a5c",
+        "barwa3": "#ffc46b",
+        "barwa4": "#ffd9a0",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Ember black",
+          "hex": "#130812"
+        },
+        {
+          "nazwa": "Magenta",
+          "hex": "#f25cc8"
+        },
+        {
+          "nazwa": "Ember",
+          "hex": "#ff7a5c"
+        },
+        {
+          "nazwa": "Incandescent gold",
+          "hex": "#ffc46b"
+        },
+        {
+          "nazwa": "White heat",
+          "hex": "#fff3d6"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/stoch.webp",
+        "ruch": "hover/stoch.svg",
+        "rama": "frame/stoch.svg",
+        "inicjal": "initial/stoch.svg",
+        "pierscien": "ring/stoch.svg",
+        "mapa_fokus": "map/focus/stoch.svg"
+      },
+      "poziom2": {
+        "slug": "procesy-i-analiza-stochastyczna",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "filtracja",
+        "podpis": "Zasada odbicia: od chwili τ, w której ścieżka dosięga poziomu a, ona i jej odbicie są jednakowo prawdopodobne.",
+        "wzor": "P(max Bₛ ≥ a) = 2·P(Bₜ ≥ a),   s ≤ t",
+        "pliki": {
+          "verso": "l2/stoch/verso.svg",
+          "verso_ruch": "l2/stoch/verso-anim.svg",
+          "recto": "l2/stoch/recto.svg",
+          "wzor_tla": "l2/stoch/pattern.svg",
+          "sigle": "l2/stoch/sigils.svg",
+          "sigle_ruch": "l2/stoch/sigils-anim.svg"
+        }
+      }
+    },
+    {
       "id": "fin",
       "nazwa": "Matematyka finansowa i aktuarialna",
       "krotka": "Finanse i aktuariat",
@@ -463,37 +537,37 @@
         "ekonometria"
       ],
       "kolory": {
-        "tlo": "#12100c",
-        "tusz": "#ece3cf",
-        "akcent": "#d39a3a",
-        "akcent2": "#d39a3a",
-        "barwa1": "#d39a3a",
-        "barwa1b": "#d39a3a",
-        "barwa2": "#7f93ad",
-        "barwa3": "#ece3cf",
-        "barwa4": "#c0392b",
+        "tlo": "#0e120a",
+        "tusz": "#eceedb",
+        "akcent": "#cdd957",
+        "akcent2": "#e6efa0",
+        "barwa1": "#cdd957",
+        "barwa1b": "#93a03c",
+        "barwa2": "#7fb0a6",
+        "barwa3": "#eef0dc",
+        "barwa4": "#ec7b52",
         "rama": "#b89b5e"
       },
       "paleta": [
         {
-          "nazwa": "Umber",
-          "hex": "#12100c"
+          "nazwa": "Bottle black",
+          "hex": "#0e120a"
         },
         {
-          "nazwa": "Ochre",
-          "hex": "#d39a3a"
+          "nazwa": "Absinthe",
+          "hex": "#cdd957"
         },
         {
-          "nazwa": "Slate",
-          "hex": "#3c4a5c"
+          "nazwa": "Verdigris grey",
+          "hex": "#7fb0a6"
         },
         {
           "nazwa": "Ivory",
-          "hex": "#ece3cf"
+          "hex": "#eef0dc"
         },
         {
-          "nazwa": "Crimson",
-          "hex": "#c0392b"
+          "nazwa": "Copper",
+          "hex": "#ec7b52"
         }
       ],
       "font_tytulu": null,
@@ -571,7 +645,7 @@
           "hex": "#1a1d22"
         }
       ],
-      "font_tytulu": "Chakra Petch",
+      "font_tytulu": "JM Chakra Petch",
       "pliki": {
         "ilustracja": "art/ml.webp",
         "ruch": "hover/ml.svg",

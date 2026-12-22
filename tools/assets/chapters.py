@@ -177,7 +177,7 @@ def verso(d, p, animated):
 def recto(d, p):
     name = d["nazwa"].upper(); first, rest = name[0], name[1:]
     ig = mix(p["tlo"], p["barwa1"], .35)
-    tf = "ChakraPetch-SemiBold.ttf" if d.get("font_tytulu") == "Chakra Petch" else "Cinzel-SemiBold.ttf"
+    tf = "ChakraPetch-SemiBold.ttf" if (d.get("font_tytulu") or "").endswith("Chakra Petch") else "Cinzel-SemiBold.ttf"
     fk = "chakra" if tf.startswith("Chakra") else "cinzel6"
     size = 40
     while True:

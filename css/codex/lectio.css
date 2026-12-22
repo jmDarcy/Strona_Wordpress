@@ -71,6 +71,7 @@
     padding: 0 16px !important;
     text-align: center !important;
     font: 600 clamp(32px, 4.2vw, 54px)/1.1 var(--l3-tytul) !important;
+    text-wrap: balance;
     letter-spacing: .05em !important;
     text-transform: none !important;
     color: var(--l3-ink) !important;

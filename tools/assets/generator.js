@@ -168,7 +168,10 @@ const EDGES = [
   ['lingwistyka', 'informatyka', 'comp', 'gramatyki formalne'], ['lingwistyka', 'ml', 'comp', 'modele językowe'], ['lingwistyka', 'prob', 'fund', 'teoria informacji'],
   // v3: the two pillar buckets
   ['analiza', 'fizyka', 'fund', 'równania różniczkowe'], ['dyn', 'fizyka', 'appl', 'mechanika'], ['prob', 'fizyka', 'appl', 'fizyka statystyczna'], ['filozofia', 'fizyka', 'epi', 'filozofia przyrody'],
-  ['prob', 'czlowiek', 'appl', 'psychometria'], ['ml', 'czlowiek', 'comp', 'modele poznawcze'], ['econ', 'czlowiek', 'meth', 'ekonomia behawioralna'], ['lingwistyka', 'czlowiek', 'meth', 'psycholingwistyka']
+  ['prob', 'czlowiek', 'appl', 'psychometria'], ['ml', 'czlowiek', 'comp', 'modele poznawcze'], ['econ', 'czlowiek', 'meth', 'ekonomia behawioralna'], ['lingwistyka', 'czlowiek', 'meth', 'psycholingwistyka'],
+  // v5: stochastic analysis at the centre — what it stands on, and where it leads
+  ['prob', 'stoch', 'fund', 'martyngały'], ['dyn', 'stoch', 'fund', 'ODE → SDE'], ['analiza', 'stoch', 'fund', 'przestrzenie L²'], ['informatyka', 'stoch', 'comp', 'symulacje Monte Carlo'],
+  ['stoch', 'fin', 'appl', 'wycena martyngałowa'], ['stoch', 'econ', 'appl', 'gry stochastyczne'], ['stoch', 'ml', 'appl', 'modele dyfuzyjne'], ['fizyka', 'stoch', 'fund', 'ruch Browna']
 ];
 function edgePath(a, b, type, P1, P2) {
   const [x1, y1] = P1, [x2, y2] = P2;
@@ -177,8 +180,10 @@ function edgePath(a, b, type, P1, P2) {
   return `M${x1} ${y1}L${x2} ${y2}`;
 }
 function medallion(id, x, y, r, hl, dim) {
-  const D = byIdG[id], P = D.pal;
-  return `<g opacity="${dim ? .35 : 1}"><circle cx="${x}" cy="${y}" r="${r + 6}" fill="#0b0c0e"/><circle cx="${x}" cy="${y}" r="${r}" fill="${P.ground}" stroke="${P.accent}" stroke-width="${hl ? 3 : 2}"/><circle cx="${x}" cy="${y}" r="${r - 7}" fill="none" stroke="${P.c1b}" stroke-opacity=".7"/>` +
+  const D = byIdG[id], P = D.pal, hub = id === 'stoch'; if (hub) r = r * 1.24;
+  // the hub of the map carries a second, engraved ring
+  const ring = hub ? `<circle cx="${x}" cy="${y}" r="${(r + 9).toFixed(1)}" fill="#0b0c0e" stroke="${P.c3}" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="${(r + 4.5).toFixed(1)}" fill="none" stroke="${P.c2}" stroke-width="3.4" stroke-opacity=".75" stroke-dasharray="1 ${((TAU * (r + 4.5)) / 72 - 1).toFixed(3)}"/>` : '';
+  return `<g opacity="${dim ? .35 : 1}"><circle cx="${x}" cy="${y}" r="${r + 6}" fill="#0b0c0e"/>${ring}<circle cx="${x}" cy="${y}" r="${r}" fill="${P.ground}" stroke="${P.accent}" stroke-width="${hl ? 3 : 2}"/><circle cx="${x}" cy="${y}" r="${r - 7}" fill="none" stroke="${P.c1b}" stroke-opacity=".7"/>` +
     T(x, y + r * 0.34, D.initial, { f: 'deco', s: r * 0.95, a: 'middle', fill: P.accent2 || P.accent }) + '</g>';
 }
 function mapSVG(focus, mini) {

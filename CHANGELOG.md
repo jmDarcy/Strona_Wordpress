@@ -1,5 +1,21 @@
 # Changelog
 
+## v5.1 — 2026-12-22 · § II.3 Procesy i analiza stochastyczna
+
+* Thirteenth discipline `stoch`, *Liber motus incerti*: magenta, ember and gold.
+  Plate: dX = (X − X³)dt + σdW with its computed density and simulated paths;
+  hover: the front of time, a stopping time τ, Itô's formula. Chapter page:
+  reflection principle, six sigils, Brownian-bridge background.
+* Map: `stoch` is the hub, with eight new relations. Nothing was removed.
+  Probabilistyka and Układy dynamiczne moved outwards; algebra → ml goes around
+  Układy dynamiczne; names and book captions sit on a dark backing.
+* Ekonomia i ekonometria: absinthe green and copper (its ochre was too close to
+  Lingwistyka's saffron).
+* Lighter: sparks are gradients instead of blurred shapes, `life.svg` is inlined
+  and moves on its own layer.
+* `site/global-css.css`: the whole global CSS box as pasted into WordPress,
+  including the font and background repair outside the Codex block.
+
 ## v5.0 (in test) — Level III · Lectiones
 
 * New `css/codex/lectio.css`: one Kubio column cut into framed boxes at each

@@ -32,12 +32,23 @@
   margin: 8px 0 64px !important;
   padding: 0 !important;
   --cx-mapa-tlo: url("{{ASSETS}}map/base.svg");
-  background-image: url("{{ASSETS}}map/life.svg"), var(--cx-mapa-tlo);
+  /* warstwa ruchoma (iskry albo powiązania) leży osobno w ::before, dzięki
+     czemu przeglądarka nie przerysowuje całej mapy w każdej klatce */
+  --cx-mapa-gora: {{MAP_LIFE}};
+  background-image: var(--cx-mapa-tlo);
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
 }
-{{BODY}} {{MAP}}::before { content: none !important; }
+{{BODY}} {{MAP}}::before {
+  content: "" !important;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--cx-mapa-gora) center / 100% 100% no-repeat;
+  will-change: transform;
+}
 /* gdy kursor wchodzi na mapę, przeglądarka zaczyna pobierać nakładki */
 {{BODY}} {{MAP}}::after { content: none !important; }
 @media (hover: hover) {
@@ -110,11 +121,12 @@
     margin: 8px auto 48px !important;
     background-image: url("{{ASSETS}}map/mobile.svg");
   }
+  {{BODY}} {{MAP}}::before { content: none !important; }
   {{BODY}} {{MAP}} > .wp-block-kubio-button__outer {
     width: 30%;
     height: 9.87%;
   }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 701px) {
-  {{BODY}} {{MAP}} { background-image: var(--cx-mapa-tlo); }
+  {{BODY}} {{MAP}} { --cx-mapa-gora: none; }
 }

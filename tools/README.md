@@ -38,8 +38,8 @@ cd tools/assets && npm install && cd ../..
 python3 tools/assets/chapters.py    # writes assets/notatki/l2/<id>/, then outlines text
 ```
 
-* `chapters_math.py` — the mathematics: twelve frontispieces, twelve sigil
-  families, twelve page patterns. Everything computed, nothing hand-drawn.
+* `chapters_math.py` — the mathematics: thirteen frontispieces, thirteen sigil
+  families, thirteen page patterns. Everything computed, nothing hand-drawn.
 * `chapters.py` — lays them out: `verso.svg` / `verso-anim.svg` (frontispiece +
   caption + formula, caption and formula from `config → poziom2`), `recto.svg`
   (§, initial, title, epithet), `sigils.svg` / `sigils-anim.svg` (one strip per
