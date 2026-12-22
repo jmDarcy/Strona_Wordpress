@@ -1,7 +1,7 @@
 /* =====================================================================
    CODEX ILLUMINATUS · strona Notatki — plik wygenerowany, nie edytuj.
-   Źródło: github.com/jmDarcy/Strona_Wordpress · wersja zasobów: a22561d734ffab1067e468665ba9ec1963142cc6
-   Zbudowano: 2026-12-12 przez build/build.py
+   Źródło: github.com/jmDarcy/Strona_Wordpress · wersja zasobów: 07c897e255166395d285d5dafed12d087a92820c
+   Zbudowano: 2026-12-22 przez build/build.py
    Wklej W CAŁOŚCI na KOŃCU globalnego CSS (Kubio → Ogólne ustawienia → CSS).
    Usunięcie tego bloku przywraca poprzedni wygląd strony.
    ===================================================================== */
@@ -17,7 +17,7 @@
    pierwszy wiersz globalnego CSS — @import Google Fonts). */
 @font-face {
   font-family: "Codex Inicjal";
-  src: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/fonts/cinzel-decorative-400.woff2") format("woff2");
+  src: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/fonts/cinzel-decorative-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -78,14 +78,14 @@ html:has(link[rel="canonical"][href$="/notatki/" i]):not(:has(a[href*="#mapa" i]
   width: 100%;
   aspect-ratio: 1640 / 900;
   margin: 8px auto 64px;
-  background: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/base.svg") center / contain no-repeat;
+  background: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/base.svg") center / contain no-repeat;
 }
 @media (max-width: 700px) {
   html:has(link[rel="canonical"][href$="/notatki/" i]):not(:has(a[href*="#mapa" i])) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])):not(:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]))::before {
     aspect-ratio: 600 / 1520;
     max-width: 520px;
     margin-bottom: 48px;
-    background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/mobile.svg");
+    background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/mobile.svg");
   }
 }
 
@@ -427,13 +427,24 @@ body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-
   aspect-ratio: 1640 / 900;
   margin: 8px 0 64px !important;
   padding: 0 !important;
-  --cx-mapa-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/base.svg");
-  background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/life.svg"), var(--cx-mapa-tlo);
+  --cx-mapa-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/base.svg");
+  /* warstwa ruchoma (iskry albo powiązania) leży osobno w ::before, dzięki
+     czemu przeglądarka nie przerysowuje całej mapy w każdej klatce */
+  --cx-mapa-gora: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1640 900'%3E%3Cdefs%3E%3CradialGradient id='g0'%3E%3Cstop offset='0' stop-color='%238fb7c9' stop-opacity='0.865'/%3E%3Cstop offset='0.167' stop-color='%238fb7c9' stop-opacity='0.778'/%3E%3Cstop offset='0.25' stop-color='%238fb7c9' stop-opacity='0.674'/%3E%3Cstop offset='0.333' stop-color='%238fb7c9' stop-opacity='0.541'/%3E%3Cstop offset='0.417' stop-color='%238fb7c9' stop-opacity='0.396'/%3E%3Cstop offset='0.5' stop-color='%238fb7c9' stop-opacity='0.262'/%3E%3Cstop offset='0.583' stop-color='%238fb7c9' stop-opacity='0.154'/%3E%3Cstop offset='0.667' stop-color='%238fb7c9' stop-opacity='0.0805'/%3E%3Cstop offset='0.833' stop-color='%238fb7c9' stop-opacity='0.0147'/%3E%3Cstop offset='1' stop-color='%238fb7c9' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g1'%3E%3Cstop offset='0' stop-color='%23b9a7d6' stop-opacity='0.865'/%3E%3Cstop offset='0.167' stop-color='%23b9a7d6' stop-opacity='0.778'/%3E%3Cstop offset='0.25' stop-color='%23b9a7d6' stop-opacity='0.674'/%3E%3Cstop offset='0.333' stop-color='%23b9a7d6' stop-opacity='0.541'/%3E%3Cstop offset='0.417' stop-color='%23b9a7d6' stop-opacity='0.396'/%3E%3Cstop offset='0.5' stop-color='%23b9a7d6' stop-opacity='0.262'/%3E%3Cstop offset='0.583' stop-color='%23b9a7d6' stop-opacity='0.154'/%3E%3Cstop offset='0.667' stop-color='%23b9a7d6' stop-opacity='0.0805'/%3E%3Cstop offset='0.833' stop-color='%23b9a7d6' stop-opacity='0.0147'/%3E%3Cstop offset='1' stop-color='%23b9a7d6' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g2'%3E%3Cstop offset='0' stop-color='%23d98b52' stop-opacity='0.865'/%3E%3Cstop offset='0.167' stop-color='%23d98b52' stop-opacity='0.778'/%3E%3Cstop offset='0.25' stop-color='%23d98b52' stop-opacity='0.674'/%3E%3Cstop offset='0.333' stop-color='%23d98b52' stop-opacity='0.541'/%3E%3Cstop offset='0.417' stop-color='%23d98b52' stop-opacity='0.396'/%3E%3Cstop offset='0.5' stop-color='%23d98b52' stop-opacity='0.262'/%3E%3Cstop offset='0.583' stop-color='%23d98b52' stop-opacity='0.154'/%3E%3Cstop offset='0.667' stop-color='%23d98b52' stop-opacity='0.0805'/%3E%3Cstop offset='0.833' stop-color='%23d98b52' stop-opacity='0.0147'/%3E%3Cstop offset='1' stop-color='%23d98b52' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g3'%3E%3Cstop offset='0' stop-color='%23d9c08e' stop-opacity='0.865'/%3E%3Cstop offset='0.167' stop-color='%23d9c08e' stop-opacity='0.778'/%3E%3Cstop offset='0.25' stop-color='%23d9c08e' stop-opacity='0.674'/%3E%3Cstop offset='0.333' stop-color='%23d9c08e' stop-opacity='0.541'/%3E%3Cstop offset='0.417' stop-color='%23d9c08e' stop-opacity='0.396'/%3E%3Cstop offset='0.5' stop-color='%23d9c08e' stop-opacity='0.262'/%3E%3Cstop offset='0.583' stop-color='%23d9c08e' stop-opacity='0.154'/%3E%3Cstop offset='0.667' stop-color='%23d9c08e' stop-opacity='0.0805'/%3E%3Cstop offset='0.833' stop-color='%23d9c08e' stop-opacity='0.0147'/%3E%3Cstop offset='1' stop-color='%23d9c08e' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g4'%3E%3Cstop offset='0' stop-color='%23e0624a' stop-opacity='0.865'/%3E%3Cstop offset='0.167' stop-color='%23e0624a' stop-opacity='0.778'/%3E%3Cstop offset='0.25' stop-color='%23e0624a' stop-opacity='0.674'/%3E%3Cstop offset='0.333' stop-color='%23e0624a' stop-opacity='0.541'/%3E%3Cstop offset='0.417' stop-color='%23e0624a' stop-opacity='0.396'/%3E%3Cstop offset='0.5' stop-color='%23e0624a' stop-opacity='0.262'/%3E%3Cstop offset='0.583' stop-color='%23e0624a' stop-opacity='0.154'/%3E%3Cstop offset='0.667' stop-color='%23e0624a' stop-opacity='0.0805'/%3E%3Cstop offset='0.833' stop-color='%23e0624a' stop-opacity='0.0147'/%3E%3Cstop offset='1' stop-color='%23e0624a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g3)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='5s' begin='0.0s' repeatCount='indefinite' path='M500 632L620 410'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='5s' begin='0.0s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g3)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='6s' begin='-1.3s' repeatCount='indefinite' path='M500 632L1020 410'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='6s' begin='-1.3s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g3)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='7s' begin='-2.6s' repeatCount='indefinite' path='M820 632L620 410'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='7s' begin='-2.6s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g3)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='8s' begin='-3.9s' repeatCount='indefinite' path='M820 632C869.0 579.5 1010.0 234.1 1140 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='8s' begin='-3.9s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='5s' begin='-5.2s' repeatCount='indefinite' path='M620 410L500 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='5s' begin='-5.2s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='6s' begin='-6.5s' repeatCount='indefinite' path='M620 410L820 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='6s' begin='-6.5s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='7s' begin='-7.8s' repeatCount='indefinite' path='M620 410L1140 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='7s' begin='-7.8s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='8s' begin='-9.1s' repeatCount='indefinite' path='M1020 410L500 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='8s' begin='-9.1s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='5s' begin='-10.4s' repeatCount='indefinite' path='M1020 410L820 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='5s' begin='-10.4s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g4)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='6s' begin='-11.7s' repeatCount='indefinite' path='M1140 632L1140 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='6s' begin='-11.7s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g0)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='7s' begin='-13.0s' repeatCount='indefinite' path='M820 632Q980 586 1140 632'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='7s' begin='-13.0s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g0)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='8s' begin='-14.3s' repeatCount='indefinite' path='M500 190Q660 144 820 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='8s' begin='-14.3s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g0)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='5s' begin='-15.6s' repeatCount='indefinite' path='M820 190Q980 144 1140 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='5s' begin='-15.6s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g1)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='6s' begin='-16.9s' repeatCount='indefinite' path='M150 250C301.5 501.3 859.7 581.4 1140 632'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='6s' begin='-16.9s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g1)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='7s' begin='-18.2s' repeatCount='indefinite' path='M150 250C454.3 405.1 426.5 299.9 620 410'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='7s' begin='-18.2s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g1)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='8s' begin='-19.5s' repeatCount='indefinite' path='M150 250C259.6 271.6 735.8 340.9 820 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='8s' begin='-19.5s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g4)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='5s' begin='-20.8s' repeatCount='indefinite' path='M1490 250C1286.2 491.2 1291.9 593.3 1140 632'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='5s' begin='-20.8s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g4)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='6s' begin='-22.1s' repeatCount='indefinite' path='M1490 250C1276.4 180.6 1296.4 208.3 1140 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='6s' begin='-22.1s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g3)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='7s' begin='-23.4s' repeatCount='indefinite' path='M1490 250C1342.0 441.9 981.0 200.2 620 410'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='7s' begin='-23.4s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g3)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='8s' begin='-24.7s' repeatCount='indefinite' path='M500 632C274.1 515.0 301.9 574.6 150 540'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='8s' begin='-24.7s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='5s' begin='-26.0s' repeatCount='indefinite' path='M1020 410C789.6 168.9 301.0 497.8 150 540'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='5s' begin='-26.0s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='6s' begin='-27.3s' repeatCount='indefinite' path='M620 410C322.5 453.9 358.2 525.3 150 540'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='6s' begin='-27.3s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g1)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='7s' begin='-28.6s' repeatCount='indefinite' path='M150 250C38 290 38 500 150 540'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='7s' begin='-28.6s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='8s' begin='-29.9s' repeatCount='indefinite' path='M620 410C878.6 152.0 1290.1 489.7 1490 540'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='8s' begin='-29.9s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g4)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='5s' begin='-31.2s' repeatCount='indefinite' path='M1140 190C1352.4 270.1 1470.6 529.5 1490 540'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='5s' begin='-31.2s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g0)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='6s' begin='-32.5s' repeatCount='indefinite' path='M820 190C1252.9 450.0 1269.3 391.0 1490 540'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='6s' begin='-32.5s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g0)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='7s' begin='-33.8s' repeatCount='indefinite' path='M1490 250C1602 290 1602 500 1490 540'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='7s' begin='-33.8s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g3)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='8s' begin='-35.1s' repeatCount='indefinite' path='M620 410Q720 364 820 410'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='8s' begin='-35.1s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g3)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='5s' begin='-36.4s' repeatCount='indefinite' path='M1020 410Q920 364 820 410'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='5s' begin='-36.4s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g3)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='6s' begin='-37.7s' repeatCount='indefinite' path='M500 632L820 410'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='6s' begin='-37.7s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g4)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='7s' begin='-39.0s' repeatCount='indefinite' path='M1140 632L820 410'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='7s' begin='-39.0s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='8s' begin='-40.3s' repeatCount='indefinite' path='M820 410L500 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='8s' begin='-40.3s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='5s' begin='-41.6s' repeatCount='indefinite' path='M820 410L820 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='5s' begin='-41.6s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g2)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='6s' begin='-42.9s' repeatCount='indefinite' path='M820 410L1140 190'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='6s' begin='-42.9s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg%3E%3Ccircle r='12' fill='url(%23g3)'/%3E%3Ccircle r='2.2' fill='%23fff8e6'/%3E%3CanimateMotion dur='7s' begin='-44.2s' repeatCount='indefinite' path='M150 540C348.5 412.0 537.2 244.8 820 410'/%3E%3Canimate attributeName='opacity' values='0;1;1;0' keyTimes='0;.15;.85;1' dur='7s' begin='-44.2s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg fill='none' stroke='%23e0624a' stroke-linejoin='round'%3E%3Crect x='792' y='742' width='56' height='56' stroke-width='11' stroke-opacity='0.035'/%3E%3Crect x='792' y='742' width='56' height='56' stroke-width='9' stroke-opacity='0.06'/%3E%3Crect x='792' y='742' width='56' height='56' stroke-width='7' stroke-opacity='0.07'/%3E%3Crect x='792' y='742' width='56' height='56' stroke-width='5' stroke-opacity='0.08'/%3E%3Crect x='792' y='742' width='56' height='56' stroke-width='3' stroke-opacity='0.075'/%3E%3Canimate attributeName='opacity' values='0;.9;0' dur='3.2s' repeatCount='indefinite'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: var(--cx-mapa-tlo);
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
 }
-body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i])::before { content: none !important; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i])::before {
+  content: "" !important;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--cx-mapa-gora) center / 100% 100% no-repeat;
+  will-change: transform;
+}
 /* gdy kursor wchodzi na mapę, przeglądarka zaczyna pobierać nakładki */
 body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i])::after { content: none !important; }
 @media (hover: hover) {
@@ -446,7 +457,7 @@ body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-
     top: 0;
     opacity: .01;
     pointer-events: none;
-    background: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/analiza.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/algebra.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/informatyka.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/prob.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/dyn.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/fin.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/econ.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/ml.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/filozofia.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/fizyka.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/lingwistyka.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/czlowiek.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/lean.svg");
+    background: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/analiza.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/algebra.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/informatyka.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/prob.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/dyn.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/stoch.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/fin.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/econ.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/ml.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/filozofia.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/fizyka.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/lingwistyka.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/czlowiek.svg"), url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/lean.svg");
     background-size: 1px 1px;
   }
 }
@@ -504,15 +515,16 @@ body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-
     aspect-ratio: 600 / 1520;
     max-width: 520px;
     margin: 8px auto 48px !important;
-    background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/mobile.svg");
+    background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/mobile.svg");
   }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i])::before { content: none !important; }
   body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer {
     width: 30%;
     height: 9.87%;
   }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 701px) {
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) { background-image: var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) { --cx-mapa-gora: none; }
 }
 
 /* ===================================================================
@@ -599,7 +611,7 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
      → TABULA RERUM (blok Przyciski: jeden przycisk = jeden temat)
      → EXPLICIT (powiązania z config/relations.json).
    Strona rozpoznawana po linku kanonicznym kończącym się na /‹slug›/
-   (html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i]))), więc strony III poziomu (/notatki/‹dyscyplina›/‹temat›/) i
+   (html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/procesy-i-analiza-stochastyczna/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i]))), więc strony III poziomu (/notatki/‹dyscyplina›/‹temat›/) i
    strona /notatki/ są poza zasięgiem. Tokeny każdej dyscypliny dopisuje
    build/build.py z config/disciplines.json (klucz poziom2).
    Treść w Kubio: (opcjonalnie) sekcja z blokiem Tekst — 1. akapit cytat,
@@ -609,7 +621,7 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
    powtarzałaby długą listę dwunastu stron i plik byłby kilka razy większy.
    =================================================================== */
 
-html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i])) {
+html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/procesy-i-analiza-stochastyczna/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i])) {
   --l2-mosiadz: #b89b5e;
   --l2-mosiadz-j: #d9c08e;
   --l2-szary: #8f887c;
@@ -630,7 +642,7 @@ html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonic
   --l2-pat-size: 480px 480px;
 }
 
-html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i])) body:not(#_):not(#_) {
+html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/procesy-i-analiza-stochastyczna/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i])) body:not(#_):not(#_) {
 
   /* ---------- tło strony: wzór dyscypliny na półprzezroczystym gruncie ---------- */
   & .wp-site-blocks {
@@ -1169,7 +1181,7 @@ html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonic
 /* ---------- tryby katalogu (inny zakres: tylko dyscypliny w danym trybie) ---------- */
 
 /* folia: puste pole przy nieparzystej liczbie tematów (do 12) */
-html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i])) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])):has(> .wp-block-kubio-button__outer:last-child:nth-child(odd)):not(:has(> .wp-block-kubio-button__outer:nth-child(13)))::after {
+html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/procesy-i-analiza-stochastyczna/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i])) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])):has(> .wp-block-kubio-button__outer:last-child:nth-child(odd)):not(:has(> .wp-block-kubio-button__outer:nth-child(13)))::after {
   content: "\25C6   \25C6   \25C6";
   content: "\25C6   \25C6   \25C6" / "";
   display: flex;
@@ -1254,8 +1266,8 @@ html:is(:has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canon
   --l3-rub: #e07a5f;
   --l3-rh: "Notatki";
   --l3-exp: "◆   Explicit   ◆";
-  --l3-legend: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l3/legend.svg");
-  --l3-legend-n: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l3/legend-waski.svg");
+  --l3-legend: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l3/legend.svg");
+  --l3-legend-n: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l3/legend-waski.svg");
   --l3-pad: 26px;
   --l3-tytul: "Cinzel", Georgia, serif;
   --l3-tekst: "Cormorant Garamond", Georgia, serif;
@@ -1296,6 +1308,7 @@ html:has(link[rel="canonical"][href*="/notatki/" i]:not([href$="/notatki/" i])):
     padding: 0 16px !important;
     text-align: center !important;
     font: 600 clamp(32px, 4.2vw, 54px)/1.1 var(--l3-tytul) !important;
+    text-wrap: balance;
     letter-spacing: .05em !important;
     text-transform: none !important;
     color: var(--l3-ink) !important;
@@ -1688,11 +1701,11 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "A";
   --p-numer: "§ I.1";
   --p-epitet: "Liber continui";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/analiza.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/analiza.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/analiza.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/analiza.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/analiza.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/analiza.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/analiza.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/analiza.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/analiza.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/analiza.svg");
   --cx-ksiega: "Liber I\A Fundamenta";
 }
 
@@ -1704,11 +1717,11 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "A";
   --p-numer: "§ I.2";
   --p-epitet: "Liber symmetriae";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/algebra.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/algebra.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/algebra.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/algebra.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/algebra.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/algebra.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/algebra.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/algebra.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/algebra.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/algebra.svg");
 }
 
 /* § I.3 · Informatyka i logika */
@@ -1719,11 +1732,11 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "I";
   --p-numer: "§ I.3";
   --p-epitet: "Liber calculi";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/informatyka.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/informatyka.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/informatyka.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/informatyka.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/informatyka.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/informatyka.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/informatyka.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/informatyka.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/informatyka.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/informatyka.svg");
 }
 
 /* § II.1 · Probabilistyka i statystyka */
@@ -1734,11 +1747,11 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "P";
   --p-numer: "§ II.1";
   --p-epitet: "Liber fortunae";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/prob.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/prob.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/prob.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/prob.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/prob.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/prob.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/prob.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/prob.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/prob.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/prob.svg");
   --cx-ksiega: "Liber II\A Mutatio et casus";
 }
 
@@ -1750,11 +1763,26 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "R";
   --p-numer: "§ II.2";
   --p-epitet: "Liber fluxionum";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/dyn.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/dyn.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/dyn.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/dyn.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/dyn.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/dyn.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/dyn.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/dyn.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/dyn.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/dyn.svg");
+}
+
+/* § II.3 · Procesy i analiza stochastyczna */
+html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])):not(:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="analiza-stochastyczna" i])) {
+  --p-tlo: #130812;
+  --p-tusz: #f8eaf0;
+  --p-akcent: #f25cc8;
+  --p-inicjal: "P";
+  --p-numer: "§ II.3";
+  --p-epitet: "Liber motus incerti";
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/stoch.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/stoch.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/stoch.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/stoch.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/stoch.svg");
 }
 
 /* § III.1 · Matematyka finansowa i aktuarialna */
@@ -1765,27 +1793,27 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "M";
   --p-numer: "§ III.1";
   --p-epitet: "Liber fati et pretii";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/fin.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/fin.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/fin.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/fin.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/fin.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/fin.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/fin.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/fin.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/fin.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/fin.svg");
   --cx-ksiega: "Liber III\A Usus";
 }
 
 /* § III.2 · Ekonomia i ekonometria */
 html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="/notatki/" i]:not([href*="#mapa" i])):not(:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i])) > .wp-block-kubio-button__outer:has(> a:is([href*="ekonometria" i])) {
-  --p-tlo: #12100c;
-  --p-tusz: #ece3cf;
-  --p-akcent: #d39a3a;
+  --p-tlo: #0e120a;
+  --p-tusz: #eceedb;
+  --p-akcent: #cdd957;
   --p-inicjal: "E";
   --p-numer: "§ III.2";
   --p-epitet: "Liber aequilibrii";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/econ.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/econ.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/econ.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/econ.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/econ.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/econ.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/econ.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/econ.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/econ.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/econ.svg");
 }
 
 /* § III.3 · Machine Learning i Data Science */
@@ -1796,12 +1824,12 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "M";
   --p-numer: "§ III.3";
   --p-epitet: "Liber repraesentationis";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/ml.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/ml.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/ml.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/ml.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/ml.svg");
-  --p-font-tytul: "Chakra Petch", var(--cx-font-tytul);
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/ml.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/ml.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/ml.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/ml.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/ml.svg");
+  --p-font-tytul: "JM Chakra Petch", var(--cx-font-tytul);
 }
 
 /* § IV.1 · Filozofia */
@@ -1812,11 +1840,11 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "F";
   --p-numer: "§ IV.1";
   --p-epitet: "Liber quaestionum";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/filozofia.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/filozofia.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/filozofia.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/filozofia.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/filozofia.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/filozofia.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/filozofia.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/filozofia.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/filozofia.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/filozofia.svg");
   --cx-ksiega: "Liber IV\A Philosophia naturalis";
 }
 
@@ -1828,11 +1856,11 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "F";
   --p-numer: "§ IV.2";
   --p-epitet: "Liber naturae";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/fizyka.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/fizyka.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/fizyka.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/fizyka.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/fizyka.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/fizyka.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/fizyka.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/fizyka.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/fizyka.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/fizyka.svg");
 }
 
 /* § V.1 · Lingwistyka i modele językowe */
@@ -1843,11 +1871,11 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "L";
   --p-numer: "§ V.1";
   --p-epitet: "Liber sermonis";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/lingwistyka.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/lingwistyka.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/lingwistyka.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/lingwistyka.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/lingwistyka.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/lingwistyka.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/lingwistyka.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/lingwistyka.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/lingwistyka.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/lingwistyka.svg");
   --cx-ksiega: "Liber V\A Homo loquens";
 }
 
@@ -1859,19 +1887,20 @@ html:has(link[rel="canonical"][href$="/notatki/" i]) body:not(#_):not(#_) .wp-bl
   --p-inicjal: "N";
   --p-numer: "§ V.2";
   --p-epitet: "Liber hominis";
-  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/art/czlowiek.webp");
-  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/hover/czlowiek.svg");
-  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/frame/czlowiek.svg");
-  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/ring/czlowiek.svg");
-  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/initial/czlowiek.svg");
+  --p-ilustracja: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/art/czlowiek.webp");
+  --p-ruch: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/hover/czlowiek.svg");
+  --p-rama: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/frame/czlowiek.svg");
+  --p-pierscien: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/ring/czlowiek.svg");
+  --p-inicjal-tlo: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/initial/czlowiek.svg");
 }
 
 /* ===== mapa: pozycje węzłów i nakładki (z assets/notatki/map/nodes.json) ===== */
 body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/analiza" i])) { left: 25.12%; top: 65.11%; width: 10.73%; height: 16.67%; }
 body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="algebra-i-geometria" i])) { left: 44.63%; top: 65.11%; width: 10.73%; height: 16.67%; }
 body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="informatyka-i-logika" i])) { left: 64.15%; top: 65.11%; width: 10.73%; height: 16.67%; }
-body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="probabilistyka" i])) { left: 34.88%; top: 40.44%; width: 10.73%; height: 16.67%; }
-body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) { left: 54.39%; top: 40.44%; width: 10.73%; height: 16.67%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="probabilistyka" i])) { left: 32.44%; top: 40.44%; width: 10.73%; height: 16.67%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) { left: 56.83%; top: 40.44%; width: 10.73%; height: 16.67%; }
+body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="analiza-stochastyczna" i])) { left: 44.63%; top: 39.11%; width: 10.73%; height: 18%; }
 body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])) { left: 25.12%; top: 16%; width: 10.73%; height: 16.67%; }
 body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="ekonometria" i])) { left: 44.63%; top: 16%; width: 10.73%; height: 16.67%; }
 body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="machine-learning" i], [href*="data-science" i])) { left: 64.15%; top: 16%; width: 10.73%; height: 16.67%; }
@@ -1884,8 +1913,9 @@ body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-
   body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/analiza" i])) { left: 3.33%; top: 42.24%; width: 30%; height: 9.87%; }
   body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="algebra-i-geometria" i])) { left: 35%; top: 42.24%; width: 30%; height: 9.87%; }
   body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="informatyka-i-logika" i])) { left: 66.67%; top: 42.24%; width: 30%; height: 9.87%; }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="probabilistyka" i])) { left: 19.17%; top: 24.47%; width: 30%; height: 9.87%; }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) { left: 50.83%; top: 24.47%; width: 30%; height: 9.87%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="probabilistyka" i])) { left: 3.33%; top: 24.47%; width: 30%; height: 9.87%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) { left: 66.67%; top: 24.47%; width: 30%; height: 9.87%; }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="analiza-stochastyczna" i])) { left: 35%; top: 24.47%; width: 30%; height: 9.87%; }
   body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])) { left: 3.33%; top: 6.71%; width: 30%; height: 9.87%; }
   body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="ekonometria" i])) { left: 35%; top: 6.71%; width: 30%; height: 9.87%; }
   body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="machine-learning" i], [href*="data-science" i])) { left: 66.67%; top: 6.71%; width: 30%; height: 9.87%; }
@@ -1896,19 +1926,20 @@ body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-
   body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]) > .wp-block-kubio-button__outer:has(> a:is([href*="lean4" i])) { left: 31.67%; top: 90.26%; width: 36.67%; height: 7.24%; }
 }
 @media (min-width: 701px) {
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="/notatki/analiza" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/analiza.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="algebra-i-geometria" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/algebra.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="informatyka-i-logika" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/informatyka.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="probabilistyka" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/prob.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/dyn.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/fin.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="ekonometria" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/econ.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="machine-learning" i], [href*="data-science" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/ml.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="filozofia" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/filozofia.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="/fizyka" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/fizyka.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="lingwistyka" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/lingwistyka.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="nauki-o-czlowieku" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/czlowiek.svg"), var(--cx-mapa-tlo); }
-  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="lean4" i])) { background-image: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/map/focus/lean.svg"), var(--cx-mapa-tlo); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="/notatki/analiza" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/analiza.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="algebra-i-geometria" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/algebra.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="informatyka-i-logika" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/informatyka.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="probabilistyka" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/prob.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="/notatki/rownania" i], [href*="uklady-dynamiczne" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/dyn.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="analiza-stochastyczna" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/stoch.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="aktuarialna" i], [href*="matematyka-finansowa" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/fin.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="ekonometria" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/econ.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="machine-learning" i], [href*="data-science" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/ml.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="filozofia" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/filozofia.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="/fizyka" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/fizyka.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="lingwistyka" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/lingwistyka.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="nauki-o-czlowieku" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/czlowiek.svg"); }
+  body:not(#_):not(#_) .wp-block-kubio-buttongroup__spacing:has(> .wp-block-kubio-button__outer > a[href*="#mapa" i]):has(> .wp-block-kubio-button__outer:is(:hover, :focus-within)> a:is([href*="lean4" i])) { --cx-mapa-gora: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/map/focus/lean.svg"); }
 }
 
 /* ===== poziom II: tokeny rozdziałów (config/disciplines.json → poziom2) ===== */
@@ -1926,13 +1957,13 @@ html:has(link[rel="canonical"][href$="/analiza/" i]) {
   --l2-num: "§ I.1";
   --l2-rh: "Notatki · Liber I · Fundamenta ·  ";
   --l2-exp: "◆  Explicit Liber continui  ◆";
-  --l2-rel: "Prowadzi do: Probabilistyka (teoria miary) · Układy dynamiczne (analiza) · Fizyka (równania różniczkowe)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/analiza/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/analiza/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/analiza/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/analiza/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/analiza/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/analiza/sigils-anim.svg");
+  --l2-rel: "Prowadzi do: Probabilistyka (teoria miary) · Układy dynamiczne (analiza) · Fizyka (równania różniczkowe) · Analiza stochastyczna (przestrzenie L²)";
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/analiza/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/analiza/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/analiza/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/analiza/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/analiza/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/analiza/sigils-anim.svg");
   --l2-n: 6;
   --l2-orn: linear-gradient(var(--l2-a), var(--l2-a)) 8px 8px / 14px 1px no-repeat, linear-gradient(var(--l2-a), var(--l2-a)) 8px 8px / 1px 14px no-repeat, linear-gradient(var(--l2-a), var(--l2-a)) calc(100% - 8px) calc(100% - 8px) / 14px 1px no-repeat, linear-gradient(var(--l2-a), var(--l2-a)) calc(100% - 8px) calc(100% - 8px) / 1px 14px no-repeat;
 }
@@ -1959,13 +1990,13 @@ html:has(link[rel="canonical"][href$="/algebra-i-geometria/" i]) {
   --l2-rh: "Notatki · Liber I · Fundamenta ·  ";
   --l2-exp: "◆  Explicit Liber symmetriae  ◆";
   --l2-rel: "Prowadzi do: Probabilistyka (algebra liniowa) · ML i Data Science (algebra liniowa) · Informatyka i logika (matematyka dyskretna)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/algebra/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/algebra/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/algebra/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/algebra/pattern.svg");
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/algebra/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/algebra/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/algebra/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/algebra/pattern.svg");
   --l2-pat-size: 480px 416px;
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/algebra/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/algebra/sigils-anim.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/algebra/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/algebra/sigils-anim.svg");
   --l2-n: 6;
   --l2-osh: inset 0 0 0 7px var(--l2-cg), inset 0 0 0 8px rgba(47, 179, 154, .35);
 }
@@ -1991,13 +2022,13 @@ html:has(link[rel="canonical"][href$="/informatyka-i-logika/" i]) {
   --l2-num: "§ I.3";
   --l2-rh: "Notatki · Liber I · Fundamenta ·  ";
   --l2-exp: "◆  Explicit Liber calculi  ◆";
-  --l2-rel: "Opiera się na: Algebra i geometria (matematyka dyskretna) · Filozofia (logika) · Lingwistyka (gramatyki formalne)\A Prowadzi do: ML i Data Science (algorytmy)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/informatyka/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/informatyka/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/informatyka/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/informatyka/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/informatyka/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/informatyka/sigils-anim.svg");
+  --l2-rel: "Opiera się na: Algebra i geometria (matematyka dyskretna) · Filozofia (logika) · Lingwistyka (gramatyki formalne)\A Prowadzi do: ML i Data Science (algorytmy) · Analiza stochastyczna (symulacje Monte Carlo)";
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/informatyka/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/informatyka/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/informatyka/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/informatyka/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/informatyka/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/informatyka/sigils-anim.svg");
   --l2-n: 6;
   --l2-osh: inset 6px 0 0 #c4452f;
 }
@@ -2023,13 +2054,13 @@ html:has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]) {
   --l2-num: "§ II.1";
   --l2-rh: "Notatki · Liber II · Mutatio et casus ·  ";
   --l2-exp: "◆  Explicit Liber fortunae  ◆";
-  --l2-rel: "Opiera się na: Analiza (teoria miary) · Algebra i geometria (algebra liniowa) · Filozofia (indukcja) · Lingwistyka (teoria informacji)\A Prowadzi do: Finanse i aktuariat (modele stochastyczne) · Ekonomia (ekonometria) · ML i Data Science (uczenie statystyczne) · Fizyka (fizyka statystyczna) · Nauki o człowieku (psychometria)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/prob/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/prob/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/prob/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/prob/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/prob/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/prob/sigils-anim.svg");
+  --l2-rel: "Opiera się na: Analiza (teoria miary) · Algebra i geometria (algebra liniowa) · Filozofia (indukcja) · Lingwistyka (teoria informacji)\A Prowadzi do: Finanse i aktuariat (modele stochastyczne) · Ekonomia (ekonometria) · ML i Data Science (uczenie statystyczne) · Fizyka (fizyka statystyczna) · Nauki o człowieku (psychometria) · Analiza stochastyczna (martyngały)";
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/prob/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/prob/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/prob/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/prob/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/prob/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/prob/sigils-anim.svg");
   --l2-n: 6;
   --l2-bs: dotted;
 }
@@ -2055,16 +2086,48 @@ html:has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/
   --l2-num: "§ II.2";
   --l2-rh: "Notatki · Liber II · Mutatio et casus ·  ";
   --l2-exp: "◆  Explicit Liber fluxionum  ◆";
-  --l2-rel: "Opiera się na: Analiza (analiza)\A Prowadzi do: Finanse i aktuariat (SDE) · Ekonomia (sterowanie optymalne) · Fizyka (mechanika)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/dyn/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/dyn/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/dyn/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/dyn/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/dyn/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/dyn/sigils-anim.svg");
+  --l2-rel: "Opiera się na: Analiza (analiza)\A Prowadzi do: Finanse i aktuariat (SDE) · Ekonomia (sterowanie optymalne) · Fizyka (mechanika) · Analiza stochastyczna (ODE → SDE)";
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/dyn/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/dyn/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/dyn/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/dyn/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/dyn/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/dyn/sigils-anim.svg");
   --l2-n: 6;
 }
 html:has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
+  & > .wp-block-kubio-button__outer:nth-child(6n+1) { --l2-sx: 0.0%; }
+  & > .wp-block-kubio-button__outer:nth-child(6n+2) { --l2-sx: 20.0%; }
+  & > .wp-block-kubio-button__outer:nth-child(6n+3) { --l2-sx: 40.0%; }
+  & > .wp-block-kubio-button__outer:nth-child(6n+4) { --l2-sx: 60.0%; }
+  & > .wp-block-kubio-button__outer:nth-child(6n+5) { --l2-sx: 80.0%; }
+  & > .wp-block-kubio-button__outer:nth-child(6n+6) { --l2-sx: 100.0%; }
+}
+
+/* § II.3 · Procesy i analiza stochastyczna — poziom II */
+html:has(link[rel="canonical"][href$="/procesy-i-analiza-stochastyczna/" i]) {
+  --l2-tlo: #130812;
+  --l2-ink: #f8eaf0;
+  --l2-ink2: #cfc1c8;
+  --l2-a: #f25cc8;
+  --l2-cg: #190e18;
+  --l2-cgh: #230e1f;
+  --l2-ig: #451138;
+  --l2-veil: #130812c4;
+  --l2-num: "§ II.3";
+  --l2-rh: "Notatki · Liber II · Mutatio et casus ·  ";
+  --l2-exp: "◆  Explicit Liber motus incerti  ◆";
+  --l2-rel: "Opiera się na: Probabilistyka (martyngały) · Układy dynamiczne (ODE → SDE) · Analiza (przestrzenie L²) · Informatyka i logika (symulacje Monte Carlo) · Fizyka (ruch Browna)\A Prowadzi do: Finanse i aktuariat (wycena martyngałowa) · Ekonomia (gry stochastyczne) · ML i Data Science (modele dyfuzyjne)";
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/stoch/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/stoch/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/stoch/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/stoch/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/stoch/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/stoch/sigils-anim.svg");
+  --l2-n: 6;
+  --l2-orn: linear-gradient(#b89b5e, #b89b5e) 5px 5px / 14px 1px no-repeat, linear-gradient(#b89b5e, #b89b5e) 5px 5px / 1px 14px no-repeat, linear-gradient(#ff7a5c, #ff7a5c) 8px 8px / 11px 1px no-repeat, linear-gradient(#ff7a5c, #ff7a5c) 8px 8px / 1px 11px no-repeat, linear-gradient(#f25cc8, #f25cc8) 11px 11px / 8px 1px no-repeat, linear-gradient(#f25cc8, #f25cc8) 11px 11px / 1px 8px no-repeat;
+}
+html:has(link[rel="canonical"][href$="/procesy-i-analiza-stochastyczna/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
   & > .wp-block-kubio-button__outer:nth-child(6n+1) { --l2-sx: 0.0%; }
   & > .wp-block-kubio-button__outer:nth-child(6n+2) { --l2-sx: 20.0%; }
   & > .wp-block-kubio-button__outer:nth-child(6n+3) { --l2-sx: 40.0%; }
@@ -2086,13 +2149,13 @@ html:has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]) 
   --l2-num: "§ III.1";
   --l2-rh: "Notatki · Liber III · Usus ·  ";
   --l2-exp: "◆  Explicit Liber fati et pretii  ◆";
-  --l2-rel: "Opiera się na: Probabilistyka (modele stochastyczne) · Układy dynamiczne (SDE)\A Prowadzi do: Ekonomia (ekonomia finansowa)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fin/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fin/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fin/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fin/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fin/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fin/sigils-anim.svg");
+  --l2-rel: "Opiera się na: Probabilistyka (modele stochastyczne) · Układy dynamiczne (SDE) · Analiza stochastyczna (wycena martyngałowa)\A Prowadzi do: Ekonomia (ekonomia finansowa)";
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fin/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fin/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fin/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fin/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fin/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fin/sigils-anim.svg");
   --l2-n: 6;
   --l2-bs: dashed;
 }
@@ -2107,26 +2170,26 @@ html:has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]) 
 
 /* § III.2 · Ekonomia i ekonometria — poziom II */
 html:has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]) {
-  --l2-tlo: #12100c;
-  --l2-ink: #ece3cf;
-  --l2-ink2: #c5bdac;
-  --l2-a: #d39a3a;
-  --l2-cg: #181612;
-  --l2-cgh: #201a0f;
-  --l2-ig: #56401c;
-  --l2-veil: #12100cc4;
+  --l2-tlo: #0e120a;
+  --l2-ink: #eceedb;
+  --l2-ink2: #c4c6b5;
+  --l2-a: #cdd957;
+  --l2-cg: #141810;
+  --l2-cgh: #1b200f;
+  --l2-ig: #515825;
+  --l2-veil: #0e120ac4;
   --l2-num: "§ III.2";
   --l2-rh: "Notatki · Liber III · Usus ·  ";
   --l2-exp: "◆  Explicit Liber aequilibrii  ◆";
-  --l2-rel: "Opiera się na: Probabilistyka (ekonometria) · Układy dynamiczne (sterowanie optymalne) · Finanse i aktuariat (ekonomia finansowa) · Filozofia (racjonalność)\A Prowadzi do: ML i Data Science (optymalizacja) · Nauki o człowieku (ekonomia behawioralna)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/econ/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/econ/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/econ/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/econ/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/econ/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/econ/sigils-anim.svg");
+  --l2-rel: "Opiera się na: Probabilistyka (ekonometria) · Układy dynamiczne (sterowanie optymalne) · Finanse i aktuariat (ekonomia finansowa) · Filozofia (racjonalność) · Analiza stochastyczna (gry stochastyczne)\A Prowadzi do: ML i Data Science (optymalizacja) · Nauki o człowieku (ekonomia behawioralna)";
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/econ/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/econ/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/econ/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/econ/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/econ/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/econ/sigils-anim.svg");
   --l2-n: 6;
-  --l2-orn: linear-gradient(rgba(127, 147, 173, .09) 1px, transparent 1px) 0 0 / 12px 12px, linear-gradient(90deg, rgba(127, 147, 173, .09) 1px, transparent 1px) 0 0 / 12px 12px;
+  --l2-orn: linear-gradient(rgba(168, 184, 110, .08) 1px, transparent 1px) 0 0 / 12px 12px, linear-gradient(90deg, rgba(168, 184, 110, .08) 1px, transparent 1px) 0 0 / 12px 12px;
 }
 html:has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
   & > .wp-block-kubio-button__outer:nth-child(6n+1) { --l2-sx: 0.0%; }
@@ -2150,15 +2213,15 @@ html:has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]) {
   --l2-num: "§ III.3";
   --l2-rh: "Notatki · Liber III · Usus ·  ";
   --l2-exp: "◆  Explicit Liber repraesentationis  ◆";
-  --l2-rel: "Opiera się na: Algebra i geometria (algebra liniowa) · Probabilistyka (uczenie statystyczne) · Informatyka i logika (algorytmy) · Ekonomia (optymalizacja) · Lingwistyka (modele językowe)\A Prowadzi do: Nauki o człowieku (modele poznawcze)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/ml/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/ml/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/ml/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/ml/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/ml/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/ml/sigils-anim.svg");
+  --l2-rel: "Opiera się na: Algebra i geometria (algebra liniowa) · Probabilistyka (uczenie statystyczne) · Informatyka i logika (algorytmy) · Ekonomia (optymalizacja) · Lingwistyka (modele językowe) · Analiza stochastyczna (modele dyfuzyjne)\A Prowadzi do: Nauki o człowieku (modele poznawcze)";
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/ml/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/ml/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/ml/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/ml/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/ml/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/ml/sigils-anim.svg");
   --l2-n: 6;
-  --l2-tf: "Chakra Petch", var(--l2-tytul);
+  --l2-tf: "JM Chakra Petch", var(--l2-tytul);
   --l2-osh: inset 0 0 0 1px rgba(79, 227, 160, .3);
 }
 html:has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
@@ -2184,12 +2247,12 @@ html:has(link[rel="canonical"][href$="/filozofia/" i]) {
   --l2-rh: "Notatki · Liber IV · Philosophia naturalis ·  ";
   --l2-exp: "◆  Explicit Liber quaestionum  ◆";
   --l2-rel: "Prowadzi do: Informatyka i logika (logika) · Probabilistyka (indukcja) · Ekonomia (racjonalność) · Fizyka (filozofia przyrody)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/filozofia/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/filozofia/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/filozofia/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/filozofia/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/filozofia/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/filozofia/sigils-anim.svg");
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/filozofia/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/filozofia/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/filozofia/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/filozofia/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/filozofia/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/filozofia/sigils-anim.svg");
   --l2-n: 6;
 }
 html:has(link[rel="canonical"][href$="/filozofia/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
@@ -2214,13 +2277,13 @@ html:has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]) {
   --l2-num: "§ IV.2";
   --l2-rh: "Notatki · Liber IV · Philosophia naturalis ·  ";
   --l2-exp: "◆  Explicit Liber naturae  ◆";
-  --l2-rel: "Opiera się na: Analiza (równania różniczkowe) · Układy dynamiczne (mechanika) · Probabilistyka (fizyka statystyczna) · Filozofia (filozofia przyrody)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fizyka/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fizyka/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fizyka/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fizyka/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fizyka/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/fizyka/sigils-anim.svg");
+  --l2-rel: "Opiera się na: Analiza (równania różniczkowe) · Układy dynamiczne (mechanika) · Probabilistyka (fizyka statystyczna) · Filozofia (filozofia przyrody)\A Prowadzi do: Analiza stochastyczna (ruch Browna)";
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fizyka/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fizyka/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fizyka/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fizyka/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fizyka/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/fizyka/sigils-anim.svg");
   --l2-n: 6;
 }
 html:has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
@@ -2246,12 +2309,12 @@ html:has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]) {
   --l2-rh: "Notatki · Liber V · Homo loquens ·  ";
   --l2-exp: "◆  Explicit Liber sermonis  ◆";
   --l2-rel: "Prowadzi do: Informatyka i logika (gramatyki formalne) · ML i Data Science (modele językowe) · Probabilistyka (teoria informacji) · Nauki o człowieku (psycholingwistyka)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/lingwistyka/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/lingwistyka/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/lingwistyka/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/lingwistyka/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/lingwistyka/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/lingwistyka/sigils-anim.svg");
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/lingwistyka/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/lingwistyka/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/lingwistyka/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/lingwistyka/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/lingwistyka/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/lingwistyka/sigils-anim.svg");
   --l2-n: 5;
 }
 html:has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
@@ -2276,12 +2339,12 @@ html:has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i]) {
   --l2-rh: "Notatki · Liber V · Homo loquens ·  ";
   --l2-exp: "◆  Explicit Liber hominis  ◆";
   --l2-rel: "Opiera się na: Probabilistyka (psychometria) · ML i Data Science (modele poznawcze) · Ekonomia (ekonomia behawioralna) · Lingwistyka (psycholingwistyka)";
-  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/czlowiek/verso.svg");
-  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/czlowiek/verso-anim.svg");
-  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/czlowiek/recto.svg");
-  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/czlowiek/pattern.svg");
-  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/czlowiek/sigils.svg");
-  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@a22561d734ffab1067e468665ba9ec1963142cc6/assets/notatki/l2/czlowiek/sigils-anim.svg");
+  --l2-verso: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/czlowiek/verso.svg");
+  --l2-verso-a: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/czlowiek/verso-anim.svg");
+  --l2-recto: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/czlowiek/recto.svg");
+  --l2-pat: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/czlowiek/pattern.svg");
+  --l2-sig: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/czlowiek/sigils.svg");
+  --l2-siga: url("https://fastly.jsdelivr.net/gh/jmDarcy/Strona_Wordpress@07c897e255166395d285d5dafed12d087a92820c/assets/notatki/l2/czlowiek/sigils-anim.svg");
   --l2-n: 6;
 }
 html:has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
@@ -2294,7 +2357,7 @@ html:has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i]) body:not(#_):not(
 }
 
 /* ===== poziom II: rubryki tematów (config/disciplines.json → rubryki) ===== */
-html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i])) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
+html:is(:has(link[rel="canonical"][href$="/analiza/" i]), :has(link[rel="canonical"][href$="/algebra-i-geometria/" i]), :has(link[rel="canonical"][href$="/informatyka-i-logika/" i]), :has(link[rel="canonical"][href$="/probabilistyka-i-statystyka/" i]), :has(link[rel="canonical"][href$="/rownania-rozniczkowe-i-uklady-dynamiczne/" i]), :has(link[rel="canonical"][href$="/procesy-i-analiza-stochastyczna/" i]), :has(link[rel="canonical"][href$="/matematyka-finansowa-i-aktuarialna/" i]), :has(link[rel="canonical"][href$="/ekonomia-i-ekonometria/" i]), :has(link[rel="canonical"][href$="/machine-learning-i-data-science/" i]), :has(link[rel="canonical"][href$="/filozofia/" i]), :has(link[rel="canonical"][href$="/fizyka-i-nauki-przyrodnicze/" i]), :has(link[rel="canonical"][href$="/lingwistyka-i-modele-jezykowe/" i]), :has(link[rel="canonical"][href$="/nauki-o-czlowieku/" i])) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-buttongroup__spacing:not(:has(> .wp-block-kubio-button__outer > a[href$="/notatki/" i])) {
   & > .wp-block-kubio-button__outer:has(> a[href$="#kurs-uw" i]) { --l2-rub: "Kurs · Uniwersytet Warszawski"; }
   & > .wp-block-kubio-button__outer:has(> a[href$="#kurs-sgh" i]) { --l2-rub: "Kurs · Warsaw School of Economics"; }
 }
@@ -2351,6 +2414,16 @@ html:has(link[rel="canonical"][href*="/rownania-rozniczkowe-i-uklady-dynamiczne/
   --l3-exp: "◆   Explicit · Równania różniczkowe i układy dynamiczne   ◆";
 }
 
+html:has(link[rel="canonical"][href*="/procesy-i-analiza-stochastyczna/" i]:not([href$="/procesy-i-analiza-stochastyczna/" i])) {
+  --l3-tlo: #130812;
+  --l3-karta: #1b111a;
+  --l3-a: #f25cc8;
+  --l3-ink: #f8eaf0;
+  --l3-ink2: #cabdc4;
+  --l3-rh: "Notatki · Procesy i analiza stochastyczna";
+  --l3-exp: "◆   Explicit · Procesy i analiza stochastyczna   ◆";
+}
+
 html:has(link[rel="canonical"][href*="/matematyka-finansowa-i-aktuarialna/" i]:not([href$="/matematyka-finansowa-i-aktuarialna/" i])) {
   --l3-tlo: #100b18;
   --l3-karta: #181420;
@@ -2362,11 +2435,11 @@ html:has(link[rel="canonical"][href*="/matematyka-finansowa-i-aktuarialna/" i]:n
 }
 
 html:has(link[rel="canonical"][href*="/ekonomia-i-ekonometria/" i]:not([href$="/ekonomia-i-ekonometria/" i])) {
-  --l3-tlo: #12100c;
-  --l3-karta: #1a1815;
-  --l3-a: #d39a3a;
-  --l3-ink: #ece3cf;
-  --l3-ink2: #c0b9a8;
+  --l3-tlo: #0e120a;
+  --l3-karta: #161a13;
+  --l3-a: #cdd957;
+  --l3-ink: #eceedb;
+  --l3-ink2: #c0c2b1;
   --l3-rh: "Notatki · Ekonomia i ekonometria";
   --l3-exp: "◆   Explicit · Ekonomia i ekonometria   ◆";
 }
