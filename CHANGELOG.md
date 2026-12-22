@@ -6,6 +6,8 @@
   Its button is recognised by `lean4` or `lean-4`.
 * New page (sketch) `/informatyka-i-logika/lean-4-proof-assistant/`, same blocks
   as *Logika matematyczna i teoria mnogości*.
+* Level III on phones: the opening lines wrap, so the page no longer grows
+  wider than the screen.
 
 ## v5.3 — 2026-12-22 · no boxes on the map; chapters without subjects
 

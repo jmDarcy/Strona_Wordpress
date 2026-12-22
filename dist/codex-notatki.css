@@ -1359,6 +1359,8 @@ html:has(link[rel="canonical"][href*="/notatki/" i]:not([href$="/notatki/" i])):
      3 bloki Tekst = zapowiedź · cytat · autor; 2 bloki = cytat · autor; 1 = cytat.
      Nadpisuje starszy styl cytatu z globalnego CSS (romby, wielki cudzysłów w tle). */
   & .wp-block-post-content > .wp-block-kubio-section__outer:not(:has(.wp-block-kubio-divider__outer)) .wp-block-kubio-column__align {
+    flex-shrink: 1 !important;          /* Kubio: 1 0 auto — na telefonie wiersz nie łamał się i poszerzał stronę */
+    min-width: 0 !important;
     max-width: 820px;
     margin: 0 auto !important;
     padding: 34px 16px 0 !important;
