@@ -6,6 +6,14 @@ const fonts = {}; for (const k in F) fonts[k] = ot.loadSync(path.join(__dirname,
 const missing = new Set();
 const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 let DEFS = null;
+// Cinzel has no quantifiers: ∃ and ∀ are its own E and A turned by 180°, so they match the lettering
+const TURNED = { '∃': 'E', '∀': 'A' }, turnedCache = {};
+function turned(fk, ch) {
+  if (turnedCache[fk + ch]) return turnedCache[fk + ch];
+  const g = fonts[fk].charToGlyph(TURNED[ch]), H = fonts[fk].charToGlyph('H').getMetrics().yMax, adv = g.advanceWidth, em = fonts[fk].unitsPerEm;
+  return (turnedCache[fk + ch] = { index: 'turned-' + TURNED[ch], unicode: ch.codePointAt(0), advanceWidth: adv,
+    getPath: () => { const p = g.getPath(0, 0, em); for (const c of p.commands) for (const k of ['', '1', '2']) if (c['x' + k] !== undefined) { c['x' + k] = adv - c['x' + k]; c['y' + k] = -H - c['y' + k]; } return p; } });
+}
 function glyphId(fk, g) { const id = `g-${fk}-${g.index}`; if (!DEFS.has(id)) { const p = g.getPath(0, 0, fonts[fk].unitsPerEm).toPathData(0); DEFS.set(id, p); } return id; }
 function textToPath(attrs, str) {
   const a = {}; attrs.replace(/([\w-]+)="([^"]*)"/g, (m, k, v) => { a[k] = v; });
@@ -13,6 +21,7 @@ function textToPath(attrs, str) {
   const sc = size / font.unitsPerEm;
   // one entry per character: [fontKey, glyph]
   const run = [...str].map(ch => {
+    if (TURNED[ch] && /^(cinzel|deco)/.test(fk)) return [fk, turned(fk, ch)];
     for (const k of [fk, ...FALLBACK]) { const g = fonts[k].charToGlyph(ch); if (g.unicode !== undefined || ch === ' ') return [k, g]; }
     missing.add(fk + ':' + ch); return [fk, font.charToGlyph(ch)];
   });

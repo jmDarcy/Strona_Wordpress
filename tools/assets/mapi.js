@@ -89,6 +89,16 @@ function routeOf(a, b, ty) {
 const routeAll = () => { for (const [a, b, ty] of EDGES) if (![a, b].some(n => PILLAR.has(n))) routeOf(a, b, ty); for (const [a, b, ty] of EDGES) routeOf(a, b, ty); };
 
 
+/* „Formalizacja · L∃∀N”: italic word, then Lean spelt with the quantifiers in the
+   site's own capitals, between two tapering brass rules */
+const leanMark = (x, y, k, col, rules = 74) => {
+  // widths in em, read from the font files (Formalizacja in Cormorant italic, LEAN in Cinzel SemiBold)
+  const s1 = 21 * k, s2 = 17 * k, ls = 2.4 * k, wa = 4.593 * s1 + .3 * 11, wb = 2.783 * s2 + 3 * ls, gap = 13 * k, w = wa + 2 * gap + wb, x0 = x - w / 2, xm = x0 + wa + gap, my = y - 5.5 * k;
+  const dia = (cx, r, f) => `<path d="M${(cx - r).toFixed(1)} ${my.toFixed(1)}l${r} ${-r}l${r} ${r}l${-r} ${r}z" fill="${f}"/>`;
+  const rule = s => { const x1 = x + s * (w / 2 + 16 * k), x2 = x1 + s * rules * k; return `<path d="M${x1.toFixed(1)} ${(my - .7).toFixed(1)}L${x2.toFixed(1)} ${my.toFixed(1)}L${x1.toFixed(1)} ${(my + .7).toFixed(1)}z" fill="#b89b5e"/>` + dia(x1, 2.4 * k, '#b89b5e'); };
+  return (rules ? rule(-1) + rule(1) : '') + T(x0, y, 'Formalizacja', { f: 'cormi', s: 21 * k, fill: '#ece6da', ls: .3 }) + dia(xm, 2.6 * k, col) + T(xm + gap, y, 'L∃∀N', { f: 'cinzel6', s: 17 * k, fill: col, ls: 2.4 * k });
+};
+
 function mapBaseV2() {
   routeAll();
   const brass = '#b89b5e', mute = '#8f887c';
@@ -102,7 +112,7 @@ function mapBaseV2() {
   s += `<rect x="${MC - 28}" y="742" width="56" height="56" fill="#0b0c0e" stroke="#c4452f" stroke-width="1.6"/><path d="M${MC - 9} 756V786M${MC - 9} 771H${MC + 14}" stroke="#c4452f" stroke-width="3" fill="none"/>`;
   s += T(MC, 66, 'MAPA ZALEŻNOŚCI', { f: 'cinzel', s: 26, a: 'middle', fill: '#ece6da', ls: 4 });
   [[PLX + 78, ['LIBER IV', 'PHILOSOPHIA', 'NATURALIS']], [PRX + 78, ['LIBER V', 'HOMO', 'LOQUENS']]].forEach(([x, ls]) => ls.forEach((t, i) => { s += T(x, 146 + i * 16, t, { f: 'cinzel', s: i ? 10 : 12, a: 'middle', fill: mute, ls: 2 }); }));
-  s += T(MC, 815, 'formalizacja · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: '#c4452f' });
+  s += leanMark(MC, 815.5, .88, '#e0624a');
   // relations, fading out around the names
   s += '<g mask="url(#fade)">';
   for (const [a, b, ty] of EDGES) { const Tt = RTYPES[ty]; s += `<path d="${routeOf(a, b, ty).d}" fill="none" stroke="${Tt[2]}" stroke-width="1.7" stroke-opacity=".7" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''} stroke-linecap="round"/>`; }
@@ -205,10 +215,9 @@ function mapFocusLean() {
   for (let k = 0; k < 3; k++) s += `<rect x="${kx - 28}" y="${ky - 28}" width="56" height="56" fill="none" stroke="${R}" stroke-width="2" style="transform-box:fill-box;transform-origin:center"><animateTransform attributeName="transform" type="scale" values="1;2.4" dur="2.4s" begin="${k * 0.8}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="${k * 0.8}s" repeatCount="indefinite"/></rect>`;
   s += [[16, .06], [11, .10], [7, .16]].map(([w, o]) => `<rect x="${kx - 30}" y="${ky - 30}" width="60" height="60" fill="none" stroke="${R}" stroke-width="${w}" stroke-opacity="${o}" stroke-linejoin="round"/>`).join('');
   s += `<g><rect x="${kx - 30}" y="${ky - 30}" width="60" height="60" fill="#0b0c0e" stroke="${R}" stroke-width="2.4"/><path d="M${kx - 10} ${ky - 15}V${ky + 15}M${kx - 10} ${ky}H${kx + 14}" stroke="${R}" stroke-width="3.4" fill="none"/></g>`;
-  s += T(kx, 815, 'formalizacja · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: R });
   s += '</g>';
   // caption: a proof is typed and checked
-  let cap = T(MC, 846, '⊢  FORMALIZACJA · LEAN 4', { f: 'cinzel', s: 14, a: 'middle', fill: R, ls: 1 });
+  let cap = leanMark(MC, 847, 1, R, 120);
   cap += `<g clip-path="url(#ty)">${T(CX0, 868, CODE, { f: 'mono', s: 15, fill: '#ece6da' })}</g>`;
   cap += `<rect x="${CX0}" y="853" width="9" height="18" fill="${R}"><animate attributeName="x" values="${CX0};${CX0};${CX0 + CW};${CX0 + CW}" keyTimes="0;.08;.55;1" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>`;
   cap += `<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.58;.62;.95;1" dur="8s" repeatCount="indefinite"/>${T(CX0 + CW + 130, 868, '✓ no goals', { f: 'mono', s: 15, a: 'end', fill: '#7ccf8a' })}</g>`;
@@ -233,7 +242,7 @@ function mapMobileV2() {
   MOB_ROWS.forEach(([lab, , y]) => { s += `<line x1="40" y1="${y - 92}" x2="560" y2="${y - 92}" stroke="#b89b5e" stroke-opacity=".4"/>` + T(300, y - 70, lab, { f: 'cinzel', s: 15, a: 'middle', fill: '#8f887c', ls: 2 }); });
   for (const d of DISC) { const [x, y] = pos[d.id]; s += medallion(d.id, x, y, 42, false, false); ML[d.id].forEach((l, i) => { s += T(x, y + 70 + i * 18, l, { f: 'cinzel', s: 13, a: 'middle', ls: .5 }); }); }
   s += `<rect x="272" y="${MOB_KEY}" width="56" height="56" fill="#0b0c0e" stroke="#c4452f" stroke-width="1.6"/><path d="M291 ${MOB_KEY + 14}V${MOB_KEY + 44}M291 ${MOB_KEY + 29}H314" stroke="#c4452f" stroke-width="3" fill="none"/>`;
-  s += T(300, MOB_KEY + 82, 'formalizacja · Lean 4', { f: 'mono', s: 14, a: 'middle', fill: '#c4452f' });
+  s += leanMark(300, MOB_KEY + 84, 1.12, '#e0624a', 60);
   return s + '</svg>';
 }
 

@@ -1,8 +1,13 @@
 # Changelog
 
+## v5.5 — 2026-12-23 · the cornerstone's lettering
+
+* “Formalizacja ◆ L∃∀N” in Cormorant italic and Cinzel, between tapering brass
+  rules; ∃ and ∀ are Cinzel's own E and A turned by 180° (`outline.js`).
+
 ## v5.4 — 2026-12-22 · Lean 4
 
-* Map: the cornerstone is labelled “formalizacja · Lean 4”, also on hover.
+* Map: the cornerstone is labelled “formalizacja · Lean 4”.
   Its button is recognised by `lean4` or `lean-4`.
 * New page (sketch) `/informatyka-i-logika/lean-4-proof-assistant/`, same blocks
   as *Logika matematyczna i teoria mnogości*.
