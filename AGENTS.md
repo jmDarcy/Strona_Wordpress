@@ -167,7 +167,7 @@ page = button order in Kubio.
   concept labels on pills, caption “opiera się na … / prowadzi do …”). The 13th node is
   the ⊢ cornerstone (`lean4` in the link) with a typed Lean proof.
 - Relations from pillar disciplines are cubic curves chosen by an optimiser to avoid
-  medallions, names, book captions and the arch; every relation has a dark casing.
+  medallions, names, book captions and the arch; every relation cuts a small gap in the architecture; lines fade out around names (no boxes).
   Same-pillar relations bow outward. Concept labels must stay inside the map.
 - Phone (`max-width: 700px`): vertical five-book map `map/mobile.svg`
   (600 × 1520), nodes are plain links.

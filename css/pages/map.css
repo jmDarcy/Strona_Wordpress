@@ -35,7 +35,11 @@
   /* warstwa ruchoma (iskry albo powiązania) leży osobno w ::before, dzięki
      czemu przeglądarka nie przerysowuje całej mapy w każdej klatce */
   --cx-mapa-gora: {{MAP_LIFE}};
-  background-image: var(--cx-mapa-tlo);
+  /* welon (przygaszenie mapy przy wskazaniu) leży w tle razem z rysunkiem:
+     stoi, więc nie może być częścią animowanej nakładki; brzegi ma miękkie */
+  --cx-mapa-welon-obraz: {{MAP_VEIL}};
+  --cx-mapa-welon: none;
+  background-image: var(--cx-mapa-welon), var(--cx-mapa-tlo);
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;

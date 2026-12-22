@@ -18,8 +18,21 @@ const PILLAR = new Set(['filozofia', 'fizyka', 'lingwistyka', 'czlowiek']);
 const NAME_LINES = { fizyka: ['FIZYKA I NAUKI', 'PRZYRODNICZE'], czlowiek: ['NAUKI', 'O CZŁOWIEKU'], analiza: ['ANALIZA'], algebra: ['ALGEBRA', 'I GEOMETRIA'], informatyka: ['INFORMATYKA', 'I LOGIKA'], prob: ['PROBABILISTYKA', 'I STATYSTYKA'], dyn: ['UKŁADY', 'DYNAMICZNE'], stoch: ['PROCESY I ANALIZA', 'STOCHASTYCZNA'], fin: ['MATEMATYKA FIN.', 'I AKTUARIALNA'], econ: ['EKONOMIA', 'I EKONOMETRIA'], ml: ['MACHINE LEARNING', 'I DATA SCIENCE'], filozofia: ['FILOZOFIA'], lingwistyka: ['LINGWISTYKA', 'I MODELE JĘZYKOWE'] };
 // the names stand on a dark ground, so relations never strike through the letters
 const LDY = () => 64;
-const nameTag = (id, x, y, fill = '#ece6da', back = .82) => { const ls = NAME_LINES[id], z = PILLAR.has(id) ? 13 : 15, w = Math.max(...ls.map(l => l.length)) * z * .74 + 8;
-  return `<rect x="${(x - w / 2).toFixed(1)}" y="${y + LDY(id) - 14}" width="${w.toFixed(1)}" height="${ls.length * 19}" rx="3" fill="#0b0c0e" fill-opacity="${back}"/>` + ls.map((l, i) => T(x, y + LDY(id) + i * 19, l, { f: 'cinzel', s: z, a: 'middle', fill, ls: 1 })).join(''); };
+const nameTag = (id, x, y, fill = '#ece6da') => { const ls = NAME_LINES[id], z = PILLAR.has(id) ? 13 : 15;
+  return ls.map((l, i) => T(x, y + LDY(id) + i * 19, l, { f: 'cinzel', s: z, a: 'middle', fill, ls: 1 })).join(''); };
+/* No box behind the names: the lines fade out before they reach the letters.
+   Still images use a soft mask; the animated overlays use a plain clip, which costs
+   the browser far less per frame. */
+const fadeMask = (mid, W, H, boxes, discs = [], extra = '') => `<filter id="${mid}b" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5"/></filter><mask id="${mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g filter="url(#${mid}b)">` +
+  boxes.map(([x0, y0, x1, y1]) => `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${(y1 - y0).toFixed(1)}" rx="8"/>`).join('') + '</g>' + discs.map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q}"/>`).join('') + extra + '</mask>';
+const nameBox = id => { const [x, y] = EL[id], ls = NAME_LINES[id], z = PILLAR.has(id) ? 13 : 15, w = Math.max(...ls.map(l => l.length)) * z * .74 + 14; return [x - w / 2, y + LDY(id) - 17, x + w / 2, y + LDY(id) - 12 + ls.length * 19]; };
+const BOOKS = [[140, 'LIBER III · USUS'], [322, 'LIBER II · MUTATIO ET CASUS'], [542, 'LIBER I · FUNDAMENTA']];
+// everything except the names and the medallions (even-odd clip)
+const clipNames = fid => `<clipPath id="cn"><path clip-rule="evenodd" d="M0 0H${MW}V${MH}H0Z` + DISC.map(d => { const [x0, y0, x1, y1] = nameBox(d.id), [x, y] = EL[d.id], q = d.id === fid ? 48 : 41;
+  return `M${x0.toFixed(1)} ${y0}H${x1.toFixed(1)}V${y1}H${x0.toFixed(1)}ZM${x - q} ${y}a${q} ${q} 0 1 0 ${2 * q} 0a${q} ${q} 0 1 0 ${-2 * q} 0Z`; }).join('') + '"/></clipPath>';
+// (the veil that dims the map is a still CSS layer, css/pages/map.css: inside the
+// animated image the browser would repaint it in every frame)
+const bookBox = ([y, t]) => [BL + 8, y - 14, BL + 14 + t.length * 8.7, y + 5];
 const capBand = inner => `<rect x="${MC - 450}" y="823" width="900" height="74" fill="#0b0c0e" stroke="#b89b5e" stroke-opacity=".5"/>` + inner;
 
 /* ---- routing: straight lines inside the bay; the side pillars' relations get
@@ -79,19 +92,22 @@ const routeAll = () => { for (const [a, b, ty] of EDGES) if (![a, b].some(n => P
 function mapBaseV2() {
   routeAll();
   const brass = '#b89b5e', mute = '#8f887c';
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MW} ${MH}">`;
+  const names = [...DISC.map(d => nameBox(d.id)), ...BOOKS.map(bookBox)], discs = DISC.map(d => [...EL[d.id], 41]);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MW} ${MH}"><defs>${fadeMask('fade', MW, MH, names, discs)}${fadeMask('arch', MW, MH, names, discs, '<g fill="none" stroke="#000" stroke-width="7" stroke-linecap="round">' + EDGES.map(([a, b, ty]) => `<path d="${routeOf(a, b, ty).d}"/>`).join('') + '</g>')}</defs><g mask="url(#arch)">`;
   for (const x of [PLX, PRX]) s += `<rect x="${x}" y="120" width="156" height="640" fill="none" stroke="${brass}" stroke-opacity=".55"/><rect x="${x - 10}" y="100" width="176" height="20" fill="none" stroke="${brass}" stroke-opacity=".7"/><line x1="${x + 22}" y1="130" x2="${x + 22}" y2="750" stroke="${brass}" stroke-opacity=".18"/><line x1="${x + 134}" y1="130" x2="${x + 134}" y2="750" stroke="${brass}" stroke-opacity=".18"/>`;
   s += `<path d="M${BL} 300H${BR}M${BL} 520H${BR}" stroke="${brass}" stroke-opacity=".45"/><path d="M${BL} 296H${BR}M${BL} 516H${BR}" stroke="${brass}" stroke-opacity=".2"/>`;
   s += `<path d="M${BL} 760V120A${(BR - BL) / 2} 100 0 0 1 ${BR} 120V760" fill="none" stroke="${brass}" stroke-opacity=".65" stroke-width="1.4"/>`;
   s += `<rect x="40" y="760" width="${MW - 80}" height="26" fill="none" stroke="${brass}" stroke-opacity=".65"/>`;
+  s += '</g>';
   s += `<rect x="${MC - 28}" y="742" width="56" height="56" fill="#0b0c0e" stroke="#c4452f" stroke-width="1.6"/><path d="M${MC - 9} 756V786M${MC - 9} 771H${MC + 14}" stroke="#c4452f" stroke-width="3" fill="none"/>`;
   s += T(MC, 66, 'MAPA ZALEŻNOŚCI', { f: 'cinzel', s: 26, a: 'middle', fill: '#ece6da', ls: 4 });
   [[PLX + 78, ['LIBER IV', 'PHILOSOPHIA', 'NATURALIS']], [PRX + 78, ['LIBER V', 'HOMO', 'LOQUENS']]].forEach(([x, ls]) => ls.forEach((t, i) => { s += T(x, 146 + i * 16, t, { f: 'cinzel', s: i ? 10 : 12, a: 'middle', fill: mute, ls: 2 }); }));
   s += T(MC, 815, 'formalizacja: kamień węgielny · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: '#c4452f' });
-  // relations: a dark casing first, so the architecture's lines stop where a relation crosses them
-  for (const [a, b, ty] of EDGES) s += `<path d="${routeOf(a, b, ty).d}" fill="none" stroke="#0b0c0e" stroke-width="7" stroke-linecap="round"/>`;
+  // relations, fading out around the names
+  s += '<g mask="url(#fade)">';
   for (const [a, b, ty] of EDGES) { const Tt = RTYPES[ty]; s += `<path d="${routeOf(a, b, ty).d}" fill="none" stroke="${Tt[2]}" stroke-width="1.7" stroke-opacity=".7" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''} stroke-linecap="round"/>`; }
-  for (const [y, t] of [[140, 'LIBER III · USUS'], [322, 'LIBER II · MUTATIO ET CASUS'], [542, 'LIBER I · FUNDAMENTA']]) s += `<rect x="${BL + 8}" y="${y - 13}" width="${t.length * 8.7}" height="17" fill="#0b0c0e" fill-opacity=".85"/>` + T(BL + 14, y, t, { f: 'cinzel', s: 12, fill: mute, ls: 2 });
+  s += '</g>';
+  for (const [y, t] of BOOKS) s += T(BL + 14, y, t, { f: 'cinzel', s: 12, fill: mute, ls: 2 });
   for (const d of DISC) { const [x, y] = EL[d.id]; s += nameTag(d.id, x, y) + medallion(d.id, x, y, 36, false, false); }
   // (no legend: the colours and line styles of the relations speak for themselves)
   s += capBand(T(MC, 853, 'Najedź na dyscyplinę — zobaczysz, na czym się opiera i do czego prowadzi.', { f: 'cormi', s: 18, a: 'middle', fill: '#d9c08e' }) +
@@ -130,16 +146,16 @@ function mapFocus(id) {
   const mine = EDGES.filter(e => e[0] === id || e[1] === id);
   const nb = new Set(mine.map(e => e[0] === id ? e[1] : e[0]));
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MW} ${MH}"><style>.fl{animation:f 1.2s linear infinite}@keyframes f{to{stroke-dashoffset:-30}}.in{animation:i .35s ease-out both}@keyframes i{from{opacity:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>` +
-    `<defs><radialGradient id="w">` + GLOW.map(([o, a]) => `<stop offset="${o}" stop-color="#fff8e6" stop-opacity="${a}"/>`).join('') + `</radialGradient><radialGradient id="h"><stop offset=".5" stop-color="${P.accent}" stop-opacity=".45"/><stop offset="1" stop-color="${P.accent}" stop-opacity="0"/></radialGradient></defs><g class="in">`;
-  // veil over everything except the caption band
-  s += `<rect width="${MW}" height="822" fill="#0b0c0e" fill-opacity=".66"/>`;
+    `<defs><radialGradient id="w">` + GLOW.map(([o, a]) => `<stop offset="${o}" stop-color="#fff8e6" stop-opacity="${a}"/>`).join('') + `</radialGradient><radialGradient id="h"><stop offset=".5" stop-color="${P.accent}" stop-opacity=".45"/><stop offset="1" stop-color="${P.accent}" stop-opacity="0"/></radialGradient>${clipNames(id)}</defs><g class="in">`;
+  s += '<g clip-path="url(#cn)">'; let sparks = '';
   // relations of the focused discipline, flowing from support to supported
   for (const [a, b, ty, lab] of mine) {
     const Tt = RTYPES[ty], d = routeOf(a, b, ty).d;
     s += `<path d="${d}" fill="none" stroke="${Tt[2]}" stroke-width="15" stroke-opacity=".07" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${Tt[2]}" stroke-width="8" stroke-opacity=".17" stroke-linecap="round"/>`;
     s += `<path class="fl" d="${d}" fill="none" stroke="${Tt[2]}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${Tt[3] ? Tt[3].split(' ').map(v => +v * 1.6).join(' ') : '18 12'}"/>`;
-    s += `<g><circle r="17" fill="url(#w)"/><circle r="5" fill="#fff8e6"/><animateMotion dur="2.2s" repeatCount="indefinite" path="${d}"/></g>`;
+    sparks += `<g><circle r="17" fill="url(#w)"/><circle r="5" fill="#fff8e6"/><animateMotion dur="2.2s" repeatCount="indefinite" path="${d}"/></g>`;
   }
+  s += '</g>' + sparks;
   // concept labels on pills, placed along each edge where they collide with nothing
   const boxes = [];
   for (const k in EL) { const [x, y] = EL[k]; const q = k === id ? 62 : 52; boxes.push([x - q, y - q, x + q, y + q], [x - 86, y + LDY(k) - 16, x + 86, y + LDY(k) - 12 + NAME_LINES[k].length * 19]); }
@@ -158,7 +174,7 @@ function mapFocus(id) {
   for (const n of nb) { const [x, y] = EL[n]; s += nameTag(n, x, y) + medallion(n, x, y, 36, false, false); }
   s += `<circle cx="${fx}" cy="${fy}" r="48" fill="none" stroke="${P.accent}" stroke-width="2"><animate attributeName="r" values="46;70" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.8s" repeatCount="indefinite"/></circle>`;
   s += `<circle cx="${fx}" cy="${fy}" r="74" fill="url(#h)"/>${medallion(id, fx, fy, 44, true, false)}`;
-  s += nameTag(id, fx, fy, P.accent, .92);
+  s += nameTag(id, fx, fy, P.accent);
   // caption: name, then what it rests on and what it leads to
   const inc = mine.filter(e => e[1] === id).map(e => byIdG[e[0]].short), out = mine.filter(e => e[0] === id).map(e => byIdG[e[1]].short);
   let cap = T(MC, 845, `${D.n}  ·  ${D.short.toUpperCase()}  ·  `, { f: 'cinzel', s: 14, a: 'end', fill: P.accent, ls: 1 }) + T(MC, 845, D.epithet, { f: 'cormi', s: 17, fill: P.accent });
@@ -175,19 +191,21 @@ function mapFocusLean() {
   const CODE = 'theorem add_comm (a b : ℕ) : a + b = b + a := by omega', CW = Math.ceil(CODE.length * 9.05) + 6, CX0 = Math.round(MC - (CW + 130) / 2);
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MW} ${MH}"><style>.fl{animation:f 1.4s linear infinite}@keyframes f{to{stroke-dashoffset:-26}}.in{animation:i .35s ease-out both}@keyframes i{from{opacity:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>` +
     `<defs><radialGradient id="w">` + GLOW.map(([o, a]) => `<stop offset="${o}" stop-color="#ffb9a4" stop-opacity="${a}"/>`).join('') + '</radialGradient>' +
-    `<clipPath id="ty"><rect x="${CX0}" y="852" width="0" height="22"><animate attributeName="width" values="0;0;${CW};${CW}" keyTimes="0;.08;.55;1" dur="8s" repeatCount="indefinite"/></rect></clipPath></defs><g class="in">`;
-  s += `<rect width="${MW}" height="822" fill="#0b0c0e" fill-opacity=".7"/>`;
+    `<clipPath id="ty"><rect x="${CX0}" y="852" width="0" height="22"><animate attributeName="width" values="0;0;${CW};${CW}" keyTimes="0;.08;.55;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>${clipNames()}</defs><g class="in">`;
+  s += '<g clip-path="url(#cn)">';
+  let rays = '';
   // rays: every discipline stands on the cornerstone
   DISC.forEach((d, i) => { const [x, y] = EL[d.id], path = `M${kx} ${ky - 30}Q${(kx + x) / 2} ${(ky + y) / 2 + 60} ${x} ${y + 40}`;
     s += `<path class="fl" d="${path}" fill="none" stroke="${R}" stroke-width="1.8" stroke-opacity=".75" stroke-dasharray="3 10"/>`;
-    s += `<g><circle r="12" fill="url(#w)"/><circle r="3.4" fill="#ffd2c4"/><animateMotion dur="2.6s" begin="${(-i * 0.26).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></g>`; });
+    rays += `<g><circle r="12" fill="url(#w)"/><circle r="3.4" fill="#ffd2c4"/><animateMotion dur="2.6s" begin="${(-i * 0.26).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></g>`; });
+  s += '</g>' + rays;
   DISC.forEach(d => { const [x, y] = EL[d.id];
     s += nameTag(d.id, x, y) + medallion(d.id, x, y, 36, false, false); });
   // the keystone, glowing, with expanding squares
   for (let k = 0; k < 3; k++) s += `<rect x="${kx - 28}" y="${ky - 28}" width="56" height="56" fill="none" stroke="${R}" stroke-width="2" style="transform-box:fill-box;transform-origin:center"><animateTransform attributeName="transform" type="scale" values="1;2.4" dur="2.4s" begin="${k * 0.8}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="${k * 0.8}s" repeatCount="indefinite"/></rect>`;
   s += [[16, .06], [11, .10], [7, .16]].map(([w, o]) => `<rect x="${kx - 30}" y="${ky - 30}" width="60" height="60" fill="none" stroke="${R}" stroke-width="${w}" stroke-opacity="${o}" stroke-linejoin="round"/>`).join('');
   s += `<g><rect x="${kx - 30}" y="${ky - 30}" width="60" height="60" fill="#0b0c0e" stroke="${R}" stroke-width="2.4"/><path d="M${kx - 10} ${ky - 15}V${ky + 15}M${kx - 10} ${ky}H${kx + 14}" stroke="${R}" stroke-width="3.4" fill="none"/></g>`;
-  s += `<rect x="${kx - 150}" y="803" width="300" height="17" fill="#0b0c0e"/>` + T(kx, 815, 'formalizacja: kamień węgielny · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: R });
+  s += T(kx, 815, 'formalizacja: kamień węgielny · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: R });
   s += '</g>';
   // caption: a proof is typed and checked
   let cap = T(MC, 845, '⊢  FORMALIZACJA · LEAN 4  ·  ', { f: 'cinzel', s: 14, a: 'end', fill: R, ls: 1 }) + T(MC, 845, 'każde twierdzenie sprawdzone przez maszynę', { f: 'cormi', s: 17, fill: R });
@@ -207,10 +225,13 @@ function mobPos() { const pos = {}; MOB_ROWS.forEach(([lab, ids, y]) => ids.forE
 function mapMobileV2() {
   const pos = mobPos(); let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MOB_W} ${MOB_H}">`;
   s += T(300, 52, 'MAPA ZALEŻNOŚCI', { f: 'cinzel', s: 26, a: 'middle', ls: 4 });
-  for (const [a, b, ty] of EDGES) { if (ty === 'epi' || ty === 'meth' || PILLAR.has(a)) continue; const Tt = RTYPES[ty]; const [x1, y1] = pos[a], [x2, y2] = pos[b]; s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${Tt[2]}" stroke-width="2" stroke-opacity=".5" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''}/>`; }
-  MOB_ROWS.forEach(([lab, ids, y]) => { s += `<line x1="40" y1="${y - 92}" x2="560" y2="${y - 92}" stroke="#b89b5e" stroke-opacity=".4"/>` + `<rect x="${300 - lab.length * 6.2}" y="${y - 88}" width="${lab.length * 12.4}" height="26" fill="#0b0c0e"/>` + T(300, y - 70, lab, { f: 'cinzel', s: 15, a: 'middle', fill: '#8f887c', ls: 2 }); });
   const ML = { ...NAME_LINES, lingwistyka: ['LINGWISTYKA', 'I MODELE JĘZYK.'] };
-  for (const d of DISC) { const [x, y] = pos[d.id]; s += medallion(d.id, x, y, 42, false, false); const w = Math.max(...ML[d.id].map(l => l.length)) * 9.4 + 12; s += `<rect x="${(x - w / 2).toFixed(1)}" y="${y + 56}" width="${w.toFixed(1)}" height="${ML[d.id].length * 18 + 8}" fill="#0b0c0e" fill-opacity=".9"/>`; ML[d.id].forEach((l, i) => { s += T(x, y + 70 + i * 18, l, { f: 'cinzel', s: 13, a: 'middle', ls: .5 }); }); }
+  const boxes = [...DISC.map(d => { const [x, y] = pos[d.id], w = Math.max(...ML[d.id].map(l => l.length)) * 9.4 + 16; return [x - w / 2, y + 54, x + w / 2, y + 62 + ML[d.id].length * 18]; }), ...MOB_ROWS.map(([lab, , y]) => [300 - lab.length * 6, y - 86, 300 + lab.length * 6, y - 64])];
+  s += `<defs>${fadeMask('fade', MOB_W, MOB_H, boxes, DISC.map(d => [...pos[d.id], 47]))}</defs><g mask="url(#fade)">`;
+  for (const [a, b, ty] of EDGES) { if (ty === 'epi' || ty === 'meth' || PILLAR.has(a)) continue; const Tt = RTYPES[ty]; const [x1, y1] = pos[a], [x2, y2] = pos[b]; s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${Tt[2]}" stroke-width="2" stroke-opacity=".5" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''}/>`; }
+  s += '</g>';
+  MOB_ROWS.forEach(([lab, , y]) => { s += `<line x1="40" y1="${y - 92}" x2="560" y2="${y - 92}" stroke="#b89b5e" stroke-opacity=".4"/>` + T(300, y - 70, lab, { f: 'cinzel', s: 15, a: 'middle', fill: '#8f887c', ls: 2 }); });
+  for (const d of DISC) { const [x, y] = pos[d.id]; s += medallion(d.id, x, y, 42, false, false); ML[d.id].forEach((l, i) => { s += T(x, y + 70 + i * 18, l, { f: 'cinzel', s: 13, a: 'middle', ls: .5 }); }); }
   s += `<rect x="272" y="${MOB_KEY}" width="56" height="56" fill="#0b0c0e" stroke="#c4452f" stroke-width="1.6"/><path d="M291 ${MOB_KEY + 14}V${MOB_KEY + 44}M291 ${MOB_KEY + 29}H314" stroke="#c4452f" stroke-width="3" fill="none"/>`;
   s += T(300, MOB_KEY + 82, 'formalizacja · Lean 4', { f: 'mono', s: 14, a: 'middle', fill: '#c4452f' });
   return s + '</svg>';

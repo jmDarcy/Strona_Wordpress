@@ -589,6 +589,23 @@
   color: #b89b5e8c;
 }
 
+/* rozdział jeszcze bez tematów: jedno puste pole na całą szerokość */
+{{L2}} {{BODY}} {{L2_GROUP}}:empty::after {
+  content: "\25C6   w przygotowaniu   \25C6";
+  content: "\25C6   w przygotowaniu   \25C6" / "w przygotowaniu";
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  min-height: 132px;
+  border: 1px dashed #b89b5e47;
+  white-space: pre;
+  font: 600 12px/1 var(--l2-tytul);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--l2-szary);
+}
+
 /* nurt: co drugi kafel przesunięty o pół wysokości — kolumny dryfują jak przepływ */
 @media (min-width: 761px) {
   {{L2_MODE_NURT}} {{BODY}} {

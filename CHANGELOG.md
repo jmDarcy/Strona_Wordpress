@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.3 — 2026-12-22 · no boxes on the map; chapters without subjects
+
+* Map: no dark boxes behind the names. The lines fade out before the letters
+  (soft mask in the still images, clip in the animated overlays); the veil on
+  hover is a still picture with soft edges (`map/veil.svg`), not part of the
+  animated overlay.
+* Level II: a chapter whose Buttons block is still empty shows the full layout
+  with one field “w przygotowaniu”.
+
 ## v5.2 — 2026-12-22 · after the first look
 
 * Map: the centre (`stoch`) has the usual size; it keeps a gold rim with an

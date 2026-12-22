@@ -73,6 +73,9 @@ L2_BACK = 'a[href$="/notatki/" i]'
 L2_GROUP = ('.wp-block-post-content .wp-block-kubio-buttongroup__spacing'
             f':not(:has(> .wp-block-kubio-button__outer > {L2_BACK}))')
 L2_PATH = '.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer > a:not([href$="/notatki/" i])'
+# Rozdział bez tematów: pusty blok Przyciski też jest katalogiem. Każde
+# :has(… {{L2_PATH}}) dostaje drugi wariant (:has nie może stać w :has).
+L2_EMPTY = '.wp-block-kubio-buttongroup__spacing:empty'
 L2_BACK_PATH = f'.wp-block-kubio-button__outer > {L2_BACK}'
 L2_ITEM = "{{L2_GROUP}} > .wp-block-kubio-button__outer"
 L2_MODES = ("folia", "nurt", "rejestr")
@@ -299,7 +302,7 @@ def map_blocks(discs, base, inline, cfg_map):
         d = {"match": m}
         foc = asset_url(base, f, inline)
         out.append(f"  {{{{BODY}}}} {{{{MAP}}}}:has(> .wp-block-kubio-button__outer:is(:hover, :focus-within){href_match(d['match'])[5:-1]}) "
-                   f"{{ --cx-mapa-gora: url(\"{foc}\"); }}")
+                   f"{{ --cx-mapa-gora: url(\"{foc}\"); --cx-mapa-welon: var(--cx-mapa-welon-obraz); }}")
     out.append("}")
     return "\n".join(out)
 
@@ -354,7 +357,10 @@ def build(base, inline, tag):
     css = css.replace("{{MAP_PRELOAD}}", preload)
     # iskry mapy (ok. 9 kB) idą wprost do CSS: bez osobnego pobierania
     life = (ROOT / "assets" / "notatki" / "map" / "life.svg").read_text("utf-8")
-    css = css.replace("{{MAP_LIFE}}", 'url("data:image/svg+xml,' + quote(life, safe=" =:/,;()'-.") .replace("%22", "'") + '")')
+    data = lambda svg: 'url("data:image/svg+xml,' + quote(svg, safe=" =:/,;()'-.").replace("%22", "'") + '")'
+    css = css.replace("{{MAP_LIFE}}", data(life))
+    veil = (ROOT / "assets" / "notatki" / "map" / "veil.svg").read_text("utf-8")
+    css = css.replace("{{MAP_VEIL}}", data(veil))
     css = css.replace("{{MAP_PATH}}", MAP_PATH).replace("{{MAP}}", MAP)
     l2 = [l2_scope(d["poziom2"]["slug"]) for d in discs if d.get("poziom2")]
     css = css.replace("{{L2}}", "html:is(" + ", ".join(x[len("html"):] for x in l2) + ")")
@@ -363,6 +369,7 @@ def build(base, inline, tag):
         css = css.replace("{{L2_MODE_" + m.upper() + "}}", "html:is(" + ", ".join(sel) + ")" if sel else "html:is(.brak-trybu)")
     css = css.replace("{{L3_MARK}}", L3_MARK).replace("{{L3_ALIGN}}", L3_ALIGN).replace("{{L3_COL}}", L3_COL).replace("{{L3}}", L3)
     css = css.replace("{{L2_ITEM}}", L2_ITEM).replace("{{L2_GROUP}}", L2_GROUP)
+    css = re.sub(r":has\(([^(){}]*)\{\{L2_PATH\}\}\)", lambda m: f":has({m[1]}{{{{L2_PATH}}}}, {m[1]}{L2_EMPTY})", css)
     css = css.replace("{{L2_BACK_PATH}}", L2_BACK_PATH).replace("{{L2_PATH}}", L2_PATH)
     css = css.replace("{{SCOPE}}", SCOPE).replace("{{BODY}}", BODY).replace("{{GROUP_PATH}}", GROUP_PATH).replace("{{GROUP}}", GROUP)
 

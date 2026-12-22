@@ -106,9 +106,9 @@ pair); each carries the concept that links the two:
 The map is drawn at 1640 × 900 and shown up to 1600 px wide. Relations inside
 the bay are straight; the relations of the two side pillars (philosophy,
 linguistics) are curves chosen automatically to miss every medallion, label
-and book caption and to stay under the arch, and every relation has a dark
-casing, so where it crosses a line of the architecture that line visibly
-stops. The map is **interactive** (see `docs/architecture.md`): at rest sparks travel
+and book caption and to stay under the arch, and every relation cuts a
+small gap in the architecture it crosses. No boxes behind the names: lines fade
+out before the letters. The map is **interactive** (see `docs/architecture.md`): at rest sparks travel
 along all relations; hovering a discipline dims the rest, makes its relations
 flow from foundation to application with the concept on each, and the caption
 lists what it rests on and what it leads to. Phones get `map/mobile.svg`: the
