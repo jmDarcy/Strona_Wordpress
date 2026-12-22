@@ -233,8 +233,8 @@ DISC.push(
   subs: ['psychologia i psychometria', 'kognitywistyka', 'ekonomia behawioralna', 'obliczeniowe nauki społeczne', 'LLM jako badani'],
   persp: ['def', 'intu', 'comp', 'emp'], strong: ['emp', 'comp'],
   alt: 'a sociogram of four communities, a questionnaire item and the item characteristic curves of psychometrics',
-  pal: { ground: '#150e14', c1: '#7a3b5e', c1b: '#9b4f78', c2: '#6f9ce8', c3: '#f0d9c4', c4: '#e85d5d', accent: '#e8a0b8', accent2: '#f0d9c4', ink: '#f3e9ec', frame: '#b89b5e' },
-  sw: [['Plum black', '#150e14'], ['Plum', '#7a3b5e'], ['Paper', '#f0d9c4'], ['Stroop blue', '#6f9ce8'], ['Rose', '#e8a0b8']],
+  pal: { ground: '#081315', c1: '#0f5c66', c1b: '#1f8f99', c2: '#e88a5e', c3: '#f1e2cb', c4: '#e85d5d', accent: '#35c5cd', accent2: '#f1e2cb', ink: '#e9f3f2', frame: '#b89b5e' },
+  sw: [['Deep water', '#081315'], ['Petrol', '#0f5c66'], ['Paper', '#f1e2cb'], ['Terracotta', '#e88a5e'], ['Turquoise', '#35c5cd']],
   spec: { concept: '<b>Liber hominis: the book of the human being.</b> People as a network, a mind as a questionnaire and a reaction time: the human sciences measured.' }
 }
 );

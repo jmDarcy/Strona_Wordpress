@@ -908,37 +908,37 @@
         "nauki-o-czlowieku"
       ],
       "kolory": {
-        "tlo": "#150e14",
-        "tusz": "#f3e9ec",
-        "akcent": "#e8a0b8",
-        "akcent2": "#f0d9c4",
-        "barwa1": "#7a3b5e",
-        "barwa1b": "#9b4f78",
-        "barwa2": "#6f9ce8",
-        "barwa3": "#f0d9c4",
+        "tlo": "#081315",
+        "tusz": "#e9f3f2",
+        "akcent": "#35c5cd",
+        "akcent2": "#f1e2cb",
+        "barwa1": "#0f5c66",
+        "barwa1b": "#1f8f99",
+        "barwa2": "#e88a5e",
+        "barwa3": "#f1e2cb",
         "barwa4": "#e85d5d",
         "rama": "#b89b5e"
       },
       "paleta": [
         {
-          "nazwa": "Plum black",
-          "hex": "#150e14"
+          "nazwa": "Deep water",
+          "hex": "#081315"
         },
         {
-          "nazwa": "Plum",
-          "hex": "#7a3b5e"
+          "nazwa": "Petrol",
+          "hex": "#0f5c66"
         },
         {
           "nazwa": "Paper",
-          "hex": "#f0d9c4"
+          "hex": "#f1e2cb"
         },
         {
-          "nazwa": "Stroop blue",
-          "hex": "#6f9ce8"
+          "nazwa": "Terracotta",
+          "hex": "#e88a5e"
         },
         {
-          "nazwa": "Rose",
-          "hex": "#e8a0b8"
+          "nazwa": "Turquoise",
+          "hex": "#35c5cd"
         }
       ],
       "font_tytulu": null,

@@ -62,7 +62,7 @@ Each level is styled by **canonical URL** (WordPress prints
 | **Liber IV · Philosophia naturalis** (left pillar) | IV.1 | `filozofia` | Filozofia | Liber quaestionum | F | `#140b0e` / `#c8a45a` |
 | | IV.2 | `fizyka` | Fizyka i nauki przyrodnicze | Liber naturae | F | `#070d16` / `#8fd3ff` |
 | **Liber V · Homo loquens** (right pillar) | V.1 | `lingwistyka` | Lingwistyka i modele językowe | Liber sermonis | L | `#15120f` / `#e2a93b` |
-| | V.2 | `czlowiek` | Nauki o człowieku | Liber hominis | N | `#150e14` / `#e8a0b8` |
+| | V.2 | `czlowiek` | Nauki o człowieku | Liber hominis | N | `#081315` / `#35c5cd` |
 
 Full palettes (ground, ink, accent, c1…c4, swatch names) are in
 `config/disciplines.json` and `tools/assets/data.js`. Rules of thumb:
@@ -74,8 +74,8 @@ Full palettes (ground, ink, accent, c1…c4, swatch names) are in
 Map vocabulary: Fundamenta at the base, applications (Usus) at the top, the two
 pillars on the sides, the **cornerstone ⊢ “formalizacja”** at the foot, linked to
 `/notatki/informatyka-i-logika/lean4-proof-assistant/` (Lean 4 is a transversal
-layer, not a category). `stoch` is the **hub**: the centre of the map, drawn larger
-with a second engraved ring, because stochastic analysis is the owner's main field.
+layer, not a category). `stoch` is the **hub**: the centre of the map, the same size
+as the others but with a gold rim and an engraved scale, because stochastic analysis is the owner's main field.
 
 With `stoch` added (22 Dec 2026) the owner decided the top-level set is **complete**;
 Ekonomia i ekonometria stays one discipline. New topics go

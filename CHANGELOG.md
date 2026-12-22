@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.2 — 2026-12-22 · after the first look
+
+* Map: the centre (`stoch`) has the usual size; it keeps a gold rim with an
+  engraved scale.
+* Nauki o człowieku: turquoise and terracotta instead of rose and plum, which
+  were too close to the new magenta. Plate, frame, initial, hover, map, chapter.
+
 ## v5.1 — 2026-12-22 · § II.3 Procesy i analiza stochastyczna
 
 * Thirteenth discipline `stoch`, *Liber motus incerti*: magenta, ember and gold.

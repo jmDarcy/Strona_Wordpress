@@ -180,10 +180,11 @@ function edgePath(a, b, type, P1, P2) {
   return `M${x1} ${y1}L${x2} ${y2}`;
 }
 function medallion(id, x, y, r, hl, dim) {
-  const D = byIdG[id], P = D.pal, hub = id === 'stoch'; if (hub) r = r * 1.24;
-  // the hub of the map carries a second, engraved ring
-  const ring = hub ? `<circle cx="${x}" cy="${y}" r="${(r + 9).toFixed(1)}" fill="#0b0c0e" stroke="${P.c3}" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="${(r + 4.5).toFixed(1)}" fill="none" stroke="${P.c2}" stroke-width="3.4" stroke-opacity=".75" stroke-dasharray="1 ${((TAU * (r + 4.5)) / 72 - 1).toFixed(3)}"/>` : '';
-  return `<g opacity="${dim ? .35 : 1}"><circle cx="${x}" cy="${y}" r="${r + 6}" fill="#0b0c0e"/>${ring}<circle cx="${x}" cy="${y}" r="${r}" fill="${P.ground}" stroke="${P.accent}" stroke-width="${hl ? 3 : 2}"/><circle cx="${x}" cy="${y}" r="${r - 7}" fill="none" stroke="${P.c1b}" stroke-opacity=".7"/>` +
+  const D = byIdG[id], P = D.pal;
+  // the centre of the map: same size as the rest, with a gold rim and an engraved scale around its own ring
+  const hub = id === 'stoch', q = hub ? r - 6.5 : r;
+  const rim = hub ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${P.ground}" stroke="${P.c3}" stroke-width="${hl ? 2.4 : 1.7}"/><circle cx="${x}" cy="${y}" r="${(r - 3.4).toFixed(1)}" fill="none" stroke="${P.c3}" stroke-width="2.6" stroke-opacity=".7" stroke-dasharray="1 ${((TAU * (r - 3.4)) / 60 - 1).toFixed(3)}"/>` : '';
+  return `<g opacity="${dim ? .35 : 1}"><circle cx="${x}" cy="${y}" r="${r + 6}" fill="#0b0c0e"/>${rim}<circle cx="${x}" cy="${y}" r="${q}" fill="${P.ground}" stroke="${P.accent}" stroke-width="${hl ? 3 : 2}"/>${hub ? '' : `<circle cx="${x}" cy="${y}" r="${r - 7}" fill="none" stroke="${P.c1b}" stroke-opacity=".7"/>`}` +
     T(x, y + r * 0.34, D.initial, { f: 'deco', s: r * 0.95, a: 'middle', fill: P.accent2 || P.accent }) + '</g>';
 }
 function mapSVG(focus, mini) {

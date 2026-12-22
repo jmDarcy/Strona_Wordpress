@@ -140,7 +140,7 @@ RICH.czlowiek = function (D) {
   [[1.4, -1, P.accent], [2.4, 0, P.c2], [0.9, 1.2, P.c3]].forEach(([a, b, col], j) => { let d = ''; for (let i = 0; i <= 50; i++) { const th = -3 + 6 * i / 50, p = 1 / (1 + Math.exp(-a * (th - b))); d += `${i ? 'L' : 'M'}${(gx + gw * i / 50).toFixed(1)} ${(gy + gh - gh * p).toFixed(1)}`; }
     s += `<path d="${d}" pathLength="1" stroke-dasharray="1" fill="none" stroke="${col}" stroke-width="3.2" filter="url(#g)">${drawWin(.1 + j * .2, .25 + j * .2, .95, dur)}</path>`; });
   // Stroop: name the ink, not the word
-  const st = [['CZERWONY', '#6f9ce8'], ['ZIELONY', '#e85d5d'], ['NIEBIESKI', '#7fc8a9'], ['ŻÓŁTY', '#e8a0b8']];
+  const st = [['CZERWONY', '#6f9ce8'], ['ZIELONY', '#e85d5d'], ['NIEBIESKI', '#7fc8a9'], ['ŻÓŁTY', '#c9a9f0']];
   st.forEach(([w, c], i) => { s += `<g>${win(i * .25 + .01, i * .25 + .22, 6, 1, .02)}${T(460, 600, w, { f: 'cinzel', s: 34, fill: c })}</g>`; });
   s += T(460, 634, 'efekt Stroopa: nazwij kolor, nie słowo', { f: 'cormi', s: 17, fill: P.c3, op: .9 });
   return s + '</svg>';

@@ -17,7 +17,7 @@ const EL = {
 const PILLAR = new Set(['filozofia', 'fizyka', 'lingwistyka', 'czlowiek']);
 const NAME_LINES = { fizyka: ['FIZYKA I NAUKI', 'PRZYRODNICZE'], czlowiek: ['NAUKI', 'O CZŁOWIEKU'], analiza: ['ANALIZA'], algebra: ['ALGEBRA', 'I GEOMETRIA'], informatyka: ['INFORMATYKA', 'I LOGIKA'], prob: ['PROBABILISTYKA', 'I STATYSTYKA'], dyn: ['UKŁADY', 'DYNAMICZNE'], stoch: ['PROCESY I ANALIZA', 'STOCHASTYCZNA'], fin: ['MATEMATYKA FIN.', 'I AKTUARIALNA'], econ: ['EKONOMIA', 'I EKONOMETRIA'], ml: ['MACHINE LEARNING', 'I DATA SCIENCE'], filozofia: ['FILOZOFIA'], lingwistyka: ['LINGWISTYKA', 'I MODELE JĘZYKOWE'] };
 // the names stand on a dark ground, so relations never strike through the letters
-const LDY = id => id === 'stoch' ? 74 : 64;
+const LDY = () => 64;
 const nameTag = (id, x, y, fill = '#ece6da', back = .82) => { const ls = NAME_LINES[id], z = PILLAR.has(id) ? 13 : 15, w = Math.max(...ls.map(l => l.length)) * z * .74 + 8;
   return `<rect x="${(x - w / 2).toFixed(1)}" y="${y + LDY(id) - 14}" width="${w.toFixed(1)}" height="${ls.length * 19}" rx="3" fill="#0b0c0e" fill-opacity="${back}"/>` + ls.map((l, i) => T(x, y + LDY(id) + i * 19, l, { f: 'cinzel', s: z, a: 'middle', fill, ls: 1 })).join(''); };
 const capBand = inner => `<rect x="${MC - 450}" y="823" width="900" height="74" fill="#0b0c0e" stroke="#b89b5e" stroke-opacity=".5"/>` + inner;
@@ -142,7 +142,7 @@ function mapFocus(id) {
   }
   // concept labels on pills, placed along each edge where they collide with nothing
   const boxes = [];
-  for (const k in EL) { const [x, y] = EL[k]; const q = k === 'stoch' || k === id ? 62 : 52; boxes.push([x - q, y - q, x + q, y + q], [x - 86, y + LDY(k) - 16, x + 86, y + LDY(k) - 12 + NAME_LINES[k].length * 19]); }
+  for (const k in EL) { const [x, y] = EL[k]; const q = k === id ? 62 : 52; boxes.push([x - q, y - q, x + q, y + q], [x - 86, y + LDY(k) - 16, x + 86, y + LDY(k) - 12 + NAME_LINES[k].length * 19]); }
   const cover = b => { let c = (b[0] < 12 ? 9e3 : 0) + (b[2] > MW - 12 ? 9e3 : 0); for (const o of boxes) c += Math.max(0, Math.min(b[2], o[2] + 5) - Math.max(b[0], o[0] - 5)) * Math.max(0, Math.min(b[3], o[3] + 3) - Math.max(b[1], o[1] - 3)); return c; };
   // every label takes the place that covers least and strays least from its line; long labels choose first
   for (const [a, b, ty, lab] of [...mine].sort((p, q) => q[3].length - p[3].length)) {
@@ -157,7 +157,7 @@ function mapFocus(id) {
   // neighbours and the focused medallion
   for (const n of nb) { const [x, y] = EL[n]; s += nameTag(n, x, y) + medallion(n, x, y, 36, false, false); }
   s += `<circle cx="${fx}" cy="${fy}" r="48" fill="none" stroke="${P.accent}" stroke-width="2"><animate attributeName="r" values="46;70" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.8s" repeatCount="indefinite"/></circle>`;
-  s += `<circle cx="${fx}" cy="${fy}" r="${id === 'stoch' ? 92 : 74}" fill="url(#h)"/>${medallion(id, fx, fy, 44, true, false)}`;
+  s += `<circle cx="${fx}" cy="${fy}" r="74" fill="url(#h)"/>${medallion(id, fx, fy, 44, true, false)}`;
   s += nameTag(id, fx, fy, P.accent, .92);
   // caption: name, then what it rests on and what it leads to
   const inc = mine.filter(e => e[1] === id).map(e => byIdG[e[0]].short), out = mine.filter(e => e[0] === id).map(e => byIdG[e[1]].short);
@@ -210,7 +210,7 @@ function mapMobileV2() {
   for (const [a, b, ty] of EDGES) { if (ty === 'epi' || ty === 'meth' || PILLAR.has(a)) continue; const Tt = RTYPES[ty]; const [x1, y1] = pos[a], [x2, y2] = pos[b]; s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${Tt[2]}" stroke-width="2" stroke-opacity=".5" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''}/>`; }
   MOB_ROWS.forEach(([lab, ids, y]) => { s += `<line x1="40" y1="${y - 92}" x2="560" y2="${y - 92}" stroke="#b89b5e" stroke-opacity=".4"/>` + `<rect x="${300 - lab.length * 6.2}" y="${y - 88}" width="${lab.length * 12.4}" height="26" fill="#0b0c0e"/>` + T(300, y - 70, lab, { f: 'cinzel', s: 15, a: 'middle', fill: '#8f887c', ls: 2 }); });
   const ML = { ...NAME_LINES, lingwistyka: ['LINGWISTYKA', 'I MODELE JĘZYK.'] };
-  for (const d of DISC) { const [x, y] = pos[d.id]; s += medallion(d.id, x, y, d.id === 'stoch' ? 38 : 42, false, false); const w = Math.max(...ML[d.id].map(l => l.length)) * 9.4 + 12; s += `<rect x="${(x - w / 2).toFixed(1)}" y="${y + 56}" width="${w.toFixed(1)}" height="${ML[d.id].length * 18 + 8}" fill="#0b0c0e" fill-opacity=".9"/>`; ML[d.id].forEach((l, i) => { s += T(x, y + 70 + i * 18, l, { f: 'cinzel', s: 13, a: 'middle', ls: .5 }); }); }
+  for (const d of DISC) { const [x, y] = pos[d.id]; s += medallion(d.id, x, y, 42, false, false); const w = Math.max(...ML[d.id].map(l => l.length)) * 9.4 + 12; s += `<rect x="${(x - w / 2).toFixed(1)}" y="${y + 56}" width="${w.toFixed(1)}" height="${ML[d.id].length * 18 + 8}" fill="#0b0c0e" fill-opacity=".9"/>`; ML[d.id].forEach((l, i) => { s += T(x, y + 70 + i * 18, l, { f: 'cinzel', s: 13, a: 'middle', ls: .5 }); }); }
   s += `<rect x="272" y="${MOB_KEY}" width="56" height="56" fill="#0b0c0e" stroke="#c4452f" stroke-width="1.6"/><path d="M291 ${MOB_KEY + 14}V${MOB_KEY + 44}M291 ${MOB_KEY + 29}H314" stroke="#c4452f" stroke-width="3" fill="none"/>`;
   s += T(300, MOB_KEY + 82, 'formalizacja · Lean 4', { f: 'mono', s: 14, a: 'middle', fill: '#c4452f' });
   return s + '</svg>';
@@ -218,7 +218,7 @@ function mapMobileV2() {
 
 /* node boxes as percentages of the map, for the CSS hit areas */
 function mapNodeBoxes() {
-  const o = {}; for (const id in EL) { const [x, y] = EL[id], up = id === 'stoch' ? 58 : 46; o[id] = { left: +((x - 88) / MW * 100).toFixed(2), top: +((y - up) / MH * 100).toFixed(2), w: +(176 / MW * 100).toFixed(2), h: +((104 + up) / MH * 100).toFixed(2) }; }
+  const o = {}; for (const id in EL) { const [x, y] = EL[id], up = 46; o[id] = { left: +((x - 88) / MW * 100).toFixed(2), top: +((y - up) / MH * 100).toFixed(2), w: +(176 / MW * 100).toFixed(2), h: +((104 + up) / MH * 100).toFixed(2) }; }
   // phone map (MOB_W × MOB_H)
   const m = {}, pos = mobPos();
   for (const id in pos) { const [x, y] = pos[id]; m[id] = { left: +((x - 90) / MOB_W * 100).toFixed(2), top: +((y - 48) / MOB_H * 100).toFixed(2), w: +(180 / MOB_W * 100).toFixed(2), h: +(150 / MOB_H * 100).toFixed(2) }; }
