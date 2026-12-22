@@ -1011,10 +1011,11 @@
       "_opis": "Kamień węgielny ⊢ na mapie: jedenasty przycisk w bloku mapy.",
       "id": "lean",
       "nazwa": "Informatyka i logika / Lean 4 proof assistant",
-      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean4-proof-assistant/",
-      "link_w_mapie": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean4-proof-assistant/#mapa",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean-4-proof-assistant/",
+      "link_w_mapie": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean-4-proof-assistant/#mapa",
       "match": [
-        "lean4"
+        "lean4",
+        "lean-4"
       ],
       "fokus": "map/focus/lean.svg"
     }

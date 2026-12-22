@@ -203,7 +203,7 @@ function mapSVG(focus, mini) {
     s += T(590, 84, 'fundamenty u podstawy, zastosowania u szczytu; filar filozofii i filar języka po bokach', { f: 'cormi', s: 18, a: 'middle', fill: '#bdb6a9' });
     s += T(246, 140, 'LIBER III · USUS', { f: 'cinzel', s: 12, fill: '#8f887c', ls: 2 }) + T(246, 322, 'LIBER II · MUTATIO ET CASUS', { f: 'cinzel', s: 12, fill: '#8f887c', ls: 2 }) + T(246, 542, 'LIBER I · FUNDAMENTA', { f: 'cinzel', s: 12, fill: '#8f887c', ls: 2 });
     s += T(118, 150, 'LIBER IV', { f: 'cinzel', s: 12, a: 'middle', fill: '#8f887c', ls: 2 }) + T(1062, 150, 'LIBER IV', { f: 'cinzel', s: 12, a: 'middle', fill: '#8f887c', ls: 2 });
-    s += T(590, 815, 'formalizacja: kamień węgielny', { f: 'mono', s: 12, a: 'middle', fill: '#c4452f' });
+    s += T(590, 815, 'formalizacja · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: '#c4452f' });
   }
   // edges
   for (const [a, b, ty, lab] of EDGES) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.4 — 2026-12-22 · Lean 4
+
+* Map: the cornerstone is labelled “formalizacja · Lean 4”, also on hover.
+  Its button is recognised by `lean4` or `lean-4`.
+* New page (sketch) `/informatyka-i-logika/lean-4-proof-assistant/`, same blocks
+  as *Logika matematyczna i teoria mnogości*.
+
 ## v5.3 — 2026-12-22 · no boxes on the map; chapters without subjects
 
 * Map: no dark boxes behind the names. The lines fade out before the letters

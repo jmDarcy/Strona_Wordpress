@@ -102,7 +102,7 @@ function mapBaseV2() {
   s += `<rect x="${MC - 28}" y="742" width="56" height="56" fill="#0b0c0e" stroke="#c4452f" stroke-width="1.6"/><path d="M${MC - 9} 756V786M${MC - 9} 771H${MC + 14}" stroke="#c4452f" stroke-width="3" fill="none"/>`;
   s += T(MC, 66, 'MAPA ZALEŻNOŚCI', { f: 'cinzel', s: 26, a: 'middle', fill: '#ece6da', ls: 4 });
   [[PLX + 78, ['LIBER IV', 'PHILOSOPHIA', 'NATURALIS']], [PRX + 78, ['LIBER V', 'HOMO', 'LOQUENS']]].forEach(([x, ls]) => ls.forEach((t, i) => { s += T(x, 146 + i * 16, t, { f: 'cinzel', s: i ? 10 : 12, a: 'middle', fill: mute, ls: 2 }); }));
-  s += T(MC, 815, 'formalizacja: kamień węgielny · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: '#c4452f' });
+  s += T(MC, 815, 'formalizacja · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: '#c4452f' });
   // relations, fading out around the names
   s += '<g mask="url(#fade)">';
   for (const [a, b, ty] of EDGES) { const Tt = RTYPES[ty]; s += `<path d="${routeOf(a, b, ty).d}" fill="none" stroke="${Tt[2]}" stroke-width="1.7" stroke-opacity=".7" ${Tt[3] ? `stroke-dasharray="${Tt[3]}"` : ''} stroke-linecap="round"/>`; }
@@ -205,10 +205,10 @@ function mapFocusLean() {
   for (let k = 0; k < 3; k++) s += `<rect x="${kx - 28}" y="${ky - 28}" width="56" height="56" fill="none" stroke="${R}" stroke-width="2" style="transform-box:fill-box;transform-origin:center"><animateTransform attributeName="transform" type="scale" values="1;2.4" dur="2.4s" begin="${k * 0.8}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="${k * 0.8}s" repeatCount="indefinite"/></rect>`;
   s += [[16, .06], [11, .10], [7, .16]].map(([w, o]) => `<rect x="${kx - 30}" y="${ky - 30}" width="60" height="60" fill="none" stroke="${R}" stroke-width="${w}" stroke-opacity="${o}" stroke-linejoin="round"/>`).join('');
   s += `<g><rect x="${kx - 30}" y="${ky - 30}" width="60" height="60" fill="#0b0c0e" stroke="${R}" stroke-width="2.4"/><path d="M${kx - 10} ${ky - 15}V${ky + 15}M${kx - 10} ${ky}H${kx + 14}" stroke="${R}" stroke-width="3.4" fill="none"/></g>`;
-  s += T(kx, 815, 'formalizacja: kamień węgielny · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: R });
+  s += T(kx, 815, 'formalizacja · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: R });
   s += '</g>';
   // caption: a proof is typed and checked
-  let cap = T(MC, 845, '⊢  FORMALIZACJA · LEAN 4  ·  ', { f: 'cinzel', s: 14, a: 'end', fill: R, ls: 1 }) + T(MC, 845, 'każde twierdzenie sprawdzone przez maszynę', { f: 'cormi', s: 17, fill: R });
+  let cap = T(MC, 846, '⊢  FORMALIZACJA · LEAN 4', { f: 'cinzel', s: 14, a: 'middle', fill: R, ls: 1 });
   cap += `<g clip-path="url(#ty)">${T(CX0, 868, CODE, { f: 'mono', s: 15, fill: '#ece6da' })}</g>`;
   cap += `<rect x="${CX0}" y="853" width="9" height="18" fill="${R}"><animate attributeName="x" values="${CX0};${CX0};${CX0 + CW};${CX0 + CW}" keyTimes="0;.08;.55;1" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>`;
   cap += `<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.58;.62;.95;1" dur="8s" repeatCount="indefinite"/>${T(CX0 + CW + 130, 868, '✓ no goals', { f: 'mono', s: 15, a: 'end', fill: '#7ccf8a' })}</g>`;

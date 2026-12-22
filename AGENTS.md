@@ -73,7 +73,7 @@ Full palettes (ground, ink, accent, c1…c4, swatch names) are in
 
 Map vocabulary: Fundamenta at the base, applications (Usus) at the top, the two
 pillars on the sides, the **cornerstone ⊢ “formalizacja”** at the foot, linked to
-`/notatki/informatyka-i-logika/lean4-proof-assistant/` (Lean 4 is a transversal
+`/notatki/informatyka-i-logika/lean-4-proof-assistant/` (Lean 4 is a transversal
 layer, not a category). `stoch` is the **hub**: the centre of the map, the same size
 as the others but with a gold rim and an engraved scale, because stochastic analysis is the owner's main field.
 
