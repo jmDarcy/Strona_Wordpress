@@ -1,0 +1,163 @@
+/* =====================================================================
+   A. STRONA GŁÓWNA — pięciokąt Sierpińskiego i mosiężne tabliczki
+   Wspólne z podstronami: tło #0e0f11, Cinzel, Cormorant, podwójna
+   mosiężna linia. Kolory fraktala = kolory kart z "O mnie".
+   Rozmiary imienia, podtytułu i przycisków ustawia się w panelu Kubio.
+   ===================================================================== */
+body.home:not(#_) {
+  --hm-tlo: #0e0f11; --hm-ink: #ece6da; --hm-tekst: #d3cdc1; --hm-mos: #c9ab6a; --hm-linia: #b89b5e80;
+  background: var(--hm-tlo) !important;
+}
+html:has(> body.home) { background: #0e0f11 !important; }
+
+/* ---------- fraktal: cztery klatki skrętu, jedna na drugiej ----------
+   Animowane są tylko opacity, rotate i scale. Położenie w ciągu klatek
+   s(t) = 1,5 (1 - cos 2 pi t/T) biegnie 0, 3, 0; stąd 19,59%, 30,41%, 50%. */
+body.home:not(#_) .wp-block-kubio-hero__outer {
+  --jm-p1: url("{{GLOWNA}}pieciokat-1.webp");
+  --jm-p2: url("{{GLOWNA}}pieciokat-2.webp");
+  --jm-p3: url("{{GLOWNA}}pieciokat-3.webp");
+  --jm-p4: url("{{GLOWNA}}pieciokat-4.webp");
+  --jm-D: min(max(118svh, 64vw), 1600px);   /* bok kwadratu z fraktalem */
+  --jm-y: 54%;                               /* wysokość środka fraktala */
+  --jm-skret: 34s;                           /* jeden pełny "oddech" skrętu */
+  --jm-obrot: 204s;                          /* pełny obrót */
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  box-sizing: border-box;
+  min-height: 100svh !important;
+  padding: 60px 0 !important;
+  background: var(--hm-tlo) !important;
+}
+body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper { position: absolute !important; inset: 0 !important; z-index: auto !important; overflow: visible !important; transform: none !important; opacity: 1 !important; background: none !important; }
+body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper > * { display: none !important; }
+body.home:not(#_) .wp-block-kubio-hero__outer::before, body.home:not(#_) .wp-block-kubio-hero__outer::after,
+body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper::before, body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper::after {
+  content: "" !important;
+  position: absolute;
+  left: 50%;
+  top: var(--jm-y);
+  width: var(--jm-D);
+  height: var(--jm-D);
+  margin: calc(var(--jm-D) / -2) 0 0 calc(var(--jm-D) / -2);
+  pointer-events: none;
+  background: var(--hm-tlo) center / 100% 100% no-repeat;
+}
+body.home:not(#_) .wp-block-kubio-hero__outer::before { z-index: -5; background-image: var(--jm-p1); animation: jm-p-obrot var(--jm-obrot) linear infinite, jm-p-oddech calc(var(--jm-skret) / 2) ease-in-out infinite alternate; }
+body.home:not(#_) .wp-block-kubio-hero__outer::after { z-index: -4; background-image: var(--jm-p2); animation: jm-p-obrot var(--jm-obrot) linear infinite, jm-p-oddech calc(var(--jm-skret) / 2) ease-in-out infinite alternate, jm-p-klatka2 var(--jm-skret) linear infinite; }
+body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper::before { z-index: -3; background-image: var(--jm-p3); animation: jm-p-obrot var(--jm-obrot) linear infinite, jm-p-oddech calc(var(--jm-skret) / 2) ease-in-out infinite alternate, jm-p-klatka3 var(--jm-skret) linear infinite; }
+body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper::after { z-index: -2; background-image: var(--jm-p4); animation: jm-p-obrot var(--jm-obrot) linear infinite, jm-p-oddech calc(var(--jm-skret) / 2) ease-in-out infinite alternate, jm-p-klatka4 var(--jm-skret) linear infinite; }
+/* przyciemnienie pod tekstem i miękki brzeg obrazu */
+body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper > :first-child {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none;
+  background: radial-gradient(circle calc(var(--jm-D) * .505) at 50% var(--jm-y), #0e0f1100 95.5%, #0e0f11 99.5%), radial-gradient(ellipse 54% 40% at 50% 49%, #0e0f11e0 30%, #0e0f1199 62%, #0e0f1100 100%) !important;
+}
+@keyframes jm-p-obrot  { to { rotate: 360deg; } }
+@keyframes jm-p-oddech { to { scale: 1.05; } }
+@keyframes jm-p-klatka2 { 0% { opacity: 0; animation-timing-function: ease-in; } 19.59% { opacity: 1; } 80.41% { opacity: 1; animation-timing-function: ease-out; } 100% { opacity: 0; } }
+@keyframes jm-p-klatka3 { 0%, 19.59% { opacity: 0; } 30.41% { opacity: 1; } 69.59% { opacity: 1; } 80.41%, 100% { opacity: 0; } }
+@keyframes jm-p-klatka4 { 0% { opacity: 0; } 30.41% { opacity: 0; animation-timing-function: ease-out; } 50% { opacity: 1; animation-timing-function: ease-in; } 69.59%, 100% { opacity: 0; } }
+
+/* ---------- imię i podtytuł ---------- */
+body.home:not(#_) .wp-block-kubio-hero__inner { z-index: 1; width: min(1060px, 100% - 48px) !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important; }
+body.home:not(#_) .wp-block-kubio-hero__inner::before { content: none !important; }
+body.home:not(#_) .wp-block-kubio-hero__inner :is(.wp-block-kubio-row__container, .wp-block-kubio-row__inner, .wp-block-kubio-column__container, .wp-block-kubio-column__inner, .wp-block-kubio-column__align) { width: 100%; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+body.home:not(#_) .wp-block-kubio-hero__inner :is(h2, h3) { margin: 0 !important; text-align: center !important; text-transform: none !important; text-shadow: none !important; text-wrap: balance; }
+body.home:not(#_) .wp-block-kubio-hero__inner h2 { color: var(--hm-ink) !important; }
+body.home:not(#_) .wp-block-kubio-hero__inner h3 { margin: 14px 0 30px !important; color: var(--hm-mos) !important; }
+/* wartości domyślne: ustawienie z panelu Kubio ma pierwszeństwo */
+body.home .wp-block-kubio-hero__inner h2.wp-block-kubio-heading__text { font: 500 92px/1.06 "Cinzel", Georgia, serif; letter-spacing: .005em; }
+body.home .wp-block-kubio-hero__inner h3.wp-block-kubio-heading__text { font: 500 34px/1.25 "Cormorant Garamond", Georgia, serif; letter-spacing: 0; }
+
+/* ---------- przyciski: mosiężne tabliczki ---------- */
+body.home:not(#_) .wp-block-kubio-buttongroup__outer { display: block !important; width: 100% !important; margin: 0 !important; padding: 32px 0 0 !important; border-top: 3px double var(--hm-linia); }
+body.home:not(#_) .wp-block-kubio-buttongroup__spacing { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+/* odnośniki poza stronę (GitHub, github.io, Substack, YouTube) w drugim rzędzie */
+body.home:not(#_) .wp-block-kubio-buttongroup__spacing::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+body.home:not(#_) .wp-block-kubio-button__outer { position: relative; display: inline-flex !important; margin: 0 !important; padding: 0 !important; }
+body.home:not(#_) .wp-block-kubio-button__outer:has(> a:is([href*="github" i], [href*="substack" i], [href*="youtube" i])) { order: 2; }
+body.home:not(#_) .wp-block-kubio-button__outer > .wp-block-kubio-button__link,
+body.home:not(#_) .wp-block-kubio-button__outer > .wp-block-kubio-button__link:hover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 0 !important;
+  padding: 0 24px !important;
+  border: 1px solid var(--hm-linia) !important;
+  border-radius: 3px !important;
+  background: #121417e6 !important;
+  box-shadow: none !important;
+  color: var(--hm-ink) !important;
+  text-decoration: none !important;
+  transform: none !important;
+  transition: border-color .25s, color .25s, background-color .25s;
+}
+body.home:not(#_) .wp-block-kubio-button__link::after { content: "" !important; display: block !important; position: absolute; inset: 4px; width: auto; height: auto; border: 1px solid #b89b5e33; border-radius: 1px; background: none !important; pointer-events: none; opacity: 1 !important; transform: none !important; transition: border-color .25s; }
+/* trójkąt Sierpińskiego: po najechaniu powiększa się w nieskończoność (skala 2 = ten sam obraz) */
+body.home:not(#_) .wp-block-kubio-button__link::before {
+  --jm-sierp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56' fill='none' stroke='white' stroke-width='.9'%3E%3Cpath d='M0 56L32 0L64 56Z M16 28H48L32 56Z M8 42H24L16 56Z M40 42H56L48 56Z M24 14H40L32 28Z'/%3E%3C/svg%3E");
+  content: "" !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--hm-mos);
+  -webkit-mask: var(--jm-sierp) 0 100% / 64px 56px repeat;
+          mask: var(--jm-sierp) 0 100% / 64px 56px repeat;
+  opacity: 0;
+  transform-origin: left bottom;
+  animation: jm-sierp-scale 5s linear infinite paused;
+  transition: opacity .35s;
+}
+@keyframes jm-sierp-scale { to { transform: scale(2); } }
+body.home:not(#_) .wp-block-kubio-button__text { display: inline-flex !important; align-items: center; gap: 10px; text-align: center !important; font-family: "Cinzel", Georgia, serif !important; font-weight: 600 !important; line-height: 1.2 !important; letter-spacing: .02em !important; text-transform: none !important; color: inherit !important; }
+body.home:not(#_) .wp-block-kubio-button__text::before { content: ""; flex: none; width: 8px; height: 7px; background: var(--hm-mos); clip-path: polygon(50% 0, 100% 100%, 0 100%); transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
+body.home:not(#_) :has(> a:is([href*="github" i], [href*="substack" i], [href*="youtube" i])) .wp-block-kubio-button__text::before { content: "\2197"; width: auto; height: auto; background: none; clip-path: none; font: 400 15px/1 "STIX Two Text Variable", Georgia, serif; color: var(--hm-mos); }
+body.home:not(#_) .wp-block-kubio-button__outer > .wp-block-kubio-button__link:is(:hover, :focus-visible) { border-color: var(--hm-mos) !important; background: #1a1812f0 !important; color: #fff8e8 !important; }
+body.home:not(#_) .wp-block-kubio-button__link:is(:hover, :focus-visible)::after { border-color: #c9ab6a80; }
+body.home:not(#_) .wp-block-kubio-button__link:is(:hover, :focus-visible)::before { opacity: .42; animation-play-state: running; }
+body.home:not(#_) .wp-block-kubio-button__outer:not(:has(> a:is([href*="github" i], [href*="substack" i], [href*="youtube" i]))) > a:is(:hover, :focus-visible) .wp-block-kubio-button__text::before { transform: rotate(180deg); }
+body.home:not(#_) .wp-block-kubio-button__link:focus-visible { outline: 2px solid var(--hm-mos) !important; outline-offset: 4px; }
+
+/* ---------- stopka ---------- */
+body.home:not(#_) .wp-block-kubio-footer__container :is(.wp-block-kubio-section__outer, .background-wrapper) { background: var(--hm-tlo) !important; }
+body.home:not(#_) .wp-block-kubio-footer__container :is(p, a) { font: 400 14px/1.5 "STIX Two Text Variable", Georgia, serif !important; }
+
+@media (max-width: 1100px) {
+  body.home .wp-block-kubio-hero__inner h2.wp-block-kubio-heading__text { font-size: 64px; }
+}
+@media (max-width: 700px) {
+  body.home:not(#_) .wp-block-kubio-hero__outer { --jm-y: 50%; padding: 40px 0 !important; }
+  body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper > :first-child { background: radial-gradient(circle calc(var(--jm-D) * .505) at 50% 50%, #0e0f1100 95.5%, #0e0f11 99.5%), radial-gradient(ellipse 90% 44% at 50% 50%, #0e0f11e0 40%, #0e0f1199 70%, #0e0f1100 100%) !important; }
+  body.home:not(#_) .wp-block-kubio-hero__inner { width: calc(100% - 40px) !important; }
+  body.home .wp-block-kubio-hero__inner h2.wp-block-kubio-heading__text { font-size: 42px; }
+  body.home .wp-block-kubio-hero__inner h3.wp-block-kubio-heading__text { font-size: 24px; }
+  body.home:not(#_) .wp-block-kubio-buttongroup__outer { padding-top: 24px !important; }
+  body.home:not(#_) .wp-block-kubio-buttongroup__spacing { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+  body.home:not(#_) .wp-block-kubio-buttongroup__spacing::before { content: none; }
+  body.home:not(#_) .wp-block-kubio-button__outer:has(> a:is([href*="github" i], [href*="substack" i], [href*="youtube" i])) { grid-column: 1 / -1; }
+  body.home:not(#_) .wp-block-kubio-button__outer > .wp-block-kubio-button__link { padding: 0 10px !important; }
+  body.home:not(#_) .wp-block-kubio-button__outer:not(:has(> a:is([href*="github" i], [href*="substack" i], [href*="youtube" i]))) .wp-block-kubio-button__text::before { content: none; }
+}
+/* ograniczenie ruchu: jedna nieruchoma klatka */
+@media (prefers-reduced-motion: reduce) {
+  body.home:not(#_) .wp-block-kubio-hero__outer::before, body.home:not(#_) .wp-block-kubio-hero__outer::after,
+  body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper::before, body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper::after,
+  body.home:not(#_) .wp-block-kubio-button__link::before { animation: none !important; }
+  body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper::before, body.home:not(#_) .wp-block-kubio-hero__outer > .background-wrapper::after { opacity: 0; }
+  body.home:not(#_) .wp-block-kubio-button__text::before { transition: none; }
+}
