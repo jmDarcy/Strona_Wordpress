@@ -4,7 +4,7 @@ sys.argv=['x'];sys.path.insert(0,'/home/claude/live')
 import io,contextlib
 with contextlib.redirect_stdout(io.StringIO()): import blocks as b
 rd=lambda f:open('/home/claude/live/'+f,encoding='utf8').read()
-css=b.scope(rd('deck.css'))+b.scope(rd('album.css'))+'@keyframes jmp-rozloz{from{opacity:0;transform:translateY(-40px) rotate(-3deg) scale(.94)}}\n.jmp-karty{display:none!important}'
+css=b.scope(rd('deck.css'))+b.scope(rd('album.css'))+'@keyframes jmp-rozloz{from{opacity:0;transform:translateY(-40px) rotate(-3deg) scale(.94)}}\n'+rd('panel.css')
 silnik=b.html('<!-- SILNIK talii i albumu. Kart i zdjęć nie zmienia się tutaj, tylko na stronie O mnie: tabela "Karty" i galeria "Album". -->\n<style>'+css+'</style>\n<noscript><style>.jmp-karty{display:block!important}</style></noscript>\n<section class="jmp tl" lang="pl"><div class="sky" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">'+b.sky+'</svg></div><div class="in"><p class="kc">po godzinach</p><h2>Rzeczy, które mnie wciągają</h2><p class="ld">Talia moich pasji.</p>\n<div class="face"></div>\n<p class="wp">w przygotowaniu <span>– odwróć kartę</span></p>\n<div class="fany"></div></div></section>\n<script>\n'+rd('talia.js')+rd('ryciny.js')+rd('album.js')+'</script>')
 esc=lambda s:s.replace('&','&amp;').replace('<','&lt;')
 K=[('odkryta','Droga do aktuariusza','Egzaminy, postęp i kolejne etapy długiego projektu zawodowego.','dostępne','/droga-do-tytulu-aktuariusza/','schody','fioletowy'),

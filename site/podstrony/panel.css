@@ -1,0 +1,15 @@
+/* PANEL KART: ukryty tylko dla czytelników. W edytorze każdy blok ma atrybut data-block, tam panel jest widoczny. */
+.jmp-karty:not([data-block],.block-editor-block-list__block){display:none!important}
+.jmp-karty:is([data-block],.block-editor-block-list__block){box-sizing:border-box;width:min(1240px,96%)!important;max-width:none!important;margin:32px auto!important;padding:24px 28px 32px!important;border:1px solid #b89b5e80!important;border-radius:8px;background:#f6f2ea!important;color:#1d1b17!important;font:16px/1.5 system-ui,sans-serif!important}
+.jmp-karty[data-block] :is(p,h2,td,th,strong){max-width:none!important;margin-left:0!important;margin-right:0!important;font-family:system-ui,sans-serif!important;color:#1d1b17!important;text-align:left!important;text-shadow:none!important;letter-spacing:0!important;text-transform:none!important}
+.jmp-karty[data-block] h2{margin:0 0 4px!important;font-size:24px!important;line-height:1.25!important}
+.jmp-karty[data-block] p{margin-top:0!important;margin-bottom:12px!important;font-size:15px!important;line-height:1.5!important}
+.jmp-karty[data-block] .wp-block-table{max-width:none!important;margin:16px 0 0!important;overflow-x:auto}
+.jmp-karty[data-block] table{width:100%;min-width:980px;border-collapse:collapse;background:#fff!important}
+.jmp-karty[data-block] :is(td,th){min-width:86px;padding:9px 11px!important;border:1px solid #cfc6b4!important;font-size:14.5px!important;line-height:1.4!important;vertical-align:top;background:#fff!important}
+.jmp-karty[data-block] th{font-weight:700!important;background:#e9e0cd!important}
+.jmp-karty[data-block] :is(td,th):nth-child(2){min-width:140px}
+.jmp-karty[data-block] :is(td,th):nth-child(3){min-width:260px}
+.jmp-karty[data-block] td:nth-child(5){word-break:break-all;min-width:150px}
+[data-block] .tl .face:empty{display:block!important;max-width:none!important}
+[data-block] .tl .face:empty::before{content:"Karty pojawią się tu na stronie. Zmieniasz je w tabeli powyżej."!important;display:block;text-align:center;font:italic 17px/1.5 Georgia,serif;color:#a59d90}
