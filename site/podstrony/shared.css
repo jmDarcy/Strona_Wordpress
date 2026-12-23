@@ -66,7 +66,8 @@ $ .wp-block-kubio-column__align{display:grid;grid-template-columns:var(--mg) min
 $ .wp-block-kubio-column__align>*{grid-column:2}
 $ .wp-block-kubio-column__align:not(:has(>:is(h2,h3,p))){display:block}
 $ .wp-block-kubio-column__align>p{max-width:620px;margin:0 0 18px;padding:0;text-wrap:pretty;text-shadow:none}
-+ .wp-block-kubio-column__align>p{font:400 17px/1.62 var(--sf);letter-spacing:0;text-align:left;color:var(--tx)}
+$ .wp-block-kubio-column__align>p{color:var(--tx)}
++ .wp-block-kubio-column__align>p{font:400 17px/1.62 var(--sf);letter-spacing:0;text-align:left}
 $ .wp-block-kubio-column__align>p:is(::before,::after){content:none}
 $ .wp-block-kubio-column__align>p span{color:inherit}
 $ .wp-block-kubio-column__align>p :is(strong,b){font-weight:600;color:var(--ink)}
@@ -82,16 +83,19 @@ $ .wp-block-kubio-column__align>:is(h2,h3) sub{font:inherit;vertical-align:basel
 $ .wp-block-kubio-column__align:not(:has(>.wp-block-kubio-divider__outer))>:is(h2,h3)+p{padding-top:55px}
 /* projekt: Tekst (data, przedmiot) · Nagłówek · opis · słowa kluczowe · linki · Linia */
 $ .wp-block-kubio-column__align>:is(p:first-child:has(+h2),.wp-block-kubio-divider__outer+p){grid-column:1;grid-row:span 3;padding-top:53px}
-+ .wp-block-kubio-column__align>:is(p:first-child:has(+h2),.wp-block-kubio-divider__outer+p){font-size:16px;line-height:1.5;color:var(--ci)}
+$ .wp-block-kubio-column__align>:is(p:first-child:has(+h2),.wp-block-kubio-divider__outer+p){color:var(--ci)}
++ .wp-block-kubio-column__align>:is(p:first-child:has(+h2),.wp-block-kubio-divider__outer+p){font-size:16px;line-height:1.5}
 $ .wp-block-kubio-column__align>:is(p:first-child:has(+h2),.wp-block-kubio-divider__outer+p) strong{display:block;margin-bottom:4px;font:600 .94em/1.5 var(--ti);letter-spacing:.02em;color:var(--mo)}
 $ .wp-block-kubio-column__align>:is(p:first-child:has(+h2),.wp-block-kubio-divider__outer+p) strong+br{display:none}
 $ .wp-block-kubio-column__align>p+h2{max-width:800px;padding:44px 0 14px;text-wrap:balance;color:var(--ink)}
 + .wp-block-kubio-column__align>p+h2{font:600 30px/1.2 var(--du);letter-spacing:0;text-align:left}
 $ .wp-block-kubio-column__align>p+h2+p{margin-bottom:12px}
 $ .wp-block-kubio-column__align>p+h2+p+p{margin-bottom:16px}
-+ .wp-block-kubio-column__align>p+h2+p+p{font-style:italic;font-size:16px;line-height:1.55;color:var(--ci)}
+$ .wp-block-kubio-column__align>p+h2+p+p{color:var(--ci)}
++ .wp-block-kubio-column__align>p+h2+p+p{font-style:italic;font-size:16px;line-height:1.55}
 $ .wp-block-kubio-column__align>p+h2+p+p+p{margin-bottom:0}
-+ .wp-block-kubio-column__align>p+h2+p+p+p{font-style:normal;font-size:17px;color:var(--tx)}
+$ .wp-block-kubio-column__align>p+h2+p+p+p{color:var(--tx)}
++ .wp-block-kubio-column__align>p+h2+p+p+p{font-style:normal;font-size:17px}
 $ .wp-block-kubio-column__align>p+h2+p+p+p a+a{margin-left:20px}
 $ .wp-block-kubio-divider__outer{height:1px;min-height:0;margin:50px 0 0;padding:0;background:var(--li)}
 $ .wp-block-kubio-divider__outer>*{display:none}
@@ -129,7 +133,8 @@ $ .wp-block-kubio-divider__outer{margin-top:40px}
 }
 /* Research: menu stoi przed pierwszym działem */
 ^>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer) h2:first-child+p{max-width:800px;padding-bottom:22px;background:none}
-?>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer) h2:first-child+p{font:500 clamp(24px,2.2vw,29px)/1.36 var(--du);color:var(--ink)}
+^>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer) h2:first-child+p{color:var(--ink)}
+?>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer) h2:first-child+p{font:500 clamp(24px,2.2vw,29px)/1.36 var(--du)}
 ^>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer) h2:first-child~p:last-of-type{padding-bottom:58px}
 @media (max-width:700px){
 ^>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer){margin-top:0}

@@ -4867,15 +4867,17 @@ html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-b
 }
 
 /* ---------- tekst ----------
-   Krój, rozmiar, grubość, interlinia i kolor to tylko wartości domyślne
+   Krój, rozmiar, grubość i interlinia to tylko wartości domyślne
    (html:has(link[rel="canonical"][href$="/research/" i]), bez !important): ustawienie z panelu Kubio ma pierwszeństwo. */
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content p { max-width: 620px; margin: 0 !important; text-wrap: pretty; text-shadow: none !important; }
-html:has(link[rel="canonical"][href$="/research/" i]) .wp-block-post-content p { font: 400 17.5px/1.62 var(--rs-serif); letter-spacing: 0; text-align: left; color: var(--rs-tekst); }
+html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content p { color: var(--rs-tekst) !important; }
+html:has(link[rel="canonical"][href$="/research/" i]) .wp-block-post-content p { font: 400 17.5px/1.62 var(--rs-serif); letter-spacing: 0; text-align: left; }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content p:is(::before, ::after) { content: none !important; }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content p :is(strong, b) { font-weight: 600; color: inherit; }
 /* wstęp: pierwszy akapit strony */
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child + p { max-width: 800px; padding-bottom: 22px !important; }
-html:has(link[rel="canonical"][href$="/research/" i]) .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child + p { font: 500 clamp(24px, 2.2vw, 29px)/1.36 var(--rs-duzy); color: var(--rs-ink); }
+html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child + p { color: var(--rs-ink) !important; }
+html:has(link[rel="canonical"][href$="/research/" i]) .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child + p { font: 500 clamp(24px, 2.2vw, 29px)/1.36 var(--rs-duzy); }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child ~ p:last-of-type { padding-bottom: 58px !important; }
 
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content p a {
@@ -4896,10 +4898,12 @@ html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-b
   max-width: none !important;
 }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) { max-width: 800px; text-wrap: balance; }
-html:has(link[rel="canonical"][href$="/research/" i]) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) { font: 600 clamp(26px, 2.4vw, 32px)/1.2 var(--rs-duzy); color: var(--rs-ink); }
+html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) { color: var(--rs-ink) !important; }
+html:has(link[rel="canonical"][href$="/research/" i]) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) { font: 600 clamp(26px, 2.4vw, 32px)/1.2 var(--rs-duzy); }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) :is(strong, b) { font-weight: inherit; }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) + p { margin: 8px 0 24px !important; }
-html:has(link[rel="canonical"][href$="/research/" i]) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) + p { font: italic 400 17px/1.5 var(--rs-serif); color: var(--rs-mos); }
+html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) + p { color: var(--rs-mos) !important; }
+html:has(link[rel="canonical"][href$="/research/" i]) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) + p { font: italic 400 17px/1.5 var(--rs-serif); }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > p + p :is(strong, b, em, span) { font-weight: inherit; }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) + p :is(strong, em, span) { font: inherit !important; color: inherit !important; }
 /* akapity wewnątrz jednego bloku (podwójny Enter) */
@@ -4925,7 +4929,8 @@ html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-b
   padding-bottom: 26px !important;
 }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-kubio-column__align:not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) > p:nth-child(odd) { align-self: start; text-wrap: balance; }
-html:has(link[rel="canonical"][href$="/research/" i]) .wp-block-kubio-column__align:not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) > p:nth-child(odd) { font: 600 23px/1.25 var(--rs-duzy); color: var(--rs-ink); }
+html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-kubio-column__align:not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) > p:nth-child(odd) { color: var(--rs-ink) !important; }
+html:has(link[rel="canonical"][href$="/research/" i]) .wp-block-kubio-column__align:not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) > p:nth-child(odd) { font: 600 23px/1.25 var(--rs-duzy); }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-kubio-column__align:not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) > p:nth-child(even) {
   max-width: 600px;
   padding: 1px 0 32px !important;
