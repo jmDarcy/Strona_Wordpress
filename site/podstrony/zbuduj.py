@@ -1,7 +1,7 @@
 import re,json,hashlib,sys
 U='https://jakubmikolajczak.pl'
 HT='html:has(.jmp-nav)';BD=HT+' body:not(#_):not(#_)';PC=BD+' .wp-block-post-content'
-KU=PC.replace(':has(.jmp-nav)',':has(.jmp-nav):not(:has(link[rel="canonical"][href$="/research/" i]))');RS=PC.replace(':has(.jmp-nav)',':has(.jmp-nav):has(link[rel="canonical"][href$="/research/" i])')
+KH=':has(.jmp-nav):has(link[rel="canonical"]:is([href$="/o-mnie/"],[href$="/academic-projects/"]))';KU=PC.replace(':has(.jmp-nav)',KH);SF='html'+KH+' .wp-block-post-content';NN='html:has(.jmp-nav):not(:has(link[rel="canonical"][href$="/notatki/"]))';RS=PC.replace(':has(.jmp-nav)',':has(.jmp-nav):has(link[rel="canonical"][href$="/research/" i])')
 def split(s):
     o=[];d=0;c=''
     for ch in s:
@@ -23,6 +23,9 @@ def scope(css):
             if s[0]=='%':s=HT+s[1:]
             elif s[0]=='&':s=BD+s[1:]
             elif s[0]=='$':s=KU+s[1:]
+            elif s[0]=='?':s='html:has(.jmp-nav):has(link[rel="canonical"][href$="/research/" i]) .wp-block-post-content'+s[1:]
+            elif s[0]=='~':s=NN+s[1:]
+            elif s[0]=='+':s=SF+s[1:]
             elif s[0]=='^':s=RS+s[1:]
             elif re.match(r'(\.jmp)?\.(tl|ab)\b',s):s=re.sub(r'^(\.jmp)?\.(tl|ab)\b',r'.\2:not(#_#_#_)',s)
             else:s=PC+' '+s
@@ -30,7 +33,7 @@ def scope(css):
         dec=[]
         for d in re.split(r';(?![^(]*\))',m[2]):
             if not d:continue
-            dec.append(d if d.startswith('--') or d.startswith('animation') else d+'!important')
+            dec.append(d if d.startswith('--') or d.startswith('animation') or m[1][0] in '+?' else d+'!important')
         out+=','.join(sel)+'{'+';'.join(dec)+'}'
     assert out.count('{')==out.count('}');return out+'\n'
 nbsp=lambda t:re.sub(r'(?<=[\s(>])([aiouwzAIOUWZ]) ','\\1\u00a0',t)
@@ -114,12 +117,12 @@ S.querySelector(".zl").addEventListener("click",function(){{E.open=false;E.query
 row=lambda u,t,tag,de,s,ac,l='':f'<a class="rw" href="{u}"{" target=_blank rel=noopener" if not u.startswith("/front") else ""}{f" lang={l}" if l else ""}><span class="rt">{t}{f"<em>{tag}</em>" if tag else ""}</span><span class="rd">{de}{f"<small>{s}</small>" if s else ""}</span><span class="ra">{ac}</span></a>\n'
 sec=lambda name,body,c='':f'<section class="jmp-sc {c}">{f"<h2>{name}</h2>" if name else ""}<div>{body}</div></section>\n'
 P=U+W+'2026/12/CV_'
-cv=html('<div class="jmp" lang="en">\n'+sec('Choose a CV','<p class="lead">My background combines actuarial modelling, econometrics, quantitative risk analysis and applied machine learning. Below, you’ll find concise professional resumes alongside an extended professional CV and an academic CV.</p>\n<p>For an initial professional introduction, choose <b>Short EN</b> for international opportunities, <b>Short PL</b> for Polish-speaking contexts or <b>Short DE</b> for German-speaking contexts. Choose <b>Long EN</b> for more detail or <b>Academic CV</b> for research and academic opportunities.</p>','first')
+cv=html('<!-- Rozmiary liter: zmień liczby poniżej (tekst, wstęp, nazwy dokumentów). -->\n<div class="jmp" lang="en" style="--tekst:17.5px; --wstep:29px; --nazwy:28px">\n'+sec('Choose a CV','<p class="lead">My background combines actuarial modelling, econometrics, quantitative risk analysis and applied machine learning. Below, you’ll find concise professional resumes alongside an extended professional CV and an academic CV.</p>\n<p>For an initial professional introduction, choose <b>Short EN</b> for international opportunities, <b>Short PL</b> for Polish-speaking contexts or <b>Short DE</b> for German-speaking contexts. Choose <b>Long EN</b> for more detail or <b>Academic CV</b> for research and academic opportunities.</p>','first')
 +sec('Professional opportunities','\n'+row(P+'short_EN.pdf','Short EN','recommended','A concise professional resume for international applications. Key actuarial experience, education, projects and technical skills.','1 page','Open PDF')+row(P+'long_EN.pdf','Long EN','extended','A fuller overview of my experience, education and projects in insurance, financial risk, econometrics and data analysis.','2–3 pages','Open PDF'),'li')
 +sec('Language and purpose','\n'+row(P+'short_PL.pdf','Short PL','','Zwięzłe CV zawodowe do rekrutacji i kontaktów biznesowych w polskojęzycznym środowisku.','1 strona','Otwórz PDF','pl')+row(P+'short_DE.pdf','Short DE','','Kompakter beruflicher Lebenslauf für Bewerbungen und berufliche Kontakte im deutschsprachigen Raum.','1 Seite','PDF öffnen','de')+row(P+'academic.pdf','Academic CV','academic','Research background, education, academic interests and selected quantitative projects.','','Open PDF'),'li')
 +sec('','<p>All documents open in a new tab. If you have any questions or need a different format, visit the <a href="/front_page/contact/">Contact page</a>.</p>','end nh')+'</div>')
 M='jakob.mikolajczak@gmail.com'
-kon=html('<div class="jmp" lang="en">\n'+sec('','<h2 class="big">Let’s discuss your&nbsp;idea.</h2>\n<p>I welcome conversations about actuarial modelling, econometrics, quantitative risk and research. Get in touch if you see an opportunity to collaborate or would like to exchange ideas.</p>','first nh')
+kon=html('<!-- Rozmiary liter: zmień liczby poniżej (tekst, hasło, adres e-mail, nazwy). -->\n<div class="jmp" lang="en" style="--tekst:17.5px; --haslo:58px; --adres:42px; --nazwy:28px">\n'+sec('','<h2 class="big">Let’s discuss your&nbsp;idea.</h2>\n<p>I welcome conversations about actuarial modelling, econometrics, quantitative risk and research. Get in touch if you see an opportunity to collaborate or would like to exchange ideas.</p>','first nh')
 +sec('The quickest way to connect',f'<a class="ml" href="mailto:{M}">{M}</a>\n<p>Best for specific questions, collaboration proposals and messages that need a little more context.</p>\n<div class="bt"><a class="b1" href="mailto:{M}">Send a message</a><button type="button" data-email="{M}">Copy email address</button></div>')
 +sec('A helpful starting point','<p>Include your topic, a brief overview and the next step you have in mind. If relevant, add a link to your project or research and mention any timeline. This helps me give you a focused, useful reply.</p>\n<p class="kw">actuarial modelling, econometrics, quantitative risk, insurance analytics, applied machine learning, research collaboration</p>')
 +sec('Projects and documents','\n'+row('https://www.linkedin.com/in/jakub-miko%C5%82ajczak-913b5a1a1/','LinkedIn','','Connect for professional opportunities, recruitment and networking. Explore my experience and recent activity.','','View profile')+row('https://github.com/jmDarcy','GitHub','','Repositories covering insurance, risk, econometrics and data analysis.','','Explore repositories')+row('/front_page/cv/','CV','','Professional and academic versions tailored to different opportunities.','','Choose a document'),'li')
@@ -135,19 +138,40 @@ hb=re.search(r'(<!-- wp:kubio/heading [^\n]*-->)\nProjects\n(<!-- /wp:kubio/head
 tb=list(re.finditer(r'(<!-- wp:kubio/text [^\n]*-->)\n(.*?)\n(<!-- /wp:kubio/text -->)',Q,re.S));assert len(tb)==10
 bo=tb[1][1];new=Q
 cl=lambda s:re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',s)).strip()
-txt=lambda s:fresh(bo)+'\n'+s+'\n<!-- /wp:kubio/text -->'
+def blk(kind,size,ref,mob=None,level=None):
+    t={"typography":{"size":{"value":size,"unit":"px"}},"textAlign":"left"}
+    if mob: t["media"]={"mobile":{"typography":{"size":{"value":mob,"unit":"px"}}}}
+    p={"level":level} if level else {"isLead":False,"dropCap":False}
+    h=lambda x:hashlib.sha1((ref+x).encode()).hexdigest()[:8]
+    return f'<!-- wp:kubio/{kind} '+json.dumps({"kubio":{"styleRef":"Jm"+h("s"),"hash":"Jm"+h("h"),"style":{"descendants":{"text":t}},"props":p}},separators=(",",":"))+' -->'
 for k in range(0,10,2):
     t=cl(tb[k][2]);c,rest=re.split(r'<br\s*/?>',tb[k+1][2],maxsplit=1);body,kw,ln=re.split(r'<br\s*/?>\s*(?=<strong>\s*Keywords|Links)',rest)
     g=re.match(r'\((\w+)\)\s*(.*?),\s*(?:2026, )?(\w+ \d{4})$',cl(c));assert g
     L=[(u,cl(x)) for u,x in re.findall(r'<a href="([^"]*)"[^>]*>(.*?)</a>',ln) if cl(x)]
-    parts=[txt(f'<strong>{g[3]}</strong><br>{g[2]}<br>{g[1]}'),fresh(hb[1])+'\n'+t+'\n'+hb[2],txt(cl(body)),txt(re.sub('^Keywords ?: ?','',cl(kw))),txt(' '.join(f'<a href="{u}" target="_blank" rel="noreferrer noopener">{x.replace("_"," ")}</a>' for u,x in L))]
+    txt=lambda s,z,n:blk('text',z,f'p{k}{n}')+'\n'+s+'\n<!-- /wp:kubio/text -->'
+    parts=[txt(f'<strong>{g[3]}</strong><br>{g[2]}<br>{g[1]}',16,'a'),blk('heading',30,f'p{k}t',26,2)+'\n'+t+'\n'+hb[2],txt(cl(body),17,'b'),txt(re.sub('^Keywords ?: ?','',cl(kw)),16,'c'),txt(' '.join(f'<a href="{u}" target="_blank" rel="noreferrer noopener">{x.replace("_"," ")}</a>' for u,x in L),17,'d')]
     new=new.replace(Q[tb[k].start():tb[k+1].end()],'\n\n'.join(parts),1)
 new=new.replace(hb[0],'',1)
 M1,M2=sys.argv[1:3] if len(sys.argv)>2 else (2881,2882)
 ref=lambda i:f'<!-- wp:block {{"ref":{i}}} /-->'
 intro=A[:A.index('<!-- wp:html')].rstrip()+'\n<!-- /wp:kubio/column -->\n<!-- /wp:kubio/row -->\n<!-- /wp:kubio/section -->'
+def lekki(m):
+    global ni;ni+=1;kind=m[1];lev=3 if kind=='heading' else None
+    return blk(kind,17,f'om{ni}',None,lev)
+ni=0;intro=re.sub(r'<!-- wp:kubio/(heading|text) \{.*\} -->',lekki,intro)
 RE=open('backup/615-Research-2026-12-23.html',encoding='utf8').read()
-out={'menu':menu,'talia':talia,'586':ref(M1)+'\n\n'+intro+'\n\n'+ref(M2)+'\n\n'+album,'614':ref(M1)+'\n\n'+cv,'194':ref(M1)+'\n\n'+kon,'2473':ref(M1)+'\n\n'+new,'615':ref(M1)+'\n\n'+RE}
+# Research: rozmiary zapisane w blokach
+seen=[0,0,0]
+def rozm(m):
+    kind,js,tx=m[1],m[2],m[3];seen[0]+=1;r=f'rs{seen[0]}'
+    if kind=='heading': return blk(kind,17,r,None,2)+tx+f'<!-- /wp:kubio/{kind} -->'
+    v=re.search(r'"size":\{"value":(\d+)',js)[1];area=seen[1]<8;seen[1]+=1
+    if v=='20': seen[2]=0;return (blk(kind,23,r) if area else blk(kind,30,r,26))+tx+f'<!-- /wp:kubio/{kind} -->'
+    return blk(kind,17,r)+tx+f'<!-- /wp:kubio/{kind} -->'
+RE2=re.sub(r'<!-- wp:kubio/(heading|text) (\{[^\n]*\}) -->(.*?)<!-- /wp:kubio/\1 -->',rozm,RE,flags=re.S)
+sl=lambda x:re.sub(r'<!--.*?-->','',x,flags=re.S)
+assert sl(RE)==sl(RE2);print('Research: tekst bez zmian,',seen)
+out={'menu':menu,'talia':talia,'586':ref(M1)+'\n\n'+intro+'\n\n'+ref(M2)+'\n\n'+album,'614':ref(M1)+'\n\n'+cv,'194':ref(M1)+'\n\n'+kon,'2473':ref(M1)+'\n\n'+new,'615':ref(M1)+'\n\n'+RE2}
 import os;os.makedirs('out',exist_ok=True)
 for k,v in out.items():
     assert '&&' not in v,k

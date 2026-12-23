@@ -374,7 +374,7 @@ def build(base, inline, tag):
     css = css.replace("{{L2_ITEM}}", L2_ITEM).replace("{{L2_GROUP}}", L2_GROUP)
     css = re.sub(r":has\(([^(){}]*)\{\{L2_PATH\}\}\)", lambda m: f":has({m[1]}{{{{L2_PATH}}}}, {m[1]}{L2_EMPTY})", css)
     css = css.replace("{{L2_BACK_PATH}}", L2_BACK_PATH).replace("{{L2_PATH}}", L2_PATH)
-    css = css.replace("{{RS}}", RS)
+    css = css.replace("{{RSL}}", RS).replace("{{RS}}", RS)
     css = css.replace("{{SCOPE}}", SCOPE).replace("{{BODY}}", BODY).replace("{{GROUP_PATH}}", GROUP_PATH).replace("{{GROUP}}", GROUP)
 
     if inline:
