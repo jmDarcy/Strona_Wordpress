@@ -14,5 +14,5 @@ token block. You can use the same placeholders as the other source files:
 }
 ```
 
-Discipline ids: `analiza`, `algebra`, `informatyka`, `prob`, `dyn`, `fin`,
-`econ`, `ml`, `filozofia`, `lingwistyka`.
+Discipline ids: `analiza`, `algebra`, `informatyka`, `prob`, `dyn`, `stoch`,
+`fin`, `econ`, `ml`, `filozofia`, `lingwistyka`.

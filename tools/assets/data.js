@@ -93,8 +93,8 @@ const DISC = [
   subs: ['matematyka finansowa', 'instrumenty pochodne', 'ubezpieczenia na życie', 'ubezpieczenia majątkowe', 'teoria ryzyka i wypłacalność'],
   persp: ['def', 'proof', 'comp', 'emp'], strong: ['comp', 'emp'],
   alt: 'a Lexis diagram of cohorts thinning under improving mortality, guilloche rosettes and a discounted cash-flow ladder',
-  pal: { ground: '#120d0b', c1: '#6b1f2a', c1b: '#8e2c3a', c2: '#7a5230', c3: '#c9a24a', c4: '#8e2c3a', accent: '#c9a24a', accent2: '#c9a24a', ink: '#efe6cf', frame: '#b89b5e' },
-  sw: [['Ledger black', '#120d0b'], ['Oxblood', '#6b1f2a'], ['Sepia', '#7a5230'], ['Intaglio gold', '#c9a24a'], ['Bottle green', '#2f5d4a']],
+  pal: { ground: '#100b18', c1: '#3f2b66', c1b: '#6d4fb0', c2: '#9b86d0', c3: '#c9a9f0', c4: '#7d5bc4', accent: '#c9a9f0', accent2: '#c9a9f0', ink: '#eee6f5', frame: '#b89b5e' },
+  sw: [['Chancery night', '#100b18'], ['Royal purple', '#3f2b66'], ['Seal violet', '#6d4fb0'], ['Lavender ink', '#c9a9f0'], ['Old brass', '#d9c08e']],
   spec: {
     concept: '<b>Liber fati et pretii: the book of fate and price.</b> A banknote-engraved plate in which a life table becomes a landscape.',
     insp: 'Security printing (guilloché, microtext, intaglio) and Dutch ledgers; Edmond Halley’s 1693 life table, built from the burial records of Breslau, today’s Wrocław.',
@@ -111,8 +111,9 @@ const DISC = [
   subs: ['mikroekonomia i równowaga ogólna', 'teoria gier i decyzji', 'ekonomia matematyczna', 'ekonometria', 'makroekonomia'],
   persp: ['def', 'proof', 'lean', 'comp', 'emp'], strong: ['proof', 'lean', 'emp'],
   alt: 'an Edgeworth box with indifference curves, the contract curve and a budget line through the endowment',
-  pal: { ground: '#12100c', c1: '#d39a3a', c1b: '#d39a3a', c2: '#7f93ad', c3: '#ece3cf', c4: '#c0392b', accent: '#d39a3a', accent2: '#d39a3a', ink: '#ece3cf', frame: '#b89b5e' },
-  sw: [['Umber', '#12100c'], ['Ochre', '#d39a3a'], ['Slate', '#3c4a5c'], ['Ivory', '#ece3cf'], ['Crimson', '#c0392b']],
+  // v5: ochre → absinthe, because ochre sat almost on top of § V.1's saffron
+  pal: { ground: '#0e120a', c1: '#cdd957', c1b: '#93a03c', c2: '#7fb0a6', c3: '#eef0dc', c4: '#ec7b52', accent: '#cdd957', accent2: '#e6efa0', ink: '#eceedb', frame: '#b89b5e' },
+  sw: [['Bottle black', '#0e120a'], ['Absinthe', '#cdd957'], ['Verdigris grey', '#7fb0a6'], ['Ivory', '#eef0dc'], ['Copper', '#ec7b52']],
   spec: {
     concept: '<b>Liber aequilibrii: the book of equilibrium.</b> An Enlightenment engraving plate for theory, with a modern data graphic set into its margin for evidence.',
     insp: 'The plates of Diderot’s Encyclopédie; Quesnay’s Tableau économique (1758), whose zigzags are the first diagram of an economy.',
@@ -208,6 +209,16 @@ DISC.push(
     sub: 'Theoretical linguistics: X-bar trees. Syntax and semantics: lambda terms beside a parse. Formal grammars: a pushdown automaton. Mathematical linguistics: Zipf and Heaps laws from a real corpus. NLP: an attention matrix from a real model. Large language models: the transformer block as a cathedral elevation.' } }
 );
 
+/* v5 (Dec 2026): stochastic analysis gets a chapter of its own at the centre of the map */
+DISC.push(
+{ id: 'stoch', short: 'Analiza stochastyczna', n: '§ II.3', stratum: 'II', title: ['Procesy i analiza', 'stochastyczna'], initial: 'P', epithet: 'Liber motus incerti',
+  subs: ['procesy stochastyczne', 'martyngały i całka Itô', 'stochastyczne równania różniczkowe', 'sterowanie stochastyczne', 'gry stochastyczne'],
+  persp: ['def', 'proof', 'intu', 'lean', 'comp'], strong: ['proof', 'intu'],
+  alt: 'the transition density of a double-well diffusion splitting from one point into two filaments, with its quantiles and sample paths',
+  pal: { ground: '#130812', c1: '#a3237f', c1b: '#ff86d6', c2: '#ff7a5c', c3: '#ffc46b', c4: '#ff8d6b', accent: '#f25cc8', accent2: '#ffe0a8', ink: '#f8eaf0', frame: '#b89b5e' },
+  sw: [['Ember black', '#130812'], ['Magenta', '#f25cc8'], ['Ember', '#ff7a5c'], ['Incandescent gold', '#ffc46b'], ['White heat', '#fff3d6']],
+  spec: { concept: '<b>Liber motus incerti: the book of uncertain motion.</b> One stochastic differential equation seen three ways at once: as heat (its density), as engraving (its quantiles) and as single lives (its paths).' } }
+);
 /* v3 (Dec 2026): two "bucket" disciplines on the pillars — the natural world and the human being */
 DISC.push(
 { id: 'fizyka', short: 'Fizyka', n: '§ IV.2', stratum: 'IV', title: ['Fizyka', 'i nauki przyrodnicze'], initial: 'F', epithet: 'Liber naturae',
@@ -222,13 +233,13 @@ DISC.push(
   subs: ['psychologia i psychometria', 'kognitywistyka', 'ekonomia behawioralna', 'obliczeniowe nauki społeczne', 'LLM jako badani'],
   persp: ['def', 'intu', 'comp', 'emp'], strong: ['emp', 'comp'],
   alt: 'a sociogram of four communities, a questionnaire item and the item characteristic curves of psychometrics',
-  pal: { ground: '#150e14', c1: '#7a3b5e', c1b: '#9b4f78', c2: '#6f9ce8', c3: '#f0d9c4', c4: '#e85d5d', accent: '#e8a0b8', accent2: '#f0d9c4', ink: '#f3e9ec', frame: '#b89b5e' },
-  sw: [['Plum black', '#150e14'], ['Plum', '#7a3b5e'], ['Paper', '#f0d9c4'], ['Stroop blue', '#6f9ce8'], ['Rose', '#e8a0b8']],
+  pal: { ground: '#081315', c1: '#0f5c66', c1b: '#1f8f99', c2: '#e88a5e', c3: '#f1e2cb', c4: '#e85d5d', accent: '#35c5cd', accent2: '#f1e2cb', ink: '#e9f3f2', frame: '#b89b5e' },
+  sw: [['Deep water', '#081315'], ['Petrol', '#0f5c66'], ['Paper', '#f1e2cb'], ['Terracotta', '#e88a5e'], ['Turquoise', '#35c5cd']],
   spec: { concept: '<b>Liber hominis: the book of the human being.</b> People as a network, a mind as a questionnaire and a reaction time: the human sciences measured.' }
 }
 );
 (() => {
-  const order = ['analiza', 'algebra', 'informatyka', 'prob', 'dyn', 'fin', 'econ', 'ml', 'filozofia', 'fizyka', 'lingwistyka', 'czlowiek'];
+  const order = ['analiza', 'algebra', 'informatyka', 'prob', 'dyn', 'stoch', 'fin', 'econ', 'ml', 'filozofia', 'fizyka', 'lingwistyka', 'czlowiek'];
   DISC.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const lg = DISC.find(d => d.id === 'lingwistyka'); lg.n = '§ V.1'; lg.stratum = 'V';
 })();

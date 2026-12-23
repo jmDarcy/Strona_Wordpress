@@ -1,5 +1,5 @@
 {
-  "_opis": "Jedno źródło prawdy dla dziesięciu dyscyplin. build/build.py tworzy z niego tokeny CSS. match: fragmenty adresu, po których CSS rozpoznaje przycisk (bez rozróżniania wielkości liter) — pasują zarówno do obecnych, jak i docelowych adresów. poczatek_ksiegi: true = nad tą płytą stoi nagłówek księgi.",
+  "_opis": "Jedno źródło prawdy dla trzynastu dyscyplin. build/build.py tworzy z niego tokeny CSS. match: fragmenty adresu, po których CSS rozpoznaje przycisk (bez rozróżniania wielkości liter) — pasują zarówno do obecnych, jak i docelowych adresów. poczatek_ksiegi: true = nad tą płytą stoi nagłówek księgi.",
   "dyscypliny": [
     {
       "id": "analiza",
@@ -57,6 +57,22 @@
         "inicjal": "initial/analiza.svg",
         "pierscien": "ring/analiza.svg",
         "mapa_fokus": "map/focus/analiza.svg"
+      },
+      "poziom2": {
+        "slug": "analiza",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "epsilon",
+        "podpis": "Sumy częściowe szeregu Fouriera fali prostokątnej; nadwyżka Gibbsa dąży do (2/π)·Si(π) ≈ 1,179.",
+        "wzor": "S_N(x) = (4/π) · Σ sin(kx)/k,  k = 1, 3, …, N",
+        "pliki": {
+          "verso": "l2/analiza/verso.svg",
+          "verso_ruch": "l2/analiza/verso-anim.svg",
+          "recto": "l2/analiza/recto.svg",
+          "wzor_tla": "l2/analiza/pattern.svg",
+          "sigle": "l2/analiza/sigils.svg",
+          "sigle_ruch": "l2/analiza/sigils-anim.svg"
+        }
       }
     },
     {
@@ -115,6 +131,22 @@
         "inicjal": "initial/algebra.svg",
         "pierscien": "ring/algebra.svg",
         "mapa_fokus": "map/focus/algebra.svg"
+      },
+      "poziom2": {
+        "slug": "algebra-i-geometria",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "obrys",
+        "podpis": "Płaszczyzna Fano PG(2,2): punkty to niezerowe wektory 𝔽₂³, proste to trójki {u, v, u+v}.",
+        "wzor": "|Aut PG(2,2)| = |GL(3, 2)| = 168",
+        "pliki": {
+          "verso": "l2/algebra/verso.svg",
+          "verso_ruch": "l2/algebra/verso-anim.svg",
+          "recto": "l2/algebra/recto.svg",
+          "wzor_tla": "l2/algebra/pattern.svg",
+          "sigle": "l2/algebra/sigils.svg",
+          "sigle_ruch": "l2/algebra/sigils-anim.svg"
+        }
       }
     },
     {
@@ -174,6 +206,22 @@
         "inicjal": "initial/informatyka.svg",
         "pierscien": "ring/informatyka.svg",
         "mapa_fokus": "map/focus/informatyka.svg"
+      },
+      "poziom2": {
+        "slug": "informatyka-i-logika",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "tasma",
+        "podpis": "Kontrapozycja w dedukcji naturalnej i ten sam dowód jako term Lean 4 (Curry–Howard).",
+        "wzor": "¬B ≡ (B → False)",
+        "pliki": {
+          "verso": "l2/informatyka/verso.svg",
+          "verso_ruch": "l2/informatyka/verso-anim.svg",
+          "recto": "l2/informatyka/recto.svg",
+          "wzor_tla": "l2/informatyka/pattern.svg",
+          "sigle": "l2/informatyka/sigils.svg",
+          "sigle_ruch": "l2/informatyka/sigils-anim.svg"
+        }
       }
     },
     {
@@ -232,6 +280,22 @@
         "inicjal": "initial/prob.svg",
         "pierscien": "ring/prob.svg",
         "mapa_fokus": "map/focus/prob.svg"
+      },
+      "poziom2": {
+        "slug": "probabilistyka-i-statystyka",
+        "tryb": "folia",
+        "obramowanie": "dotted",
+        "ornament": null,
+        "podpis": "Centralne twierdzenie graniczne: gęstości standaryzowanych sum n zmiennych U(0,1) (Irwin–Hall) zbiegają do φ.",
+        "wzor": "(Sₙ − n/2) / √(n/12)  ⇒  N(0, 1)",
+        "pliki": {
+          "verso": "l2/prob/verso.svg",
+          "verso_ruch": "l2/prob/verso-anim.svg",
+          "recto": "l2/prob/recto.svg",
+          "wzor_tla": "l2/prob/pattern.svg",
+          "sigle": "l2/prob/sigils.svg",
+          "sigle_ruch": "l2/prob/sigils-anim.svg"
+        }
       }
     },
     {
@@ -291,6 +355,96 @@
         "inicjal": "initial/dyn.svg",
         "pierscien": "ring/dyn.svg",
         "mapa_fokus": "map/focus/dyn.svg"
+      },
+      "poziom2": {
+        "slug": "rownania-rozniczkowe-i-uklady-dynamiczne",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": null,
+        "podpis": "Atraktor Lorenza w rzucie na płaszczyznę (x, z); punkty równowagi C₊ i C₋ są niestabilne.",
+        "wzor": "ẋ = σ(y − x),  ẏ = x(ρ − z) − y,  ż = xy − βz;   σ = 10, ρ = 28, β = 8/3",
+        "pliki": {
+          "verso": "l2/dyn/verso.svg",
+          "verso_ruch": "l2/dyn/verso-anim.svg",
+          "recto": "l2/dyn/recto.svg",
+          "wzor_tla": "l2/dyn/pattern.svg",
+          "sigle": "l2/dyn/sigils.svg",
+          "sigle_ruch": "l2/dyn/sigils-anim.svg"
+        }
+      }
+    },
+    {
+      "id": "stoch",
+      "nazwa": "Procesy i analiza stochastyczna",
+      "krotka": "Analiza stochastyczna",
+      "numer": "§ II.3",
+      "ksiega": "II",
+      "poczatek_ksiegi": false,
+      "inicjal": "P",
+      "epitet": "Liber motus incerti",
+      "adres_obecny": "https://jakubmikolajczak.pl/notatki/procesy-i-analiza-stochastyczna/",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/procesy-i-analiza-stochastyczna/",
+      "match": [
+        "analiza-stochastyczna"
+      ],
+      "kolory": {
+        "tlo": "#130812",
+        "tusz": "#f8eaf0",
+        "akcent": "#f25cc8",
+        "akcent2": "#ffe0a8",
+        "barwa1": "#a3237f",
+        "barwa1b": "#ff86d6",
+        "barwa2": "#ff7a5c",
+        "barwa3": "#ffc46b",
+        "barwa4": "#ffd9a0",
+        "rama": "#b89b5e"
+      },
+      "paleta": [
+        {
+          "nazwa": "Ember black",
+          "hex": "#130812"
+        },
+        {
+          "nazwa": "Magenta",
+          "hex": "#f25cc8"
+        },
+        {
+          "nazwa": "Ember",
+          "hex": "#ff7a5c"
+        },
+        {
+          "nazwa": "Incandescent gold",
+          "hex": "#ffc46b"
+        },
+        {
+          "nazwa": "White heat",
+          "hex": "#fff3d6"
+        }
+      ],
+      "font_tytulu": null,
+      "pliki": {
+        "ilustracja": "art/stoch.webp",
+        "ruch": "hover/stoch.svg",
+        "rama": "frame/stoch.svg",
+        "inicjal": "initial/stoch.svg",
+        "pierscien": "ring/stoch.svg",
+        "mapa_fokus": "map/focus/stoch.svg"
+      },
+      "poziom2": {
+        "slug": "procesy-i-analiza-stochastyczna",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "filtracja",
+        "podpis": "Zasada odbicia: od chwili τ, w której ścieżka dosięga poziomu a, ona i jej odbicie są jednakowo prawdopodobne.",
+        "wzor": "P(max Bₛ ≥ a) = 2·P(Bₜ ≥ a),   s ≤ t",
+        "pliki": {
+          "verso": "l2/stoch/verso.svg",
+          "verso_ruch": "l2/stoch/verso-anim.svg",
+          "recto": "l2/stoch/recto.svg",
+          "wzor_tla": "l2/stoch/pattern.svg",
+          "sigle": "l2/stoch/sigils.svg",
+          "sigle_ruch": "l2/stoch/sigils-anim.svg"
+        }
       }
     },
     {
@@ -309,37 +463,37 @@
         "matematyka-finansowa"
       ],
       "kolory": {
-        "tlo": "#120d0b",
-        "tusz": "#efe6cf",
-        "akcent": "#c9a24a",
-        "akcent2": "#c9a24a",
-        "barwa1": "#6b1f2a",
-        "barwa1b": "#8e2c3a",
-        "barwa2": "#7a5230",
-        "barwa3": "#c9a24a",
-        "barwa4": "#8e2c3a",
+        "tlo": "#100b18",
+        "tusz": "#eee6f5",
+        "akcent": "#c9a9f0",
+        "akcent2": "#c9a9f0",
+        "barwa1": "#3f2b66",
+        "barwa1b": "#6d4fb0",
+        "barwa2": "#9b86d0",
+        "barwa3": "#c9a9f0",
+        "barwa4": "#7d5bc4",
         "rama": "#b89b5e"
       },
       "paleta": [
         {
-          "nazwa": "Ledger black",
-          "hex": "#120d0b"
+          "nazwa": "Chancery night",
+          "hex": "#100b18"
         },
         {
-          "nazwa": "Oxblood",
-          "hex": "#6b1f2a"
+          "nazwa": "Royal purple",
+          "hex": "#3f2b66"
         },
         {
-          "nazwa": "Sepia",
-          "hex": "#7a5230"
+          "nazwa": "Seal violet",
+          "hex": "#6d4fb0"
         },
         {
-          "nazwa": "Intaglio gold",
-          "hex": "#c9a24a"
+          "nazwa": "Lavender ink",
+          "hex": "#c9a9f0"
         },
         {
-          "nazwa": "Bottle green",
-          "hex": "#2f5d4a"
+          "nazwa": "Old brass",
+          "hex": "#d9c08e"
         }
       ],
       "font_tytulu": null,
@@ -350,6 +504,22 @@
         "inicjal": "initial/fin.svg",
         "pierscien": "ring/fin.svg",
         "mapa_fokus": "map/focus/fin.svg"
+      },
+      "poziom2": {
+        "slug": "matematyka-finansowa-i-aktuarialna",
+        "tryb": "folia",
+        "obramowanie": "dashed",
+        "ornament": null,
+        "podpis": "Prawo Gompertza–Makehama: funkcja przeżycia l(x), rozkład zgonów d(x) i log₁₀ μ(x); e₀ ≈ 74,9 lat.",
+        "wzor": "μ(x) = A + B·cˣ;   A = 0,0002,  B = 3·10⁻⁵,  c = 1,105",
+        "pliki": {
+          "verso": "l2/fin/verso.svg",
+          "verso_ruch": "l2/fin/verso-anim.svg",
+          "recto": "l2/fin/recto.svg",
+          "wzor_tla": "l2/fin/pattern.svg",
+          "sigle": "l2/fin/sigils.svg",
+          "sigle_ruch": "l2/fin/sigils-anim.svg"
+        }
       }
     },
     {
@@ -367,37 +537,37 @@
         "ekonometria"
       ],
       "kolory": {
-        "tlo": "#12100c",
-        "tusz": "#ece3cf",
-        "akcent": "#d39a3a",
-        "akcent2": "#d39a3a",
-        "barwa1": "#d39a3a",
-        "barwa1b": "#d39a3a",
-        "barwa2": "#7f93ad",
-        "barwa3": "#ece3cf",
-        "barwa4": "#c0392b",
+        "tlo": "#0e120a",
+        "tusz": "#eceedb",
+        "akcent": "#cdd957",
+        "akcent2": "#e6efa0",
+        "barwa1": "#cdd957",
+        "barwa1b": "#93a03c",
+        "barwa2": "#7fb0a6",
+        "barwa3": "#eef0dc",
+        "barwa4": "#ec7b52",
         "rama": "#b89b5e"
       },
       "paleta": [
         {
-          "nazwa": "Umber",
-          "hex": "#12100c"
+          "nazwa": "Bottle black",
+          "hex": "#0e120a"
         },
         {
-          "nazwa": "Ochre",
-          "hex": "#d39a3a"
+          "nazwa": "Absinthe",
+          "hex": "#cdd957"
         },
         {
-          "nazwa": "Slate",
-          "hex": "#3c4a5c"
+          "nazwa": "Verdigris grey",
+          "hex": "#7fb0a6"
         },
         {
           "nazwa": "Ivory",
-          "hex": "#ece3cf"
+          "hex": "#eef0dc"
         },
         {
-          "nazwa": "Crimson",
-          "hex": "#c0392b"
+          "nazwa": "Copper",
+          "hex": "#ec7b52"
         }
       ],
       "font_tytulu": null,
@@ -408,6 +578,22 @@
         "inicjal": "initial/econ.svg",
         "pierscien": "ring/econ.svg",
         "mapa_fokus": "map/focus/econ.svg"
+      },
+      "poziom2": {
+        "slug": "ekonomia-i-ekonometria",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "kratka",
+        "podpis": "Model pajęczyny: podaż odpowiada na cenę z poprzedniego okresu; d/b < 1, więc ceny zbiegają do E*.",
+        "wzor": "pₜ = (a − c − d·pₜ₋₁) / b;   a = 10, b = 1, c = 1, d = 0,8",
+        "pliki": {
+          "verso": "l2/econ/verso.svg",
+          "verso_ruch": "l2/econ/verso-anim.svg",
+          "recto": "l2/econ/recto.svg",
+          "wzor_tla": "l2/econ/pattern.svg",
+          "sigle": "l2/econ/sigils.svg",
+          "sigle_ruch": "l2/econ/sigils-anim.svg"
+        }
       }
     },
     {
@@ -459,7 +645,7 @@
           "hex": "#1a1d22"
         }
       ],
-      "font_tytulu": "Chakra Petch",
+      "font_tytulu": "JM Chakra Petch",
       "pliki": {
         "ilustracja": "art/ml.webp",
         "ruch": "hover/ml.svg",
@@ -467,6 +653,22 @@
         "inicjal": "initial/ml.svg",
         "pierscien": "ring/ml.svg",
         "mapa_fokus": "map/focus/ml.svg"
+      },
+      "poziom2": {
+        "slug": "machine-learning-i-data-science",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": "mieta",
+        "podpis": "Spadek gradientowy (η = 0,18) i metoda ciężkiej kuli (η = 0,05, β = 0,8) na źle uwarunkowanej formie kwadratowej.",
+        "wzor": "f(θ) = ½(θ₁² + 10·θ₂²),   θ ← θ − η∇f(θ)",
+        "pliki": {
+          "verso": "l2/ml/verso.svg",
+          "verso_ruch": "l2/ml/verso-anim.svg",
+          "recto": "l2/ml/recto.svg",
+          "wzor_tla": "l2/ml/pattern.svg",
+          "sigle": "l2/ml/sigils.svg",
+          "sigle_ruch": "l2/ml/sigils-anim.svg"
+        }
       }
     },
     {
@@ -525,6 +727,22 @@
         "inicjal": "initial/filozofia.svg",
         "pierscien": "ring/filozofia.svg",
         "mapa_fokus": "map/focus/filozofia.svg"
+      },
+      "poziom2": {
+        "slug": "filozofia",
+        "tryb": "rejestr",
+        "obramowanie": "solid",
+        "ornament": null,
+        "podpis": "Kwadrat logiczny zdań kategorycznych: przeciwieństwo, podprzeciwieństwo, sprzeczność i podporządkowanie.",
+        "wzor": "A ⇒ I,  E ⇒ O;   A ⊻ O,  E ⊻ I",
+        "pliki": {
+          "verso": "l2/filozofia/verso.svg",
+          "verso_ruch": "l2/filozofia/verso-anim.svg",
+          "recto": "l2/filozofia/recto.svg",
+          "wzor_tla": "l2/filozofia/pattern.svg",
+          "sigle": "l2/filozofia/sigils.svg",
+          "sigle_ruch": "l2/filozofia/sigils-anim.svg"
+        }
       }
     },
     {
@@ -583,6 +801,22 @@
         "inicjal": "initial/fizyka.svg",
         "pierscien": "ring/fizyka.svg",
         "mapa_fokus": "map/focus/fizyka.svg"
+      },
+      "poziom2": {
+        "slug": "fizyka-i-nauki-przyrodnicze",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": null,
+        "podpis": "II prawo Keplera: promień wodzący zakreśla równe pola w równych odstępach czasu (e = 0,6; dwanaście odstępów).",
+        "wzor": "M = E − e·sin E,   dA/dt = const",
+        "pliki": {
+          "verso": "l2/fizyka/verso.svg",
+          "verso_ruch": "l2/fizyka/verso-anim.svg",
+          "recto": "l2/fizyka/recto.svg",
+          "wzor_tla": "l2/fizyka/pattern.svg",
+          "sigle": "l2/fizyka/sigils.svg",
+          "sigle_ruch": "l2/fizyka/sigils-anim.svg"
+        }
       }
     },
     {
@@ -641,6 +875,22 @@
         "inicjal": "initial/lingwistyka.svg",
         "pierscien": "ring/lingwistyka.svg",
         "mapa_fokus": "map/focus/lingwistyka.svg"
+      },
+      "poziom2": {
+        "slug": "lingwistyka-i-modele-jezykowe",
+        "tryb": "rejestr",
+        "obramowanie": "solid",
+        "ornament": null,
+        "podpis": "Drzewo składnikowe zdania w gramatyce bezkontekstowej.",
+        "wzor": "S → NP VP,   VP → V NP,   NP → A N | N",
+        "pliki": {
+          "verso": "l2/lingwistyka/verso.svg",
+          "verso_ruch": "l2/lingwistyka/verso-anim.svg",
+          "recto": "l2/lingwistyka/recto.svg",
+          "wzor_tla": "l2/lingwistyka/pattern.svg",
+          "sigle": "l2/lingwistyka/sigils.svg",
+          "sigle_ruch": "l2/lingwistyka/sigils-anim.svg"
+        }
       }
     },
     {
@@ -658,37 +908,37 @@
         "nauki-o-czlowieku"
       ],
       "kolory": {
-        "tlo": "#150e14",
-        "tusz": "#f3e9ec",
-        "akcent": "#e8a0b8",
-        "akcent2": "#f0d9c4",
-        "barwa1": "#7a3b5e",
-        "barwa1b": "#9b4f78",
-        "barwa2": "#6f9ce8",
-        "barwa3": "#f0d9c4",
+        "tlo": "#081315",
+        "tusz": "#e9f3f2",
+        "akcent": "#35c5cd",
+        "akcent2": "#f1e2cb",
+        "barwa1": "#0f5c66",
+        "barwa1b": "#1f8f99",
+        "barwa2": "#e88a5e",
+        "barwa3": "#f1e2cb",
         "barwa4": "#e85d5d",
         "rama": "#b89b5e"
       },
       "paleta": [
         {
-          "nazwa": "Plum black",
-          "hex": "#150e14"
+          "nazwa": "Deep water",
+          "hex": "#081315"
         },
         {
-          "nazwa": "Plum",
-          "hex": "#7a3b5e"
+          "nazwa": "Petrol",
+          "hex": "#0f5c66"
         },
         {
           "nazwa": "Paper",
-          "hex": "#f0d9c4"
+          "hex": "#f1e2cb"
         },
         {
-          "nazwa": "Stroop blue",
-          "hex": "#6f9ce8"
+          "nazwa": "Terracotta",
+          "hex": "#e88a5e"
         },
         {
-          "nazwa": "Rose",
-          "hex": "#e8a0b8"
+          "nazwa": "Turquoise",
+          "hex": "#35c5cd"
         }
       ],
       "font_tytulu": null,
@@ -699,6 +949,22 @@
         "inicjal": "initial/czlowiek.svg",
         "pierscien": "ring/czlowiek.svg",
         "mapa_fokus": "map/focus/czlowiek.svg"
+      },
+      "poziom2": {
+        "slug": "nauki-o-czlowieku",
+        "tryb": "folia",
+        "obramowanie": "solid",
+        "ornament": null,
+        "podpis": "Model krzywej zapominania i powtórek rozłożonych w czasie: powtórka przy R = 0,6, po każdej S rośnie 2,5 raza.",
+        "wzor": "R(t) = exp(−(t − tₖ)/Sₖ),   Sₖ₊₁ = 2,5·Sₖ",
+        "pliki": {
+          "verso": "l2/czlowiek/verso.svg",
+          "verso_ruch": "l2/czlowiek/verso-anim.svg",
+          "recto": "l2/czlowiek/recto.svg",
+          "wzor_tla": "l2/czlowiek/pattern.svg",
+          "sigle": "l2/czlowiek/sigils.svg",
+          "sigle_ruch": "l2/czlowiek/sigils-anim.svg"
+        }
       }
     }
   ],
@@ -745,12 +1011,19 @@
       "_opis": "Kamień węgielny ⊢ na mapie: jedenasty przycisk w bloku mapy.",
       "id": "lean",
       "nazwa": "Informatyka i logika / Lean 4 proof assistant",
-      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean4-proof-assistant/",
-      "link_w_mapie": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean4-proof-assistant/#mapa",
+      "adres_docelowy": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean-4-proof-assistant/",
+      "link_w_mapie": "https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean-4-proof-assistant/#mapa",
       "match": [
-        "lean4"
+        "lean4",
+        "lean-4"
       ],
       "fokus": "map/focus/lean.svg"
     }
+  },
+  "_opis_poziom2": "Poziom II (strony dyscyplin, system Capitulum): slug = ostatni człon adresu strony; CSS rozpoznaje stronę po linku kanonicznym kończącym się na /<slug>/. tryb: folia (osobne kafle z odstępami) | nurt (jak folia, co drugi kafel przesunięty) | rejestr (wiersze indeksu). obramowanie: styl ramki kafla. ornament: dodatkowy ozdobnik kafla (epsilon, obrys, tasma, kratka, mieta) albo null. podpis i wzor: podpis frontispisu (Fig.) i jego formuła. pliki.sigle: pasek wariantów sigla (100×100 każdy), wybierany przez CSS według pozycji przycisku.",
+  "rubryki": {
+    "_opis": "Etykiety kursów: fragment na końcu linku przycisku (np. …/ekonometria-bayesowska/#kurs-sgh) dopisuje nazwę uczelni w stopce kafla. Fragment niczego innego nie robi. Inne tematy (bez fragmentu) mają w stopce § dyscypliny.",
+    "#kurs-uw": "Kurs · Uniwersytet Warszawski",
+    "#kurs-sgh": "Kurs · Warsaw School of Economics"
   }
 }

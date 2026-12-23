@@ -1,0 +1,642 @@
+<!-- wp:kubio/section {"kubio":{"styleRef":"-ZTEZGM9wI","hash":"5PyOTwG_y","style":{"descendants":{"outer":{"background":{"color":"#0d1117"},"padding":{"top":{"value":25,"unit":"px"},"bottom":{"value":25,"unit":"px"}}}}}},"attrs":{"name":"Blank"},"anchor":"blank"} -->
+<!-- wp:kubio/row {"kubio":{"styleRef":"rw34WEvqB","props":{"layout":{"itemsPerRow":1,"custom":[{"type":"custom","custom":{"value":100,"unit":"%"}}],"equalHeight":true,"equalWidth":false}},"hash":"bVKRlajmMW"}} -->
+<!-- wp:kubio/column {"kubio":{"styleRef":"yqLOsDhRy3","_style":{"descendants":{"container":{"columnWidth":{"type":"custom","custom":{"value":100,"unit":"%"}}}}},"hash":"WdXxV6Q8as"}} -->
+<!-- wp:html -->
+<style data-wp-block-html="css">
+/* Kontakt — kod przeznaczony do pola „Dodatkowy CSS” w WordPressie. */
+
+.jm-contact {
+  --jm-bg: #0d1117;
+  --jm-surface: #161b22;
+  --jm-surface-2: #21262d;
+  --jm-border: #30363d;
+  --jm-text: #e6edf3;
+  --jm-text-muted: rgba(230, 237, 243, 0.72);
+  --jm-muted: #8b949e;
+  --jm-accent: #38ff9c;
+  --jm-secondary: #a3b0fb;
+  --jm-radius: 14px;
+  --jm-radius-lg: 22px;
+  --jm-radius-xl: 30px;
+  --jm-display: "Lora", Georgia, "Times New Roman", serif;
+  --jm-body: "Monda", Helvetica, Arial, sans-serif;
+  --jm-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+  max-width: 1120px;
+  margin: 64px auto;
+  color: var(--jm-text);
+  font-family: var(--jm-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.jm-contact *,
+.jm-contact *::before,
+.jm-contact *::after {
+  box-sizing: border-box;
+}
+
+.jm-contact__window {
+  overflow: hidden;
+  border: 1px solid rgba(163, 176, 251, 0.22);
+  border-radius: var(--jm-radius-xl);
+  background:
+    radial-gradient(circle at 14% 0%, rgba(56, 255, 156, 0.15), transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(163, 176, 251, 0.08), transparent 38%),
+    var(--jm-bg);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.46),
+    0 0 54px rgba(56, 255, 156, 0.06);
+}
+
+.jm-contact__topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 0.8rem 1.15rem;
+  border-bottom: 1px solid var(--jm-border);
+  background: rgba(22, 27, 34, 0.86);
+  color: var(--jm-muted);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+}
+
+.jm-contact__controls {
+  display: flex;
+  gap: 0.48rem;
+}
+
+.jm-contact__controls span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--jm-muted);
+}
+
+.jm-contact__controls span:first-child { background: #ff7b72; }
+.jm-contact__controls span:nth-child(2) { background: #ffd166; }
+.jm-contact__controls span:last-child { background: var(--jm-accent); }
+
+.jm-contact__path { color: var(--jm-text-muted); }
+
+.jm-contact__status {
+  justify-self: end;
+  color: var(--jm-accent);
+}
+
+.jm-contact__body { padding: 44px; }
+
+.jm-contact__intro {
+  max-width: 820px;
+  margin-bottom: 2.5rem;
+}
+
+.jm-contact__kicker {
+  margin: 0 0 0.75rem;
+  color: var(--jm-accent);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.jm-contact .jm-contact__intro h1 {
+  max-width: 20ch;
+  margin: 0 0 1rem;
+  color: var(--jm-text);
+  font-family: var(--jm-display);
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.jm-contact .jm-contact__intro > p:last-child {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.jm-contact__section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  color: var(--jm-muted);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+}
+
+.jm-contact__section-heading--spaced { margin-top: 2rem; }
+
+.jm-contact__command {
+  color: var(--jm-accent);
+  font-size: 0.86rem;
+}
+
+.jm-contact__grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.jm-contact__grid--primary,
+.jm-contact__grid--secondary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jm-contact-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.35rem;
+  border: 1px solid rgba(163, 176, 251, 0.2);
+  border-radius: var(--jm-radius-lg);
+  background: rgba(22, 27, 34, 0.88);
+  color: var(--jm-text);
+  text-decoration: none;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.jm-contact-card--email,
+.jm-contact-card--link { min-height: 250px; }
+
+.jm-contact-card--email {
+  border-color: rgba(56, 255, 156, 0.26);
+  background:
+    linear-gradient(180deg, rgba(56, 255, 156, 0.06), transparent 62%),
+    var(--jm-surface);
+}
+
+.jm-contact-card--link:hover,
+.jm-contact-card--compact:hover {
+  transform: translateY(-4px);
+  border-color: var(--jm-secondary);
+  color: var(--jm-text);
+  text-decoration: none;
+}
+
+.jm-contact-card--email:hover {
+  transform: translateY(-4px);
+  border-color: var(--jm-accent);
+}
+
+.jm-contact-card:focus-visible,
+.jm-contact__button:focus-visible {
+  outline: 2px solid var(--jm-accent);
+  outline-offset: 4px;
+}
+
+.jm-contact-card__eyebrow {
+  margin-bottom: 1rem;
+  color: var(--jm-accent);
+  font-family: var(--jm-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jm-contact .jm-contact-card h2 {
+  margin: 0 0 0.65rem;
+  color: var(--jm-text);
+  font-family: var(--jm-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.jm-contact .jm-contact-card p {
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.jm-contact-card__address {
+  display: block;
+  margin-top: 0.85rem;
+  color: var(--jm-secondary);
+  font-family: var(--jm-mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.jm-contact-card__action {
+  margin-top: auto;
+  padding-top: 1.35rem;
+  color: var(--jm-secondary);
+  font-family: var(--jm-mono);
+  font-size: 0.82rem;
+}
+
+.jm-contact-card--compact { min-height: 190px; }
+
+.jm-contact-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.jm-contact .jm-contact__button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.58rem 0.9rem;
+  border: 1px solid var(--jm-border);
+  border-radius: 10px;
+  background: var(--jm-surface-2);
+  color: var(--jm-text);
+  font-family: var(--jm-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.jm-contact .jm-contact__button:hover {
+  border-color: var(--jm-secondary);
+  color: var(--jm-text);
+  text-decoration: none;
+}
+
+.jm-contact .jm-contact__button--primary {
+  border-color: var(--jm-accent);
+  background: var(--jm-accent);
+  color: var(--jm-bg);
+}
+
+.jm-contact .jm-contact__button--primary:hover {
+  border-color: var(--jm-accent);
+  color: var(--jm-bg);
+}
+
+.jm-contact__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.jm-contact__topics span {
+  display: inline-flex;
+  padding: 0.36rem 0.66rem;
+  border: 1px solid rgba(163, 176, 251, 0.24);
+  border-radius: 999px;
+  background: rgba(163, 176, 251, 0.06);
+  color: var(--jm-text-muted);
+  font-family: var(--jm-mono);
+  font-size: 0.74rem;
+}
+
+.jm-contact__note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-top: 2rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--jm-accent);
+  border-radius: 0 var(--jm-radius) var(--jm-radius) 0;
+  background: rgba(56, 255, 156, 0.06);
+}
+
+.jm-contact__note-label {
+  color: var(--jm-accent);
+  font-family: var(--jm-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.jm-contact .jm-contact__note p {
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.jm-contact__toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 9999;
+  max-width: calc(100% - 32px);
+  padding: 0.72rem 1rem;
+  border: 1px solid rgba(56, 255, 156, 0.35);
+  border-radius: 999px;
+  background: rgba(22, 27, 34, 0.98);
+  color: var(--jm-text);
+  font-family: var(--jm-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.jm-contact__toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 720px) {
+  .jm-contact {
+    width: calc(100% - 24px);
+    margin: 40px auto;
+  }
+
+  .jm-contact__topbar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .jm-contact__path { justify-self: end; }
+  .jm-contact__status { display: none; }
+  .jm-contact__body { padding: 24px; }
+
+  .jm-contact__grid--primary,
+  .jm-contact__grid--secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .jm-contact-card--email,
+  .jm-contact-card--link,
+  .jm-contact-card--compact {
+    min-height: auto;
+  }
+
+  .jm-contact__section-heading,
+  .jm-contact__note {
+    grid-template-columns: 1fr;
+  }
+
+  .jm-contact__section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jm-contact-card,
+  .jm-contact__toast {
+    transition: none;
+  }
+
+  .jm-contact-card--email:hover,
+  .jm-contact-card--link:hover,
+  .jm-contact-card--compact:hover {
+    transform: none;
+  }
+}
+
+/* Ujednolicenie typografii obu przycisków */
+.jm-contact a.jm-contact__button,
+.jm-contact button.jm-contact__button {
+  font-family: "Monda", Helvetica, Arial, sans-serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  line-height: 1.25 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+/* Czytelny tekst przycisku głównego */
+.jm-contact a.jm-contact__button--primary,
+.jm-contact a.jm-contact__button--primary:link,
+.jm-contact a.jm-contact__button--primary:visited,
+.jm-contact a.jm-contact__button--primary:hover,
+.jm-contact a.jm-contact__button--primary:focus-visible,
+.jm-contact a.jm-contact__button--primary:active {
+  color: #111 !important;
+}
+</style>
+
+<script data-wp-block-html="js">
+(function () {
+  "use strict";
+
+  function fallbackCopy(text) {
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+
+    var copied = false;
+
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+
+    document.body.removeChild(field);
+    return copied;
+  }
+
+  function initPrimaryButtonAnimation() {
+    var button = document.querySelector(
+      ".jm-contact__button--primary"
+    );
+
+    if (!button || button.dataset.animationReady === "true") return;
+
+    button.dataset.animationReady = "true";
+
+    button.addEventListener("mouseenter", function () {
+      button.animate(
+        [
+          { transform: "translateY(0)" },
+          { transform: "translateY(-5px)" },
+          { transform: "translateY(0)" }
+        ],
+        {
+          duration: 320,
+          easing: "ease-out"
+        }
+      );
+    });
+  }
+
+  function initContactCopy() {
+    var contact = document.querySelector(".jm-contact");
+
+    if (!contact || contact.dataset.copyReady === "true") return;
+
+    var button = contact.querySelector(".jm-copy-email");
+    var status = contact.querySelector("#jm-copy-status");
+    var hideTimer;
+
+    if (!button || !status) return;
+
+    contact.dataset.copyReady = "true";
+
+    function showStatus(message) {
+      window.clearTimeout(hideTimer);
+      status.textContent = message;
+      status.classList.add("is-visible");
+
+      hideTimer = window.setTimeout(function () {
+        status.classList.remove("is-visible");
+      }, 2200);
+    }
+
+    button.addEventListener("click", function () {
+      var email = button.getAttribute("data-email");
+
+      var clipboardWrite =
+        navigator.clipboard && window.isSecureContext
+          ? navigator.clipboard.writeText(email)
+          : Promise.reject(
+              new Error("Clipboard API unavailable")
+            );
+
+      clipboardWrite
+        .then(function () {
+          showStatus("E-mail address copied");
+        })
+        .catch(function () {
+          if (fallbackCopy(email)) {
+            showStatus("Skopiowano adres e-mail");
+          } else {
+            window.prompt("Skopiuj adres e-mail:", email);
+          }
+        });
+    });
+  }
+
+  function initContact() {
+    initContactCopy();
+    initPrimaryButtonAnimation();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initContact);
+  } else {
+    initContact();
+  }
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Monda:wght@400;700&amp;display=swap" rel="stylesheet">
+
+<section class="jm-contact" aria-labelledby="jm-contact-title" lang="en">
+  <div class="jm-contact__window">
+    <div class="jm-contact__topbar" aria-hidden="true">
+      <div class="jm-contact__controls">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="jm-contact__path">~/portfolio/contact</span>
+      <span class="jm-contact__status">online</span>
+    </div>
+
+    <div class="jm-contact__body">
+      <header class="jm-contact__intro">
+        <p class="jm-contact__kicker"></p>
+        <h1 id="jm-contact-title">Let’s discuss your&nbsp;idea.</h1>
+        <p>
+          I welcome conversations about actuarial modelling, econometrics,
+          quantitative risk and research. Get in touch if you see an
+          opportunity to collaborate or would like to exchange ideas.
+        </p>
+      </header>
+
+      <div class="jm-contact__section-heading">
+        <span class="jm-contact__command">contact --direct</span>
+        <span>the quickest way to connect</span>
+      </div>
+
+      <div class="jm-contact__grid jm-contact__grid--primary">
+        <article class="jm-contact-card jm-contact-card--email">
+          <span class="jm-contact-card__eyebrow">preferred channel</span>
+          <h2>Email</h2>
+          <p>
+            Best for specific questions, collaboration proposals
+            and messages that need a little more context.
+          </p>
+          <span class="jm-contact-card__address">jakob.mikolajczak@gmail.com</span>
+          <div class="jm-contact-card__actions">
+            <a class="jm-contact__button jm-contact__button--primary" href="mailto:jakob.mikolajczak@gmail.com">
+              Send a message
+            </a>
+            <button class="jm-contact__button jm-copy-email" type="button" data-email="jakob.mikolajczak@gmail.com" aria-describedby="jm-copy-status">
+              Copy email address
+            </button>
+          </div>
+        </article>
+
+        <a class="jm-contact-card jm-contact-card--link" href="https://www.linkedin.com/in/jakub-miko%C5%82ajczak-913b5a1a1/" target="_blank" rel="noopener noreferrer" aria-label="Open Jakub Mikołajczak’s LinkedIn profile in a new tab">
+          <span class="jm-contact-card__eyebrow">professional profile</span>
+          <h2>LinkedIn</h2>
+          <p>
+            Connect for professional opportunities, recruitment and networking.
+            Explore my experience and recent activity.
+          </p>
+          <span class="jm-contact-card__action">View profile <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+
+      <div class="jm-contact__section-heading jm-contact__section-heading--spaced">
+        <span class="jm-contact__command">inspect --before-contact</span>
+        <span>projects and documents</span>
+      </div>
+
+      <div class="jm-contact__grid jm-contact__grid--secondary">
+        <a class="jm-contact-card jm-contact-card--compact" href="https://github.com/jmDarcy" target="_blank" rel="noopener noreferrer" aria-label="Open jmDarcy’s GitHub profile in a new tab">
+          <span class="jm-contact-card__eyebrow">code and projects</span>
+          <h2>GitHub</h2>
+          <p>Repositories covering insurance, risk, econometrics and data analysis.</p>
+          <span class="jm-contact-card__action">Explore repositories <span aria-hidden="true">↗</span></span>
+        </a>
+
+        <a class="jm-contact-card jm-contact-card--compact" href="/CV/">
+          <span class="jm-contact-card__eyebrow">background and experience</span>
+          <h2>CV</h2>
+          <p>Professional and academic versions tailored to different opportunities.</p>
+          <span class="jm-contact-card__action">Choose a document <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+
+      <div class="jm-contact__topics" aria-label="Main areas of interest">
+        <span>actuarial modelling</span>
+        <span>econometrics</span>
+        <span>quantitative risk</span>
+        <span>insurance analytics</span>
+        <span>applied machine learning</span>
+        <span>research collaboration</span>
+      </div>
+
+      <aside class="jm-contact__note" aria-label="What to include in your message">
+        <span class="jm-contact__note-label">A helpful starting point</span>
+        <p>
+          Include your topic, a brief overview and the next step you have in mind.
+          If relevant, add a link to your project or research and mention any
+          timeline. This helps me give you a focused, useful reply.
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <div id="jm-copy-status" class="jm-contact__toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</section>
+<!-- /wp:html -->
+<!-- /wp:kubio/column -->
+<!-- /wp:kubio/row -->
+<!-- /wp:kubio/section -->

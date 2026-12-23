@@ -1,0 +1,203 @@
+/* =====================================================================
+   RESEARCH — strona formalna
+   Układ jak na stronach naukowych: wąski margines z nazwą działu i jedna
+   kolumna tekstu. Wspólne ze stroną: Cinzel i mosiężne linie. Bez rycin
+   (decyzja właściciela), kart, poświat i ruchomego tła.
+
+   Bloki w Kubio (właściciel zmienia tylko treść):
+     sekcja = Nagłówek (nazwa działu) + akapity i/lub wiersz z kolumną;
+     projekt = Tekst (tytuł) · Tekst (status) · Tekst (opis) ·
+               [Tekst z linkami], potem Linia;
+     dziedziny = pary: Tekst (nazwa) · Tekst (opis), bez Linii.
+   ===================================================================== */
+/* krój do czytania; przeglądarka pobiera go tylko na tej stronie */
+@font-face { font-family: "STIX Two Text Variable"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("https://fastly.jsdelivr.net/npm/@fontsource-variable/stix-two-text@5.3.1/files/stix-two-text-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "STIX Two Text Variable"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("https://fastly.jsdelivr.net/npm/@fontsource-variable/stix-two-text@5.3.1/files/stix-two-text-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "STIX Two Text Variable"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("https://fastly.jsdelivr.net/npm/@fontsource-variable/stix-two-text@5.3.1/files/stix-two-text-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "STIX Two Text Variable"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("https://fastly.jsdelivr.net/npm/@fontsource-variable/stix-two-text@5.3.1/files/stix-two-text-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+{{RS}} {
+  --rs-tlo: #0e0f11;
+  --rs-ink: #ece6da;
+  --rs-tekst: #d3cdc1;
+  --rs-cichy: #a59d90;
+  --rs-mos: #c9ab6a;
+  --rs-linia: #b89b5e59;
+  --rs-serif: "STIX Two Text Variable", "STIX Two Text", Georgia, serif;
+  --rs-tytul: "Cinzel", Georgia, serif;
+  --rs-duzy: "Cormorant Garamond", Georgia, serif;
+  --rs-szer: min(1120px, 100vw - 48px);
+  --rs-margines: 200px;
+  --rs-odstep: 48px;
+  background: var(--rs-tlo) !important;
+}
+/* tło stoi: strona do czytania, a nie do oglądania ruchu */
+{{RS}}::before, {{RS}}::after, {{RS}} {{BODY}}::before, {{RS}} {{BODY}}::after { content: none !important; }
+{{RS}} {{BODY}} { background: var(--rs-tlo) !important; }
+
+/* ---------- nagłówek strony ---------- */
+{{RS}} {{BODY}} .wp-block-kubio-hero__outer {
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+{{RS}} {{BODY}} .wp-block-kubio-hero__inner { padding: 0 !important; width: var(--rs-szer) !important; max-width: none !important; margin: 0 auto !important; }
+{{RS}} {{BODY}} .wp-block-kubio-hero__inner :is(.wp-block-kubio-column__inner, .wp-block-kubio-row__container, .wp-block-kubio-row__inner, .wp-block-kubio-column__container) { flex: 1 1 100% !important; width: 100% !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+{{RS}} {{BODY}} .wp-block-kubio-hero__inner .wp-block-kubio-column__align { width: 100%; max-width: none !important; }
+{{RS}} {{BODY}} h1.wp-block-kubio-page-title__container {
+  display: grid !important;
+  grid-template-columns: var(--rs-margines) 1fr;
+  column-gap: var(--rs-odstep);
+  width: 100% !important;
+  max-width: none !important;
+  align-items: baseline;
+  margin: 0 !important;
+  padding: 84px 0 26px !important;
+  border-bottom: 3px double var(--rs-linia);
+  font: 500 clamp(40px, 4.4vw, 60px)/1.1 var(--rs-tytul) !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+  text-align: left !important;
+  text-shadow: none !important;
+  color: var(--rs-ink) !important;
+}
+{{RS}} {{BODY}} h1.wp-block-kubio-page-title__container::before {
+  content: "Jakub Miko\0142 ajczak" !important;
+  content: "Jakub Miko\0142 ajczak" / "" !important;
+  position: static !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  font: 600 15px/1.4 var(--rs-tytul);
+  letter-spacing: .04em;
+  color: var(--rs-mos);
+}
+{{RS}} {{BODY}} h1.wp-block-kubio-page-title__container::after { content: none !important; }
+
+/* ---------- siatka: margines | treść ---------- */
+{{RS}} {{BODY}} .wp-block-post-content { padding: 0 0 72px !important; }
+{{RS}} {{BODY}} .wp-block-post-content :is(.wp-block-kubio-section__outer, .wp-block-kubio-section__inner, .wp-block-kubio-row__container, .wp-block-kubio-row__inner, .wp-block-kubio-column__container, .wp-block-kubio-column__inner) {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+{{RS}} {{BODY}} .wp-block-post-content > .wp-block-kubio-section__outer { display: block !important; width: var(--rs-szer) !important; margin: 0 auto !important; }
+/* sekcja z samą linią jest zbędna: działy rozdziela styl nagłówków */
+{{RS}} {{BODY}} .wp-block-post-content > .wp-block-kubio-section__outer:not(:has(h2, p, img, a)) { display: none !important; }
+
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align:has(> h2) {
+  display: grid !important;
+  grid-template-columns: var(--rs-margines) minmax(0, 1fr);
+  column-gap: var(--rs-odstep);
+  width: 100% !important;
+  max-width: none !important;
+}
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align:has(> h2) > * { grid-column: 2; }
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align > h2 { grid-column: 1 !important; align-self: start; margin: 0 !important; padding: 58px 0 24px !important; text-transform: none !important; color: var(--rs-mos) !important; text-shadow: none !important; }
+{{RSL}} .wp-block-post-content .wp-block-kubio-column__align > h2 { font: 600 17px/1.4 var(--rs-tytul); letter-spacing: .02em; text-align: left; }
+/* nazwa działu towarzyszy długiemu tekstowi; dwie nazwy w jednej kolumnie
+   nachodziłyby na siebie, więc tylko tam, gdzie jest jedna */
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align > h2:only-of-type { position: sticky !important; top: 0; }
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align > h2:is(::before, ::after) { content: none !important; }
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align > h2 + * { padding-top: 54px !important; }
+{{RS}} {{BODY}} .wp-block-post-content > .wp-block-kubio-section__outer:not(:first-child) .wp-block-kubio-column__align > h2 + p { max-width: none; }
+/* linia nad każdym działem poza pierwszym, tylko nad treścią (na telefonie: nad nazwą) */
+@media (min-width: 701px) {
+  {{RS}} {{BODY}} .wp-block-post-content :is(.wp-block-kubio-section__outer:not(:first-child) h2, h2:not(:first-child)) + * { background: linear-gradient(var(--rs-linia), var(--rs-linia)) 0 0 / 100% 1px no-repeat !important; }
+}
+
+/* ---------- tekst ----------
+   Krój, rozmiar, grubość i interlinia to tylko wartości domyślne
+   ({{RSL}}, bez !important): ustawienie z panelu Kubio ma pierwszeństwo. */
+{{RS}} {{BODY}} .wp-block-post-content p { max-width: 620px; margin: 0 !important; text-wrap: pretty; text-shadow: none !important; }
+{{RS}} {{BODY}} .wp-block-post-content p { color: var(--rs-tekst) !important; }
+{{RSL}} .wp-block-post-content p { font: 400 17.5px/1.62 var(--rs-serif); letter-spacing: 0; text-align: left; }
+{{RS}} {{BODY}} .wp-block-post-content p:is(::before, ::after) { content: none !important; }
+{{RS}} {{BODY}} .wp-block-post-content p :is(strong, b) { font-weight: 600; color: inherit; }
+/* wstęp: pierwszy akapit strony */
+{{RS}} {{BODY}} .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child + p { max-width: 800px; padding-bottom: 22px !important; }
+{{RS}} {{BODY}} .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child + p { color: var(--rs-ink) !important; }
+{{RSL}} .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child + p { font: 500 clamp(24px, 2.2vw, 29px)/1.36 var(--rs-duzy); }
+{{RS}} {{BODY}} .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child ~ p:last-of-type { padding-bottom: 58px !important; }
+
+{{RS}} {{BODY}} .wp-block-post-content p a {
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  color: var(--rs-ink) !important;
+  text-decoration: underline 1px var(--rs-mos) !important;
+  text-underline-offset: .22em;
+  transition: color .15s, text-decoration-thickness .15s;
+}
+{{RS}} {{BODY}} .wp-block-post-content p a:is(:hover, :focus-visible) { color: var(--rs-mos) !important; text-decoration-thickness: 2px !important; }
+{{RS}} {{BODY}} .wp-block-post-content p a:focus-visible { outline: 2px solid var(--rs-mos); outline-offset: 3px; }
+
+/* ---------- projekty: kolumna, w której jest Linia ---------- */
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align:not(:has(> h2)):has(> .wp-block-kubio-divider__outer) {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+{{RS}} {{BODY}} .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) { max-width: 800px; text-wrap: balance; }
+{{RS}} {{BODY}} .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) { color: var(--rs-ink) !important; }
+{{RSL}} .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) { font: 600 clamp(26px, 2.4vw, 32px)/1.2 var(--rs-duzy); }
+{{RS}} {{BODY}} .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) :is(strong, b) { font-weight: inherit; }
+{{RS}} {{BODY}} .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) + p { margin: 8px 0 24px !important; }
+{{RS}} {{BODY}} .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) + p { color: var(--rs-mos) !important; }
+{{RSL}} .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) + p { font: italic 400 17px/1.5 var(--rs-serif); }
+{{RS}} {{BODY}} .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > p + p :is(strong, b, em, span) { font-weight: inherit; }
+{{RS}} {{BODY}} .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > :is(p:first-child, .wp-block-kubio-divider__outer + p) + p :is(strong, em, span) { font: inherit !important; color: inherit !important; }
+/* akapity wewnątrz jednego bloku (podwójny Enter) */
+{{RS}} {{BODY}} .wp-block-kubio-column__align:has(> .wp-block-kubio-divider__outer) > p + p + p + p { margin-top: 16px !important; }
+/* Linia między projektami; ostatnia znika */
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-divider__outer {
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: 50px 0 44px !important;
+  padding: 0 !important;
+  background: var(--rs-linia) !important;
+}
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-divider__outer > * { display: none !important; }
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-divider__outer:last-child { height: 0 !important; margin: 58px 0 0 !important; }
+
+/* ---------- dziedziny: lista „nazwa | opis” ---------- */
+{{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align:not(:has(> h2)):not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) {
+  display: grid !important;
+  grid-template-columns: 236px minmax(0, 1fr);
+  column-gap: 36px;
+  width: 100% !important;
+  max-width: none !important;
+  padding-bottom: 26px !important;
+}
+{{RS}} {{BODY}} .wp-block-kubio-column__align:not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) > p:nth-child(odd) { align-self: start; text-wrap: balance; }
+{{RS}} {{BODY}} .wp-block-kubio-column__align:not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) > p:nth-child(odd) { color: var(--rs-ink) !important; }
+{{RSL}} .wp-block-kubio-column__align:not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) > p:nth-child(odd) { font: 600 23px/1.25 var(--rs-duzy); }
+{{RS}} {{BODY}} .wp-block-kubio-column__align:not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) > p:nth-child(even) {
+  max-width: 600px;
+  padding: 1px 0 32px !important;
+}
+
+/* ---------- stopka ---------- */
+{{RS}} {{BODY}} .wp-block-kubio-footer__container :is(p, a) { font: 400 14px/1.5 var(--rs-serif) !important; }
+
+/* ---------- tablet i telefon ---------- */
+@media (max-width: 1000px) {
+  {{RS}} { --rs-margines: 150px; --rs-odstep: 32px; }
+  {{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align:not(:has(> h2)):not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) { display: block !important; }
+  {{RS}} {{BODY}} .wp-block-kubio-column__align:not(:has(> .wp-block-kubio-divider__outer)):has(> p.wp-block-kubio-text__text:nth-child(4)) > p:nth-child(even) { padding-top: 7px !important; }
+}
+@media (max-width: 700px) {
+  {{RS}} { --rs-szer: calc(100vw - 40px); }
+  {{RS}} {{BODY}} h1.wp-block-kubio-page-title__container { display: block !important; padding: 44px 0 20px !important; }
+  {{RS}} {{BODY}} h1.wp-block-kubio-page-title__container::before { margin-bottom: 8px; }
+  {{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align:has(> h2) { display: block !important; }
+  {{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align > h2:nth-of-type(n) { position: static !important; padding: 40px 0 16px !important; }
+  {{RSL}} .wp-block-post-content .wp-block-kubio-column__align > h2:nth-of-type(n) { font-size: 18px; }
+  {{RS}} {{BODY}} .wp-block-post-content :is(.wp-block-kubio-section__outer:not(:first-child) h2:nth-of-type(n), h2:not(:first-child):nth-of-type(n)) { padding-top: 34px !important; border-top: 1px solid var(--rs-linia) !important; }
+  {{RS}} {{BODY}} .wp-block-post-content .wp-block-kubio-column__align > h2 + * { padding-top: 0 !important; }
+  {{RS}} {{BODY}} .wp-block-post-content > .wp-block-kubio-section__outer:not(:first-child) { margin-top: 40px !important; }
+  {{RS}} {{BODY}} .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child ~ p:last-of-type { padding-bottom: 44px !important; }
+}

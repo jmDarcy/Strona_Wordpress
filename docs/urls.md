@@ -1,5 +1,14 @@
 # Links and pages — what to fix and what to create
 
+> **v5.1 (22 Dec 2026):** Procesy i analiza stochastyczna (§ II.3).
+>
+> 1. New page with the address `/notatki/procesy-i-analiza-stochastyczna/`.
+> 2. Plates block, right after Równania różniczkowe: link
+>    `https://jakubmikolajczak.pl/notatki/procesy-i-analiza-stochastyczna/`.
+> 3. Map block (any position): the same link ending in `#mapa`.
+>
+> The CSS recognises it by `analiza-stochastyczna` in the link.
+
 > **v3 (Dec 2026):** two more disciplines on the pillars. Add these buttons
 > (plates block: without `#mapa`; map block: with `#mapa`):
 >
@@ -88,6 +97,43 @@ subcategory: after creating `/notatki/analiza/`, you can set its parent to
 *Analiza* (address becomes `/notatki/analiza/analiza-rzeczywista-i-zespolona/`)
 and add a button to it on the Analiza page.
 
+## Building a discipline page (Level II · Capitulum, v4)
+
+Each discipline page needs only these blocks, in this order. The CSS does the
+rest (running head, chapter opening, cards, closing line).
+
+1. **Section 1 (optional): the quotation.** One column, one Text block with two
+   paragraphs: the quotation (italic or not, as you like) and the author/source.
+   Leave the section out and the page is still complete.
+2. **Section 2: the subjects.** One column, one Buttons block. One button per
+   subject: label = the subject's name, link =
+   `https://jakubmikolajczak.pl/notatki/<discipline>/<subject>/`.
+   Order, number and names are free; nothing is numbered.
+3. **Section 3 (optional): “Spis ksiąg”.** Its own section with one Buttons
+   block and one button, label `Spis ksiąg`, link
+   `https://jakubmikolajczak.pl/notatki/`. CSS moves it into the strip at the
+   top of the page, on the right.
+
+### Course labels
+
+For notes from a university course, add one of these to the **end of the
+subject's link**; it prints the university in the card's foot and does nothing
+else (there is no such anchor on the page). Other subjects need nothing.
+
+| Fragment | Label on the card |
+|---|---|
+| `#kurs-uw` | Kurs · Uniwersytet Warszawski |
+| `#kurs-sgh` | Kurs · Warsaw School of Economics |
+
+Example: `https://jakubmikolajczak.pl/notatki/ekonomia-i-ekonometria/ekonometria-bayesowska/#kurs-sgh`.
+Another university = one line in `config/disciplines.json → rubryki` and a rebuild.
+
+### Subject pages (Level III, later)
+
+Create each with *Parent = its discipline page*, so its address becomes
+`/notatki/<discipline>/<subject>/`. Until it exists the card's link leads to a
+“not found” page; the card itself looks the same either way.
+
 ## Rules for future links
 
 * lower case, hyphens, no spaces, no Polish letters, trailing slash;
@@ -114,13 +160,13 @@ just opens at the top).
 | Machine Learning i Data Science | `https://jakubmikolajczak.pl/notatki/machine-learning-i-data-science/#mapa` |
 | Filozofia | `https://jakubmikolajczak.pl/notatki/filozofia/#mapa` |
 | Lingwistyka i modele językowe | `https://jakubmikolajczak.pl/notatki/lingwistyka-i-modele-jezykowe/#mapa` |
-| Informatyka i logika / Lean 4 proof assistant | `https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean4-proof-assistant/#mapa` |
+| Informatyka i logika / Lean 4 proof assistant | `https://jakubmikolajczak.pl/notatki/informatyka-i-logika/lean-4-proof-assistant/#mapa` |
 
 The 11th button is the **cornerstone ⊢ (formalizacja)** at the foot of the
-map. Its page does not exist yet: create it later as a Level III page
+map. Its page is a Level III page
 *Lean 4 proof assistant* with parent *Informatyka i logika*, so its address
-becomes `/notatki/informatyka-i-logika/lean4-proof-assistant/`. The CSS
-recognises it by `lean4` in the link.
+becomes `/notatki/informatyka-i-logika/lean-4-proof-assistant/`. The CSS
+recognises it by `lean4` or `lean-4` in the link.
 
 Order inside the block does not matter: each node finds its place on the map
 by its link.

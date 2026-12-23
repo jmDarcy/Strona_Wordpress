@@ -11,7 +11,7 @@ consistent is here.
 
 The notes are a **bound illuminated codex**. The index page `/notatki/` is its
 table of contents: an **interactive map** drawn as an architectural elevation
-(a building whose storeys are “books”), followed by **twelve illuminated plates**,
+(a building whose storeys are “books”), followed by **thirteen illuminated plates**,
 one per discipline, grouped under **book headings** (*Liber I … Liber V*), and
 closed by a **colophon** (the author's note). Every discipline has its own
 mathematically authentic illustration and its own hover animation; nothing is
@@ -38,15 +38,15 @@ Latin book titles, Polish content, real mathematics drawn precisely.
 ## 3. Information architecture
 
 ```
-Level I    /notatki/                              index: map + 12 plates + colophon   (built)
-Level II   /notatki/<discipline>/                 one discipline: subcategory cards     (planned)
+Level I    /notatki/                              index: map + 13 plates + colophon   (built)
+Level II   /notatki/<discipline>/                 one discipline: Capitulum chapter       (built)
 Level III  /notatki/<discipline>/<subcategory>/   the notes themselves                   (later)
 ```
 
 Each level is styled by **canonical URL** (WordPress prints
 `<link rel="canonical">` on every page), never by page ID.
 
-### The books and the twelve disciplines
+### The books and the thirteen disciplines
 
 | Book | § | id | Discipline (Polish) | Epithet | Initial | Ground / accent |
 |---|---|---|---|---|---|---|
@@ -55,27 +55,30 @@ Each level is styled by **canonical URL** (WordPress prints
 | | I.3 | `informatyka` | Informatyka i logika | Liber calculi | I | `#101113` / `#e0624a` |
 | **Liber II · Mutatio et casus** | II.1 | `prob` | Probabilistyka i statystyka | Liber fortunae | P | `#0d0e1a` / `#cfd4dc` |
 | | II.2 | `dyn` | Równania różniczkowe i układy dynamiczne (map: *Układy dynamiczne*) | Liber fluxionum | R | `#0a1218` / `#e3d7b8` |
-| **Liber III · Usus** | III.1 | `fin` | Matematyka finansowa i aktuarialna | Liber fati et pretii | M | `#120d0b` / `#c9a24a` |
-| | III.2 | `econ` | Ekonomia i ekonometria | Liber aequilibrii | E | `#12100c` / `#d39a3a` |
+| | II.3 | `stoch` | Procesy i analiza stochastyczna | Liber motus incerti | P | `#130812` / `#f25cc8` |
+| **Liber III · Usus** | III.1 | `fin` | Matematyka finansowa i aktuarialna | Liber fati et pretii | M | `#100b18` / `#c9a9f0` |
+| | III.2 | `econ` | Ekonomia i ekonometria | Liber aequilibrii | E | `#0e120a` / `#cdd957` |
 | | III.3 | `ml` | Machine Learning i Data Science | Liber repraesentationis | M | `#0b0d10` / `#4fe3a0` |
 | **Liber IV · Philosophia naturalis** (left pillar) | IV.1 | `filozofia` | Filozofia | Liber quaestionum | F | `#140b0e` / `#c8a45a` |
 | | IV.2 | `fizyka` | Fizyka i nauki przyrodnicze | Liber naturae | F | `#070d16` / `#8fd3ff` |
 | **Liber V · Homo loquens** (right pillar) | V.1 | `lingwistyka` | Lingwistyka i modele językowe | Liber sermonis | L | `#15120f` / `#e2a93b` |
-| | V.2 | `czlowiek` | Nauki o człowieku | Liber hominis | N | `#150e14` / `#e8a0b8` |
+| | V.2 | `czlowiek` | Nauki o człowieku | Liber hominis | N | `#081315` / `#35c5cd` |
 
 Full palettes (ground, ink, accent, c1…c4, swatch names) are in
 `config/disciplines.json` and `tools/assets/data.js`. Rules of thumb:
 - one ground tint + one accent per discipline; brass frame is common to all;
 - accent text must reach ≥ 4.5 : 1 on its ground (that is why Informatyka's text
   accent is `#e0624a` while its artwork keeps rubric red `#c4452f`);
-- the twelve accents must stay distinguishable from each other.
+- the thirteen accents must stay distinguishable from each other.
 
 Map vocabulary: Fundamenta at the base, applications (Usus) at the top, the two
 pillars on the sides, the **cornerstone ⊢ “formalizacja”** at the foot, linked to
-`/notatki/informatyka-i-logika/lean4-proof-assistant/` (Lean 4 is a transversal
-layer, not a category).
+`/notatki/informatyka-i-logika/lean-4-proof-assistant/` (Lean 4 is a transversal
+layer, not a category). `stoch` is the **hub**: the centre of the map, the same size
+as the others but with a gold rim and an engraved scale, because stochastic analysis is the owner's main field.
 
-The owner decided the top-level set is **complete for now**. New topics go
+With `stoch` added (22 Dec 2026) the owner decided the top-level set is **complete**;
+Ekonomia i ekonometria stays one discipline. New topics go
 inside existing disciplines (game theory → Ekonomia, information theory →
 Informatyka i logika). Do not propose new top-level disciplines unless asked.
 
@@ -164,7 +167,7 @@ page = button order in Kubio.
   concept labels on pills, caption “opiera się na … / prowadzi do …”). The 13th node is
   the ⊢ cornerstone (`lean4` in the link) with a typed Lean proof.
 - Relations from pillar disciplines are cubic curves chosen by an optimiser to avoid
-  medallions, names, book captions and the arch; every relation has a dark casing.
+  medallions, names, book captions and the arch; every relation cuts a small gap in the architecture; lines fade out around names (no boxes).
   Same-pillar relations bow outward. Concept labels must stay inside the map.
 - Phone (`max-width: 700px`): vertical five-book map `map/mobile.svg`
   (600 × 1520), nodes are plain links.
@@ -195,7 +198,8 @@ edits only the text.
   unstable — never target them.
 - Decorative generated text uses `content: "…" / ""` (empty accessible name).
 - Sources contain placeholders (`{{SCOPE}} {{BODY}} {{GROUP}} {{GROUP_PATH}}
-  {{MAP}} {{MAP_PATH}} {{ASSETS}} {{BOOK_STARTS}} {{MAP_PRELOAD}}`);
+  {{MAP}} {{MAP_PATH}} {{ASSETS}} {{BOOK_STARTS}} {{MAP_PRELOAD}}`; Level II:
+  `{{L2}} {{L2_GROUP}} {{L2_ITEM}} {{L2_PATH}} {{L2_BACK_PATH}} {{L2_MODE_*}}`);
   `build/build.py` fills them, appends per-discipline token blocks from config and
   map node/focus rules, and writes `dist/codex-notatki.css`. Never hand-edit `dist/`.
 
@@ -205,19 +209,24 @@ edits only the text.
 AGENTS.md                 this file
 config/disciplines.json   disciplines: names, §, epithets, colours, link fragments, files, books, map/keystone
 config/relations.json     the 27 relations (type + concept)
+config/subjects.json      optional per-subject sigils on Level II (empty by default)
 css/codex/tokens.css      global tokens + initial font face
 css/codex/plate.css       the plate component
 css/pages/notes-index.css Level I layout, book headings, static-map fallback
 css/pages/map.css         the interactive map
 css/pages/notes-colophon.css the author's note
+css/pages/research.css    the Research page (formal, text only; the file header says which Kubio blocks it expects)
+css/codex/chapter.css     Level II (Capitulum): running head, incipit, lemma, catalogue, explicit
 css/disciplines/<id>.css  optional per-discipline overrides
 css/legacy/               snapshot of the old global CSS (reference only)
 build/build.py            assembles dist/ (Python stdlib)
 dist/codex-notatki.css    what the owner pastes into WordPress
 assets/notatki/           art, hover, ring, frame, initial, map/*, fonts — served by jsDelivr
 tools/assets/             generator: data.js, portals.js (motifs), generator.js (frames, initials),
-                          plates.js + plates3.js (crops + hover animations), mapi.js (map), outline.js
+                          plates.js + plates3.js (crops + hover animations), mapi.js (map), outline.js;
+                          chapters.py + chapters_math.py (Level II: verso, recto, sigils, patterns)
 preview/notatki.html      offline copy of the live page structure for testing
+preview/chapter.html      offline Level II page (?d=<id>&n=<count>&q=0&back=0)
 docs/                     architecture, design system, URLs, WordPress integration
 ```
 
@@ -225,7 +234,8 @@ docs/                     architecture, design system, URLs, WordPress integrati
 
 1. Edit sources (`css/`, `config/`, or `tools/assets/*.js`).
 2. If images change: `cd tools/assets && npm install && python3 make_fontcss.py &&
-   python3 build_assets.py` → copy into `assets/notatki/`, commit, **push**.
+   python3 build_assets.py` → copy into `assets/notatki/`; Level II images:
+   `python3 tools/assets/chapters.py` (writes `assets/notatki/l2/`). Commit, **push**.
 3. `python3 build/build.py --ref $(git rev-parse HEAD)` — the ref must be a commit
    that **exists on GitHub** (never an amended or unpushed hash); commit `dist/`, push.
 4. Test offline: `python3 build/build.py --inline --out preview/codex-inline.css`
@@ -240,26 +250,100 @@ docs/                     architecture, design system, URLs, WordPress integrati
 
 ## 9. Adding things
 
-- **A subcategory (Level II, from Phase II on):** a page under its discipline + a
-  button with label and link. No CSS change.
+- **A subject (Level II):** a button with label and link on the discipline page
+  (optionally ending in a rubric fragment such as `#kurs-sgh`), later its own page
+  under the discipline. No CSS change.
 - **A discipline (rare, ask first):** config entry, motif + layers (`portals.js` or a
   new `plates*.js`), `TILES`, `CROP`, `RICH` hover, map position (`EL` in `mapi.js`),
   `NAME_LINES`, relations in `EDGES` (generator.js) and `config/relations.json`,
   phone map row, then regenerate, build, document.
 
-## 10. Level II — intermediate pages (in progress)
+## 10. Level II — Capitulum (built, Dec 2026)
 
-- Each discipline page gets **its own unique style**, inheriting the discipline's
-  palette by canonical URL (`html:has(link[rel=canonical][href*="/notatki/<slug>/" i])`).
-- Subcategory buttons are **about half the size of a plate**; the owner keeps one
-  Buttons block in one column and CSS lays it out (grid, list, staircase…).
-- First page: **Matematyka finansowa i aktuarialna**
-  (`/notatki/matematyka-finansowa-i-aktuarialna/`). Three concepts are on the design
-  canvas “Matematyka finansowa i aktuarialna — intermediate page concepts”:
-  A *Arkusz kuponów* (bond-coupon sheet, 3 columns, recommended),
-  B *Księga główna* (ledger rows), C *Diagram Lexisa* (lifeline staircase).
-  The owner has not chosen yet — ask before building.
-- Level III (notes pages): reading typography in the discipline's palette; later.
+The owner chose **Capitulum** (concept A of four; design canvas “Codex Illuminatus —
+rozdziały II poziomu”, written proposal “Codex Illuminatus — Level II design
+proposal”). Every discipline page has the same four zones in the same order; a
+discipline changes their contents, never their order or navigation.
+
+1. **Running head** — the Kubio page title (hero `h1`) shrunk to a strip:
+   “Notatki · Liber III · Usus · ” + the real title (owner: no “Codex Illuminatus” there). The hero
+   keeps the page's one `h1` for screen readers.
+2. **Incipit** — a framed spread drawn on `.wp-block-post-content` (a CSS grid):
+   `::before` = *verso* (`l2/<id>/verso-anim.svg`, 640 × 600: a new, computed
+   frontispiece + “Fig.” caption 22 px + formula 17 px — owner asked for readable
+   sizes; labels inside the drawing are enlarged ×1.3), `::after` = *recto* (`l2/<id>/recto.svg`: § line,
+   framed initial, title, epithet, ◆ rule — all outlined text). The owner's Text
+   block (its own section, before the catalogue) becomes the *lemma*: 1st
+   paragraph = quotation between brass „ and ” marks, 2nd = attribution. No Text block → still complete.
+3. **Tabula rerum** — the Buttons block; one button = one subject card
+   (590 × ≥162 px, 2 columns with gutters — every card a separate object, never one
+   sheet cut into cells; ≥ 13 subjects → 3 columns automatically). Card: plain
+   title (no ornamental initial — only the chapter title has one), sigil from the discipline's family
+   (`l2/<id>/sigils.svg`, a strip; variant by `:nth-child(Nn+k)` — by position, not
+   by name, because names cluster on initial letters), rubric in the foot,
+   “Otwórz →”. Hover/focus: animated twin `sigils-anim.svg`.
+4. **Explicit** — “◆ Explicit Liber … ◆” + “Opiera się na … / Prowadzi do …” from
+   `config/relations.json` (owner decision: keep it).
+
+Owner decisions: no numbering, no progress, no implied order; course labels
+only (link fragments `#kurs-uw` → “Kurs · Uniwersytet Warszawski”, `#kurs-sgh`
+→ “Kurs · Warsaw School of Economics” — English on purpose; no project/seminar
+labels; list in `config/disciplines.json → rubryki`);
+the optional “← Spis ksiąg” button is kept (its own section, one button linking
+to `/notatki/`; CSS lifts it into the running head).
+
+Per discipline (`config/disciplines.json → poziom2`): `slug` (page address),
+`tryb` = catalogue mode `folia` | `nurt` | `rejestr` (the former `arkusz`
+sheet was dropped: the owner wants separate cards), `obramowanie`
+(card border style), `ornament` (`epsilon`, `obrys`, `tasma`, `kratka`, `mieta`
+or null), `podpis` + `wzor` (frontispiece caption and formula). Optional
+per-subject sigils: `config/subjects.json`. Scope: canonical link ending in
+`/<slug>/` (works before and after the page is moved under Notatki; Level III
+pages end in their own slug). Generator: `tools/assets/chapters.py` +
+`chapters_math.py` (numpy, Pillow) → `assets/notatki/l2/`, then `outline.js`.
+CSS: `css/codex/chapter.css`, written with **CSS nesting** under one scope
+(otherwise every rule repeats the thirteen-page `:is()` and the file triples).
+Preview: `preview/chapter.html?d=<id>&n=<count>&q=0&back=0`.
+
+Maths standard as on Level I: every frontispiece and sigil is computed
+(Fourier/Gibbs, Fano plane, natural deduction + Lean term, Irwin–Hall CLT,
+Lorenz RK4, Gompertz–Makeham, cobweb, GD vs heavy ball, square of opposition,
+Kepler's equation, CFG tree, forgetting curve; conformal maps, star polygons,
+ECA rules, densities, linear phase portraits, actuarial instruments (bond cash flows, CRR tree,
+Cramér–Lundberg surplus, run-off triangle, l(x)/d(x), Nelson–Siegel), 2×2 best responses,
+activations, logic diagrams, Lissajous, Catalan bracketings, small graphs).
+
+## 10b. Level III — Lectiones (in test, Dec 2026)
+
+Final pages (a course, a topic, or a chronological collection of materials).
+The owner builds them in ONE Kubio column, as before; no HTML column (the old
+“Marginalia arcana” were dropped by the owner). CSS (`css/codex/lectio.css`):
+
+* **Divider = cut.** The column gets one brass frame; each divider paints a strip
+  of page ground across it, so the column reads as separate boxes. First/last/double
+  dividers are hidden. Never ask the owner for one Kubio column per box.
+* **First Text block after a divider = box title**, numbered I, II, … by a counter;
+  caption “Lectio” only when the next block is a `#wyklad` link.
+  **Any other Text block in the box = gloss** (“¶ Glossa”, italic) — not detected
+  by italics, which Kubio stores as a class, not `<em>`.
+* **Links: type from the end of the address** — `#wyklad` (full width),
+  `#lista`/`#test` (left) + `#lista-rozw`/`#test-rozw` (right, joined “Clavis”),
+  `ankiweb.net` → Memoria, `github.io` → Machina, other `.pdf` → “Folium · PDF”.
+  Marker only (`#test-rozw`), empty or missing address → “wkrótce”. Icons off.
+* Scope by address AND content (`{{L3}}`: canonical under `/notatki/` — but not `/notatki/` itself —
+  and a divider followed by a Text block in the post content; Research and Academic projects
+  have the same block pattern and must stay untouched), colours by address: under `/<discipline-slug>/…` the page takes that
+  chapter's ground/accent/ink (`l3_block` in `build/build.py`); defaults via `:where()`.
+* `:has()` cannot be nested in `:has()` — keep `{{L3_MARK}}` flat.
+* **Incipit** (the Kubio section above the boxes, no divider): roles by position —
+  3 Text blocks = Latin line (then a ◆ rule) · quote (brass „ ”) · author; 2 = quote · author.
+  Overrides the legacy quote style. **Legend** = `assets/notatki/l3/legend*.svg`
+  (`tools/assets/legend.js`, outlined text) above the sheet; **explicit** below it:
+  “◆ Explicit · ‹discipline› ◆” (`--l3-exp`, from config). The page's own title is
+  not readable from CSS.
+* Assets are served from **fastly.jsdelivr.net** (cdn.jsdelivr.net failed outright on
+  the owner's network on 12 Dec 2026). Pages must be children of their discipline page
+  for the colours (`/notatki/‹discipline›/‹page›/`).
 
 ## 11. Don'ts
 

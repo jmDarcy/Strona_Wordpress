@@ -1,0 +1,465 @@
+<!-- wp:kubio/section {"kubio":{"styleRef":"tXZpIDldAa","hash":"RnXuQs-Ky","style":{"descendants":{"outer":{"background":{"color":"#0d1117"},"padding":{"top":{"value":25,"unit":"px"},"bottom":{"value":25,"unit":"px"}}}}}},"attrs":{"name":"Section"},"anchor":"section"} -->
+<!-- wp:kubio/row {"kubio":{"styleRef":"FUvFnHvIz","props":{"layout":{"itemsPerRow":1,"custom":[{"type":"custom","custom":{"value":100,"unit":"%"}}],"equalHeight":true,"equalWidth":false}},"hash":"7QKiYYmOir"}} -->
+<!-- wp:kubio/column {"kubio":{"styleRef":"pURBl3UXa2","_style":{"descendants":{"container":{"columnWidth":{"type":"custom","custom":{"value":100,"unit":"%"}}}}},"hash":"z3SZjrVH_p"}} -->
+<!-- wp:html -->
+<style data-wp-block-html="css">
+/* CV — kod przeznaczony do pola „Dodatkowy CSS” w WordPressie. */
+
+.jm-cv {
+  --jm-bg: #0d1117;
+  --jm-surface: #161b22;
+  --jm-surface-2: #21262d;
+  --jm-border: #30363d;
+  --jm-text: #e6edf3;
+  --jm-text-muted: rgba(230, 237, 243, 0.72);
+  --jm-muted: #8b949e;
+  --jm-accent: #38ff9c;
+  --jm-secondary: #a3b0fb;
+  --jm-radius: 14px;
+  --jm-radius-lg: 22px;
+  --jm-radius-xl: 30px;
+  --jm-display: "Kaisei Decol", Helvetica, Arial, sans-serif;
+  --jm-body: "Monda", Helvetica, Arial, sans-serif;
+  --jm-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+  max-width: 1120px;
+  margin: 64px auto;
+  color: var(--jm-text);
+  font-family: var(--jm-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.jm-cv *,
+.jm-cv *::before,
+.jm-cv *::after {
+  box-sizing: border-box;
+}
+
+.jm-cv__window {
+  overflow: hidden;
+  border: 1px solid rgba(163, 176, 251, 0.22);
+  border-radius: var(--jm-radius-xl);
+  background:
+    radial-gradient(circle at 14% 0%, rgba(163, 176, 251, 0.16), transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(56, 255, 156, 0.07), transparent 38%),
+    var(--jm-bg);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.46),
+    0 0 54px rgba(163, 176, 251, 0.06);
+}
+
+.jm-cv__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 0.8rem 1.15rem;
+  border-bottom: 1px solid var(--jm-border);
+  background: rgba(22, 27, 34, 0.86);
+  color: var(--jm-muted);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+}
+
+.jm-cv__topbar strong {
+  color: var(--jm-secondary);
+  font-weight: 400;
+}
+
+.jm-cv__body { padding: 44px; }
+
+.jm-cv__intro {
+  max-width: 850px;
+  margin-bottom: 1.5rem;
+}
+
+.jm-cv__kicker {
+  margin: 0 0 0.75rem;
+  color: var(--jm-secondary);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.jm-cv .jm-cv__intro h1 {
+  max-width: 15ch;
+  margin: 0 0 1rem;
+  color: var(--jm-text);
+  font-family: var(--jm-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.jm-cv .jm-cv__intro > p:last-child {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.jm-cv__guide {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin: 0 0 2.25rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--jm-secondary);
+  border-radius: 0 var(--jm-radius) var(--jm-radius) 0;
+  background: rgba(163, 176, 251, 0.06);
+}
+
+.jm-cv__guide-label {
+  color: var(--jm-secondary);
+  font-family: var(--jm-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.jm-cv .jm-cv__guide p {
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.jm-cv .jm-cv__guide strong {
+  color: var(--jm-text);
+  font-weight: 700;
+}
+
+.jm-cv__section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  color: var(--jm-muted);
+  font-family: var(--jm-mono);
+  font-size: 0.76rem;
+}
+
+.jm-cv__section-heading--spaced { margin-top: 2rem; }
+
+.jm-cv__command {
+  color: var(--jm-secondary);
+  font-size: 0.86rem;
+}
+
+.jm-cv__grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.jm-cv__grid--featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jm-cv__grid--secondary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.jm-cv-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 270px;
+  flex-direction: column;
+  padding: 1.35rem;
+  border: 1px solid rgba(163, 176, 251, 0.22);
+  border-radius: var(--jm-radius-lg);
+  background:
+    linear-gradient(180deg, rgba(163, 176, 251, 0.06), transparent 62%),
+    var(--jm-surface);
+  color: var(--jm-text);
+  text-decoration: none;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.jm-cv-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--jm-secondary);
+  color: var(--jm-text);
+  text-decoration: none;
+}
+
+.jm-cv-card:focus-visible {
+  outline: 2px solid var(--jm-accent);
+  outline-offset: 4px;
+}
+
+.jm-cv-card--recommended {
+  border-color: rgba(56, 255, 156, 0.3);
+  background:
+    linear-gradient(180deg, rgba(56, 255, 156, 0.07), transparent 62%),
+    var(--jm-surface);
+}
+
+.jm-cv-card--recommended:hover,
+.jm-cv-card--academic:hover {
+  border-color: var(--jm-accent);
+}
+
+.jm-cv-card--compact {
+  min-height: 250px;
+  background: var(--jm-surface);
+}
+
+.jm-cv-card--academic {
+  border-color: rgba(56, 255, 156, 0.26);
+}
+
+.jm-cv-card__meta {
+  display: flex;
+  min-height: 28px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.jm-cv-card__type,
+.jm-cv-card__badge,
+.jm-cv-card__details,
+.jm-cv-card__action {
+  font-family: var(--jm-mono);
+}
+
+.jm-cv-card__type {
+  display: inline-flex;
+  padding: 0.28rem 0.5rem;
+  border: 1px solid var(--jm-border);
+  border-radius: 8px;
+  background: var(--jm-surface-2);
+  color: var(--jm-text-muted);
+  font-size: 0.7rem;
+}
+
+.jm-cv-card__badge {
+  color: var(--jm-accent);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.jm-cv-card__badge--quiet { color: var(--jm-secondary); }
+.jm-cv-card__badge--academic { color: var(--jm-accent); }
+
+.jm-cv .jm-cv-card h2 {
+  margin: 0 0 0.7rem;
+  color: var(--jm-text);
+  font-family: var(--jm-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.jm-cv .jm-cv-card p {
+  margin: 0;
+  color: var(--jm-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.jm-cv-card__details {
+  display: block;
+  margin-top: 1rem;
+  color: var(--jm-muted);
+  font-size: 0.7rem;
+}
+
+.jm-cv-card__action {
+  display: block;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: var(--jm-secondary);
+  font-size: 0.82rem;
+}
+
+.jm-cv-card--recommended .jm-cv-card__action,
+.jm-cv-card--academic .jm-cv-card__action {
+  color: var(--jm-accent);
+}
+
+.jm-cv .jm-cv__footnote {
+  margin: 1.5rem 0 0;
+  color: var(--jm-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.jm-cv .jm-cv__footnote a {
+  color: var(--jm-secondary);
+  text-decoration: none;
+}
+
+.jm-cv .jm-cv__footnote a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .jm-cv__grid--featured,
+  .jm-cv__grid--secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .jm-cv-card,
+  .jm-cv-card--compact {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .jm-cv {
+    width: calc(100% - 24px);
+    margin: 40px auto;
+  }
+
+  .jm-cv__topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .jm-cv__body { padding: 24px; }
+
+  .jm-cv__guide {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .jm-cv__section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jm-cv-card { transition: none; }
+  .jm-cv-card:hover { transform: none; }
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;700&amp;family=Monda:wght@400;700&amp;display=swap" rel="stylesheet">
+
+<section class="jm-cv" aria-labelledby="jm-cv-title" lang="en">
+  <div class="jm-cv__window">
+    <div class="jm-cv__topbar" aria-hidden="true">
+      <span><strong>~/portfolio</strong>/cv</span>
+      <span>5 documents · PDF</span>
+    </div>
+
+    <div class="jm-cv__body">
+      <header class="jm-cv__intro">
+        <p class="jm-cv__kicker"></p>
+        <h1 id="jm-cv-title">Choose a CV</h1>
+        <p>
+          My background combines actuarial modelling, econometrics, quantitative
+          risk analysis and applied machine learning. Below, you’ll find concise
+          professional resumes alongside an extended professional CV and an academic CV.
+        </p>
+      </header>
+
+      <aside class="jm-cv__guide" aria-label="Quick recommendation">
+        <span class="jm-cv__guide-label">Quick selection</span>
+        <p>
+          For an initial professional introduction, choose <strong>Short EN</strong>
+          for international opportunities, <strong>Short PL</strong> for Polish-speaking
+          contexts or <strong>Short DE</strong> for German-speaking contexts.
+          Choose <strong>Long EN</strong> for more detail or <strong>Academic CV</strong>
+          for research and academic opportunities.
+        </p>
+      </aside>
+
+      <div class="jm-cv__section-heading">
+        <span class="jm-cv__command">select --professional</span>
+        <span>professional opportunities</span>
+      </div>
+
+      <div class="jm-cv__grid jm-cv__grid--featured">
+        <a class="jm-cv-card jm-cv-card--recommended" href="https://jakubmikolajczak.pl/wp-content/uploads/2026/12/CV_short_EN.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the short English CV as a PDF in a new tab">
+          <div class="jm-cv-card__meta">
+            <span class="jm-cv-card__type">PDF · EN</span>
+            <span class="jm-cv-card__badge">recommended</span>
+          </div>
+          <h2>Short EN</h2>
+          <p>
+            A concise professional resume for international applications.
+            Key actuarial experience, education, projects and technical skills.
+          </p>
+          <span class="jm-cv-card__details">1 page · professional resume</span>
+          <span class="jm-cv-card__action">Open PDF <span aria-hidden="true">↗</span></span>
+        </a>
+
+        <a class="jm-cv-card" href="https://jakubmikolajczak.pl/wp-content/uploads/2026/12/CV_long_EN.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the extended English CV as a PDF in a new tab">
+          <div class="jm-cv-card__meta">
+            <span class="jm-cv-card__type">PDF · EN</span>
+            <span class="jm-cv-card__badge jm-cv-card__badge--quiet">extended</span>
+          </div>
+          <h2>Long EN</h2>
+          <p>
+            A fuller overview of my experience, education and projects
+            in insurance, financial risk, econometrics and data analysis.
+          </p>
+          <span class="jm-cv-card__details">2–3 pages · extended CV</span>
+          <span class="jm-cv-card__action">Open PDF <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+
+      <div class="jm-cv__section-heading jm-cv__section-heading--spaced">
+        <span class="jm-cv__command">select --context</span>
+        <span>language and purpose</span>
+      </div>
+
+      <div class="jm-cv__grid jm-cv__grid--secondary">
+        <a class="jm-cv-card jm-cv-card--compact" href="https://jakubmikolajczak.pl/wp-content/uploads/2026/12/CV_short_PL.pdf" target="_blank" rel="noopener noreferrer" lang="pl" aria-label="Otwórz krótkie CV po polsku w formacie PDF w nowej karcie">
+          <div class="jm-cv-card__meta">
+            <span class="jm-cv-card__type">PDF · PL</span>
+          </div>
+          <h2 lang="en">Short PL</h2>
+          <p>Zwięzłe CV zawodowe do rekrutacji i kontaktów biznesowych w polskojęzycznym środowisku.</p>
+          <span class="jm-cv-card__details">1 strona · CV zawodowe</span>
+          <span class="jm-cv-card__action">Otwórz PDF <span aria-hidden="true">↗</span></span>
+        </a>
+
+        <a class="jm-cv-card jm-cv-card--compact" href="https://jakubmikolajczak.pl/wp-content/uploads/2026/12/CV_short_DE.pdf" target="_blank" rel="noopener noreferrer" lang="de" aria-label="Kurzen deutschen Lebenslauf als PDF in einem neuen Tab öffnen">
+          <div class="jm-cv-card__meta">
+            <span class="jm-cv-card__type">PDF · DE</span>
+          </div>
+          <h2 lang="en">Short DE</h2>
+          <p>Kompakter beruflicher Lebenslauf für Bewerbungen und berufliche Kontakte im deutschsprachigen Raum.</p>
+          <span class="jm-cv-card__details">1 Seite · beruflicher Lebenslauf</span>
+          <span class="jm-cv-card__action">PDF öffnen <span aria-hidden="true">↗</span></span>
+        </a>
+
+        <a class="jm-cv-card jm-cv-card--compact jm-cv-card--academic" href="https://jakubmikolajczak.pl/wp-content/uploads/2026/12/CV_academic.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the English academic CV as a PDF in a new tab">
+          <div class="jm-cv-card__meta">
+            <span class="jm-cv-card__type">PDF · EN</span>
+            <span class="jm-cv-card__badge jm-cv-card__badge--academic">academic</span>
+          </div>
+          <h2>Academic CV</h2>
+          <p>Research background, education, academic interests and selected quantitative projects.</p>
+          <span class="jm-cv-card__details">research · quantitative methods</span>
+          <span class="jm-cv-card__action">Open PDF <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+
+      <p class="jm-cv__footnote">
+        All documents open in a new tab. If you have any questions or need
+        a different format, visit the <a href="https://jakubmikolajczak.pl/Contact/">Contact page</a>.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- /wp:html -->
+<!-- /wp:kubio/column -->
+<!-- /wp:kubio/row -->
+<!-- /wp:kubio/section -->

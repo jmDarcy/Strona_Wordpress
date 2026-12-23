@@ -210,10 +210,10 @@ const RICH = {
     [[12, 84, 0], [44, 71, .25], [78, 42, .5]].forEach(([b, life, t0]) => {
       const tEnd = Math.min(120, b + life), aEnd = tEnd - b, cens = b + life > 120;
       const d = `M${f1(X(b))} ${f1(Y(0))}L${f1(X(tEnd))} ${f1(Y(aEnd))}`, t1 = t0 + 0.32;
-      s += `<path d="${d}" pathLength="1" stroke-dasharray="1" fill="none" stroke="#ffe6b0" stroke-width="3" filter="url(#g)">${drawWin(t0, t1, .96, dur)}</path>`;
-      s += `<circle r="7" fill="#ffe6b0" filter="url(#g)">${moveWin(d, t0, t1, dur)}${win(t0, t1, dur, 1, .01)}</circle>`;
-      s += `<g>${win(t1, .96, dur)}${cens ? T(X(tEnd) - 6, Y(aEnd) + 4, '▶ cenzura', { f: 'mono', s: 13, a: 'end', fill: P.c3 }) : T(X(tEnd) + 8, Y(aEnd) - 6, '†', { f: 'corm', s: 24, fill: '#ffe6b0' })}</g>`;
-      s += `<g>${win(t0, t0 + .06, dur)}${T(X(b), Y(0) + 22, 'ur. ' + b, { f: 'mono', s: 13, a: 'middle', fill: '#ffe6b0' })}</g>`;
+      s += `<path d="${d}" pathLength="1" stroke-dasharray="1" fill="none" stroke="${P.ink}" stroke-width="3" filter="url(#g)">${drawWin(t0, t1, .96, dur)}</path>`;
+      s += `<circle r="7" fill="${P.ink}" filter="url(#g)">${moveWin(d, t0, t1, dur)}${win(t0, t1, dur, 1, .01)}</circle>`;
+      s += `<g>${win(t1, .96, dur)}${cens ? T(X(tEnd) - 6, Y(aEnd) + 4, '▶ cenzura', { f: 'mono', s: 13, a: 'end', fill: P.c3 }) : T(X(tEnd) + 8, Y(aEnd) - 6, '†', { f: 'corm', s: 24, fill: P.ink })}</g>`;
+      s += `<g>${win(t0, t0 + .06, dur)}${T(X(b), Y(0) + 22, 'ur. ' + b, { f: 'mono', s: 13, a: 'middle', fill: P.ink })}</g>`;
     });
     // guilloché rosettes
     const guil = (R, r, dd, n, scl) => { const g = (u, v) => v ? g(v, u % v) : u; let p = 'M'; for (let i = 0; i <= n; i++) { const t = i / n * TAU * r / g(R, r); p += `${f1(scl * ((R - r) * Math.cos(t) + dd * Math.cos((R - r) / r * t)))} ${f1(scl * ((R - r) * Math.sin(t) - dd * Math.sin((R - r) / r * t)))}L`; } return p.slice(0, -1); };

@@ -162,7 +162,7 @@ const MOTIF = {
         const t = b + a; l *= Math.exp(-mu(a, t) * 0.5); if (l < 0.003) break;
         for (const q of [0.9, 0.5, 0.1]) if (!hit[q] && l < q) { hit[q] = 1; if (t >= 0 && t <= yrs) iso[q].push([t, a]); }
         if (t < 0 || t > yrs) continue;
-        ctx.strokeStyle = rgba(hi ? [255, 236, 190] : mixc(Ox, Au, Math.pow(l, 0.6)), (hi ? 0.45 : 0.1) + 0.7 * l);
+        ctx.strokeStyle = rgba(hi ? hex(P.ink) : mixc(Ox, Au, Math.pow(l, 0.6)), (hi ? 0.45 : 0.1) + 0.7 * l);
         ctx.lineWidth = (hi ? 1 : 0.3) + 2.6 * l;
         ctx.beginPath(); ctx.moveTo(X(t), Y(a)); ctx.lineTo(X(t + 0.5), Y(a + 0.5)); ctx.stroke();
       }
@@ -172,7 +172,7 @@ const MOTIF = {
       const pts = iso[q].sort((u, v) => u[0] - v[0]); if (pts.length < 2) continue;
       ctx.strokeStyle = rgba(Ox, 0.95); ctx.setLineDash([6, 5]); ctx.beginPath();
       pts.forEach(([t, a], i) => i ? ctx.lineTo(X(t), Y(a)) : ctx.moveTo(X(t), Y(a))); ctx.stroke(); ctx.setLineDash([]);
-      const [tl, al] = pts[pts.length - 1]; ctx.fillStyle = rgba([240, 200, 190], 0.95); ctx.fillText(`l = ${q}`, X(tl) - 64, Y(al) - 8);
+      const [tl, al] = pts[pts.length - 1]; ctx.fillStyle = rgba(hex(P.accent), 0.95); ctx.fillText(`l = ${q}`, X(tl) - 64, Y(al) - 8);
     }
     ctx.fillStyle = rgba(Au, 0.7);
     ctx.fillText('wiek', X(0) - 4 - 36, Y(ages) + 4); ctx.fillText('czas kalendarzowy', X(yrs) - 150, Y(0) + 22);

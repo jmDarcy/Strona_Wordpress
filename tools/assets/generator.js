@@ -168,7 +168,10 @@ const EDGES = [
   ['lingwistyka', 'informatyka', 'comp', 'gramatyki formalne'], ['lingwistyka', 'ml', 'comp', 'modele językowe'], ['lingwistyka', 'prob', 'fund', 'teoria informacji'],
   // v3: the two pillar buckets
   ['analiza', 'fizyka', 'fund', 'równania różniczkowe'], ['dyn', 'fizyka', 'appl', 'mechanika'], ['prob', 'fizyka', 'appl', 'fizyka statystyczna'], ['filozofia', 'fizyka', 'epi', 'filozofia przyrody'],
-  ['prob', 'czlowiek', 'appl', 'psychometria'], ['ml', 'czlowiek', 'comp', 'modele poznawcze'], ['econ', 'czlowiek', 'meth', 'ekonomia behawioralna'], ['lingwistyka', 'czlowiek', 'meth', 'psycholingwistyka']
+  ['prob', 'czlowiek', 'appl', 'psychometria'], ['ml', 'czlowiek', 'comp', 'modele poznawcze'], ['econ', 'czlowiek', 'meth', 'ekonomia behawioralna'], ['lingwistyka', 'czlowiek', 'meth', 'psycholingwistyka'],
+  // v5: stochastic analysis at the centre — what it stands on, and where it leads
+  ['prob', 'stoch', 'fund', 'martyngały'], ['dyn', 'stoch', 'fund', 'ODE → SDE'], ['analiza', 'stoch', 'fund', 'przestrzenie L²'], ['informatyka', 'stoch', 'comp', 'symulacje Monte Carlo'],
+  ['stoch', 'fin', 'appl', 'wycena martyngałowa'], ['stoch', 'econ', 'appl', 'gry stochastyczne'], ['stoch', 'ml', 'appl', 'modele dyfuzyjne'], ['fizyka', 'stoch', 'fund', 'ruch Browna']
 ];
 function edgePath(a, b, type, P1, P2) {
   const [x1, y1] = P1, [x2, y2] = P2;
@@ -178,7 +181,10 @@ function edgePath(a, b, type, P1, P2) {
 }
 function medallion(id, x, y, r, hl, dim) {
   const D = byIdG[id], P = D.pal;
-  return `<g opacity="${dim ? .35 : 1}"><circle cx="${x}" cy="${y}" r="${r + 6}" fill="#0b0c0e"/><circle cx="${x}" cy="${y}" r="${r}" fill="${P.ground}" stroke="${P.accent}" stroke-width="${hl ? 3 : 2}"/><circle cx="${x}" cy="${y}" r="${r - 7}" fill="none" stroke="${P.c1b}" stroke-opacity=".7"/>` +
+  // the centre of the map: same size as the rest, with a gold rim and an engraved scale around its own ring
+  const hub = id === 'stoch', q = hub ? r - 6.5 : r;
+  const rim = hub ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${P.ground}" stroke="${P.c3}" stroke-width="${hl ? 2.4 : 1.7}"/><circle cx="${x}" cy="${y}" r="${(r - 3.4).toFixed(1)}" fill="none" stroke="${P.c3}" stroke-width="2.6" stroke-opacity=".7" stroke-dasharray="1 ${((TAU * (r - 3.4)) / 60 - 1).toFixed(3)}"/>` : '';
+  return `<g opacity="${dim ? .35 : 1}">${rim}<circle cx="${x}" cy="${y}" r="${q}" fill="${P.ground}" stroke="${P.accent}" stroke-width="${hl ? 3 : 2}"/>${hub ? '' : `<circle cx="${x}" cy="${y}" r="${r - 7}" fill="none" stroke="${P.c1b}" stroke-opacity=".7"/>`}` +
     T(x, y + r * 0.34, D.initial, { f: 'deco', s: r * 0.95, a: 'middle', fill: P.accent2 || P.accent }) + '</g>';
 }
 function mapSVG(focus, mini) {
@@ -197,7 +203,7 @@ function mapSVG(focus, mini) {
     s += T(590, 84, 'fundamenty u podstawy, zastosowania u szczytu; filar filozofii i filar języka po bokach', { f: 'cormi', s: 18, a: 'middle', fill: '#bdb6a9' });
     s += T(246, 140, 'LIBER III · USUS', { f: 'cinzel', s: 12, fill: '#8f887c', ls: 2 }) + T(246, 322, 'LIBER II · MUTATIO ET CASUS', { f: 'cinzel', s: 12, fill: '#8f887c', ls: 2 }) + T(246, 542, 'LIBER I · FUNDAMENTA', { f: 'cinzel', s: 12, fill: '#8f887c', ls: 2 });
     s += T(118, 150, 'LIBER IV', { f: 'cinzel', s: 12, a: 'middle', fill: '#8f887c', ls: 2 }) + T(1062, 150, 'LIBER IV', { f: 'cinzel', s: 12, a: 'middle', fill: '#8f887c', ls: 2 });
-    s += T(590, 815, 'formalizacja: kamień węgielny', { f: 'mono', s: 12, a: 'middle', fill: '#c4452f' });
+    s += T(590, 815, 'formalizacja · Lean 4', { f: 'mono', s: 12, a: 'middle', fill: '#c4452f' });
   }
   // edges
   for (const [a, b, ty, lab] of EDGES) {

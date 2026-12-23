@@ -1,0 +1,4 @@
+{
+  "_opis": "Opcjonalne nadpisania sigli pojedynczych tematów II poziomu. match = fragment adresu (bez rozróżniania wielkości liter), sigil/sigil_ruch = ścieżki w assets/notatki/. Pusta lista = wszystkie tematy dostają sigle z cyklu dyscypliny.",
+  "nadpisania": []
+}
