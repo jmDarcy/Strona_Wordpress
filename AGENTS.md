@@ -215,6 +215,7 @@ css/codex/plate.css       the plate component
 css/pages/notes-index.css Level I layout, book headings, static-map fallback
 css/pages/map.css         the interactive map
 css/pages/notes-colophon.css the author's note
+css/pages/research.css    the Research page (formal, text only; the file header says which Kubio blocks it expects)
 css/codex/chapter.css     Level II (Capitulum): running head, incipit, lemma, catalogue, explicit
 css/disciplines/<id>.css  optional per-discipline overrides
 css/legacy/               snapshot of the old global CSS (reference only)

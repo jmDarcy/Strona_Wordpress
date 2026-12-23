@@ -76,6 +76,8 @@ L2_PATH = '.wp-block-kubio-buttongroup__spacing > .wp-block-kubio-button__outer 
 # Rozdział bez tematów: pusty blok Przyciski też jest katalogiem. Każde
 # :has(… {{L2_PATH}}) dostaje drugi wariant (:has nie może stać w :has).
 L2_EMPTY = '.wp-block-kubio-buttongroup__spacing:empty'
+# strona Research (css/pages/research.css)
+RS = 'html:has(link[rel="canonical"][href$="/research/" i])'
 L2_BACK_PATH = f'.wp-block-kubio-button__outer > {L2_BACK}'
 L2_ITEM = "{{L2_GROUP}} > .wp-block-kubio-button__outer"
 L2_MODES = ("folia", "nurt", "rejestr")
@@ -105,6 +107,7 @@ SOURCES = [
     "css/pages/notes-colophon.css",
     "css/codex/chapter.css",
     "css/codex/lectio.css",
+    "css/pages/research.css",
 ]
 
 
@@ -371,6 +374,7 @@ def build(base, inline, tag):
     css = css.replace("{{L2_ITEM}}", L2_ITEM).replace("{{L2_GROUP}}", L2_GROUP)
     css = re.sub(r":has\(([^(){}]*)\{\{L2_PATH\}\}\)", lambda m: f":has({m[1]}{{{{L2_PATH}}}}, {m[1]}{L2_EMPTY})", css)
     css = css.replace("{{L2_BACK_PATH}}", L2_BACK_PATH).replace("{{L2_PATH}}", L2_PATH)
+    css = css.replace("{{RS}}", RS)
     css = css.replace("{{SCOPE}}", SCOPE).replace("{{BODY}}", BODY).replace("{{GROUP_PATH}}", GROUP_PATH).replace("{{GROUP}}", GROUP)
 
     if inline:

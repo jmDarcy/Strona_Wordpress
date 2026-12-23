@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.6 — 2026-12-23 · Research page
+
+* `css/pages/research.css`: a formal, text-only page. Section names in the
+  margin, one narrow column, Cinzel and thin brass rules, STIX Two Text for
+  reading; no figures (owner's choice), cards or moving background.
+* Page content: stochastic modelling is the first area, “Links: To be added”
+  removed, new last section “CV and contact”.
+
 ## v5.5 — 2026-12-23 · the cornerstone's lettering
 
 * “Formalizacja ◆ L∃∀N” in Cormorant italic and Cinzel, between tapering brass
