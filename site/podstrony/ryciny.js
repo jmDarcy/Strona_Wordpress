@@ -102,6 +102,14 @@
       return rep(6, function (m) { return line(arm(m, 1), 0.85, 1.1) + line(arm(m, -1), 0.32, 0.8); }) +
         ring(120, 120, 21, 1, 1.4, CIEMNY) + '<path d="M114 110l16 10-16 10z" fill="currentColor" stroke="none"/>';
     },
+    /* karta bez wybranego rysunku: róża Maurera, r = sin(nt), wyznaczona przez tytuł */
+    wlasna: function (tytul) {
+      var h = 7, D = [29, 31, 37, 41, 43, 47, 53, 67, 71, 79, 83, 97];
+      for (var i = 0; i !== tytul.length; i++) h = (h * 31 + tytul.charCodeAt(i)) % 1000003;
+      var n = 2 + h % 6, d = D[Math.floor(h / 7) % D.length];
+      function p(st, R) { var t = st * PI / 180, r = R * sin(n * t); return [120 + r * cos(t), 120 + r * sin(t)]; }
+      return ring(120, 120, 108, 1, 1.3) + ring(120, 120, 103, 0.5, 0.8) + line(pts(360, function (u, k) { return p(k * d, 96); }), 0.42, 0.7) + line(pts(360, function (u, k) { return p(k, 96); }), 1, 1.3);
+    },
     /* rewers: gilosz z krzywych r = R + A cos(nt), pole 188 na 264 */
     rewers: function () {
       return [[62, 16, 12, 0.9], [38, 10, 9, 0.8], [20, 6, 6, 0.8]].map(function (g) {
@@ -116,7 +124,7 @@
     }
   };
 
-  document.querySelectorAll(".tl svg[data-rycina]").forEach(function (s) { s.innerHTML = RYCINY[s.getAttribute("data-rycina")](); });
+  document.querySelectorAll(".tl svg[data-rycina]").forEach(function (s) { s.innerHTML = RYCINY[s.getAttribute("data-rycina")](s.getAttribute("data-tytul") || ""); });
 
   /* odwracanie kart kliknięciem lub dotknięciem */
   var F = document.querySelectorAll(".tl .fan .k");

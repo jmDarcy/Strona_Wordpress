@@ -172,6 +172,7 @@ RE2=re.sub(r'<!-- wp:kubio/(heading|text) (\{[^\n]*\}) -->(.*?)<!-- /wp:kubio/\1
 sl=lambda x:re.sub(r'<!--.*?-->','',x,flags=re.S)
 assert sl(RE)==sl(RE2);print('Research: tekst bez zmian,',seen)
 out={'menu':menu,'talia':talia,'586':ref(M1)+'\n\n'+intro+'\n\n'+ref(M2)+'\n\n'+album,'614':ref(M1)+'\n\n'+cv,'194':ref(M1)+'\n\n'+kon,'2473':ref(M1)+'\n\n'+new,'615':ref(M1)+'\n\n'+RE2}
+if __name__=="__main__": pass
 import os;os.makedirs('out',exist_ok=True)
 for k,v in out.items():
     assert '&&' not in v,k

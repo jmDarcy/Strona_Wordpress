@@ -5,7 +5,10 @@
 .tl :is(.kc,.ld,.wp){text-align:center;font-style:italic;color:var(--mo)}
 .tl h2{margin:6px 0 10px;text-align:center;font:500 clamp(34px,4.4vw,56px)/1.1 var(--du);color:var(--ink);text-wrap:balance}
 .tl .ld{color:var(--ci)}
-.tl .face{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:48px}
+.tl .face{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;max-width:calc(var(--c)*286px - 24px);margin:48px auto 0}
+.tl .face .k{flex:0 0 calc((100% - (var(--c) - 1)*26px)/var(--c))}
+.tl [hidden]{display:none}
+.tl .ry img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
 .tl .k{display:block;color:var(--tx);text-decoration:none}
 .tl :is(.kf,.kb){position:relative;display:flex;flex-direction:column;align-items:center;width:100%;aspect-ratio:5/7.4;padding:20px 20px 22px;border:1px solid color-mix(in srgb,var(--k) 55%,#12151a);border-radius:12px;background:#12151a;text-align:center;box-shadow:0 14px 30px #0008}
 .tl .kf::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--k) 26%,transparent);border-radius:7px;pointer-events:none}
@@ -21,7 +24,7 @@
 .tl .wp{margin:64px 0 26px}
 .tl .wp span{color:var(--ci)}
 .tl .fan{display:flex;justify-content:center;padding:14px 0 34px}
-.tl .fan .k{flex:0 0 188px;margin:0 -17px;position:relative;transform:translateY(calc(var(--i)*var(--i)*4px)) rotate(calc(var(--i)*2.4deg))}
+.tl .fan .k{flex:0 0 188px;margin:0 calc((min(160px,(100% - 188px)/var(--n)) - 188px)/2);position:relative;transform:translateY(var(--y)) rotate(var(--a))}
 .tl .ob{display:grid;perspective:900px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .tl .fan :is(.kf,.kb){grid-area:1/1;height:100%;aspect-ratio:auto;min-height:304px;padding:16px 14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
 .tl .fan .kb{padding:0;color:#b2965c;border-color:#b89b5e80}
@@ -44,7 +47,8 @@
 .tl .fan .k:hover .kf{transform:none}
 }
 @media (max-width:1000px){
-.tl .face{grid-template-columns:repeat(2,minmax(0,280px));justify-content:center}
+.tl .face{max-width:586px}
+.tl .face .k{flex-basis:calc(50% - 13px)}
 .tl .fan{flex-wrap:wrap;gap:16px;padding-bottom:0}
 .tl .fan .k{margin:0;transform:none}
 }
@@ -52,6 +56,7 @@
 .jmp.tl{padding:56px 0 64px}
 .tl .wp{margin-top:48px}
 .tl .face{gap:12px}
+.tl .face .k{flex-basis:calc(50% - 6px)}
 .tl .face .kf{padding:14px 12px 16px;aspect-ratio:auto;height:100%}
 .tl .face .ry{width:88%;margin:8px 0 0}
 .tl .face .tt{margin-top:auto;padding-top:12px;font-size:21px}
