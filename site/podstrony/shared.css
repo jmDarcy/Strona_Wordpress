@@ -135,6 +135,8 @@ $ .wp-block-kubio-divider__outer{margin-top:40px}
 ^>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer) h2:first-child+p{max-width:800px;padding-bottom:22px;background:none}
 ^>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer) h2:first-child+p{color:var(--ink)}
 ?>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer) h2:first-child+p{font:500 clamp(24px,2.2vw,29px)/1.36 var(--du)}
+/* bez własnego rozmiaru: duży wstęp; rozmiar ustawiony w edytorze ma pierwszeństwo */
+^>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer) h2:first-child+p:not([style*="font-size"],[class*="-font-size"]){font:500 clamp(24px,2.2vw,29px)/1.36 var(--du)}
 ^>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer) h2:first-child~p:last-of-type{padding-bottom:58px}
 @media (max-width:700px){
 ^>.wp-block-kubio-section__outer:nth-child(1 of .wp-block-kubio-section__outer){margin-top:0}
