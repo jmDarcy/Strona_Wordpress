@@ -4856,8 +4856,6 @@ html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-b
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-column__align > h2 {
   grid-column: 1 !important;
   align-self: start;
-  position: sticky !important;        /* nazwa działu towarzyszy długiemu tekstowi */
-  top: 0;
   margin: 0 !important;
   padding: 58px 0 24px !important;
   font: 600 17px/1.4 var(--rs-tytul) !important;
@@ -4867,6 +4865,9 @@ html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-b
   text-shadow: none !important;
   color: var(--rs-mos) !important;
 }
+/* nazwa działu towarzyszy długiemu tekstowi; dwie nazwy w jednej kolumnie
+   nachodziłyby na siebie, więc tylko tam, gdzie jest jedna */
+html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-column__align > h2:only-of-type { position: sticky !important; top: 0; }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-column__align > h2:is(::before, ::after) { content: none !important; }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-column__align > h2 + * { padding-top: 54px !important; }
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content > .wp-block-kubio-section__outer:not(:first-child) .wp-block-kubio-column__align > h2 + p { max-width: none; }
@@ -4898,6 +4899,8 @@ html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-b
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child ~ p:last-of-type { padding-bottom: 58px !important; }
 
 html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content p a {
+  font: inherit !important;
+  letter-spacing: inherit !important;
   color: var(--rs-ink) !important;
   text-decoration: underline 1px var(--rs-mos) !important;
   text-underline-offset: .22em;
@@ -4973,8 +4976,8 @@ html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-b
   html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) h1.wp-block-kubio-page-title__container { display: block !important; padding: 44px 0 20px !important; }
   html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) h1.wp-block-kubio-page-title__container::before { margin-bottom: 8px; }
   html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-column__align:has(> h2) { display: block !important; }
-  html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-column__align > h2 { position: static !important; padding: 40px 0 16px !important; font-size: 18px !important; }
-  html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content :is(.wp-block-kubio-section__outer:not(:first-child) h2, h2:not(:first-child)) { padding-top: 34px !important; border-top: 1px solid var(--rs-linia) !important; }
+  html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-column__align > h2:nth-of-type(n) { position: static !important; padding: 40px 0 16px !important; font-size: 18px !important; }
+  html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content :is(.wp-block-kubio-section__outer:not(:first-child) h2:nth-of-type(n), h2:not(:first-child):nth-of-type(n)) { padding-top: 34px !important; border-top: 1px solid var(--rs-linia) !important; }
   html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content .wp-block-kubio-column__align > h2 + * { padding-top: 0 !important; }
   html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content > .wp-block-kubio-section__outer:not(:first-child) { margin-top: 40px !important; }
   html:has(link[rel="canonical"][href$="/research/" i]) body:not(#_):not(#_) .wp-block-post-content > .wp-block-kubio-section__outer:first-child h2:first-child ~ p:last-of-type { padding-bottom: 44px !important; }
