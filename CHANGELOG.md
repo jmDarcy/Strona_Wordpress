@@ -1,5 +1,14 @@
 # Changelog
 
+## v9 — 2026-12-23 · Front page
+
+* `css/pages/home.css` (inserted by `build/home.py`): the twisting Sierpiński
+  pentagon in the passion-card colours, `#0e0f11`, Cinzel, brass plates.
+  Images: `assets/glowna/`, generator `site/strona-glowna/fraktal.py`.
+* `site/podstrony/`: sources of the About me, CV, Get in touch, Academic
+  projects blocks and the shared menu; previous versions in `kopie-…/`.
+* v8: text size and font on Research can be set in the Kubio panel.
+
 ## v5.6 — 2026-12-23 · Research page
 
 * `css/pages/research.css`: a formal, text-only page. Section names in the
