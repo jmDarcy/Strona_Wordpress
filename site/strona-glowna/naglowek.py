@@ -11,7 +11,7 @@ n=n.replace(a,'Jakub Mikołajczak')
 def R(x,y):
     global n
     assert n.count(x)==1,(n.count(x),x);n=n.replace(x,y)
-R('"typography":{"size":{"value":5,"unit":"em"},"weight":400,"color":"#e6edf3"},"media":{"mobile":{"typography":{"size":{"value":2.5,"unit":"em"}}},"tablet":{"typography":{"size":{"value":3,"unit":"em"}}}}','"typography":{"size":{"value":92,"unit":"px"}},"media":{"mobile":{"typography":{"size":{"value":42,"unit":"px"}}},"tablet":{"typography":{"size":{"value":64,"unit":"px"}}}}')
-R('"hash":"T5XYCh6bh","style":{"descendants":{"text":{"typography":{"color":"#e6edf3"}}}}','"hash":"T5XYCh6bh","style":{"descendants":{"text":{"typography":{"size":{"value":34,"unit":"px"}},"media":{"mobile":{"typography":{"size":{"value":24,"unit":"px"}}}}}}}')
+R('"typography":{"size":{"value":5,"unit":"em"},"weight":400,"color":"#e6edf3"},"media":{"mobile":{"typography":{"size":{"value":2.5,"unit":"em"}}},"tablet":{"typography":{"size":{"value":3,"unit":"em"}}}}','"typography":{"size":{"value":92,"unit":"px"},"family":"Cinzel","weight":500,"color":"#ece6da"},"media":{"mobile":{"typography":{"size":{"value":42,"unit":"px"}}},"tablet":{"typography":{"size":{"value":64,"unit":"px"}}}}')
+R('"hash":"T5XYCh6bh","style":{"descendants":{"text":{"typography":{"color":"#e6edf3"}}}}','"hash":"T5XYCh6bh","style":{"descendants":{"text":{"typography":{"size":{"value":34,"unit":"px"},"family":"Cormorant Garamond","weight":500,"color":"#c9ab6a"},"media":{"mobile":{"typography":{"size":{"value":24,"unit":"px"}}}}}}}')
 for m in re.finditer(r'<!-- wp:[a-z/-]+ (\{.*?\}) /?-->',n): json.loads(m[1])
 open('front-header.html','w',encoding='utf8').write(n);print(len(n),hashlib.sha256(n.encode()).hexdigest())
